@@ -2165,6 +2165,14 @@ func (s *Server) createTask(w http.ResponseWriter, r *http.Request) {
 	log.Printf("[task] 新建任务 #%s «%s» 目标: %s", t.ID, req.Description, req.Goal)
 	// 峰谷调度：高峰期创建的任务自动标记 peak_hold（等低谷再启动）。
 	s.applyPeakHoldToNewTask(t.ID)
+	// 自主推进默认值（issue #147）：跟随设置页 autopilot_default（默认关）。
+	// 请求未显式指定时以设置为准，让「默认关/默认开」在这里真实生效。
+	apc := autopilotConfigFromPG(s.m.pg)
+	if apc.Default {
+		if _, err := s.m.SetTaskAutopilot(t.ID, true); err != nil {
+			log.Printf("[task] #%s 按设置开启自主推进失败: %v", t.ID, err)
+		}
+	}
 	// 共享的建后流程(seed + 种子意图 + 后台目标分解 + engine.Run),与 spawn_task 复用同一段。
 	// launchTask 内部异步,不阻塞 UI —— 目标分解在后台可见地进行。
 	s.launchTask(t, req.Description+" "+req.Goal, req.SeedFirstIntent != nil && *req.SeedFirstIntent)

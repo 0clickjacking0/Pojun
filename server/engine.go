@@ -123,6 +123,8 @@ type Engine struct {
 	dropCnt  sync.Map // taskID -> *int64, running count of dropped (unpersistable) activity records
 	// autoTrack: taskID -> *autopilotTrack，自主推进看门狗的内存状态。
 	autoTrack sync.Map
+	// workerCtl: taskID -> *workerScaler，并发 worker 数的动态协调状态（issue #150）。
+	workerCtl sync.Map
 
 	// deleteMu makes installing the delete barrier atomic with registering a new
 	// task operation. Once BeginDelete returns, every admitted writer is reflected
@@ -365,6 +367,12 @@ func (e *Engine) StopTask(taskID string) {
 	e.runtimeMu.Unlock()
 
 	e.started.Delete(taskID)
+	if ctl, ok := e.workerCtl.Load(taskID); ok {
+		if sc, ok2 := ctl.(*workerScaler); ok2 {
+			sc.retireAll()
+		}
+		e.workerCtl.Delete(taskID)
+	}
 	e.lastAct.Delete(taskID)
 	e.llmCalls.Delete(taskID)
 	e.paused.Delete(taskID)
@@ -1073,10 +1081,16 @@ func (e *Engine) Run(ctx context.Context, t *Task) {
 	})
 	e.touch(t.ID)
 	runTaskRoutine(rt, func(loopCtx context.Context) { e.plannerLoop(loopCtx, t) })
+	scaler := newWorkerScaler(workers)
+	e.workerCtl.Store(t.ID, scaler)
 	for i := 0; i < workers; i++ {
 		name := fmt.Sprintf("work#%d", i+1)
-		runTaskRoutine(rt, func(loopCtx context.Context) { e.workerLoop(loopCtx, t, name) })
+		ch := scaler.add(name)
+		runTaskRoutine(rt, func(loopCtx context.Context) { e.workerLoop(loopCtx, t, name, ch) })
 	}
+	// 并发数协调器（issue #150）：设置页改 Work Agent 数后，运行中的任务 ≤10s
+	// 自动扩/缩 worker 循环，不再需要重建任务。
+	runTaskRoutine(rt, func(loopCtx context.Context) { e.workerReconciler(loopCtx, t, scaler) })
 	e.startDeadlineCoordinator(ctx, t) // 任务级超时定时器(仅 timeout>0;去重)
 	// 仅在「完全没有活动意图(open+running)」时才 kick 首轮规划。带种子意图的任务:种子已
 	// 是 open,或已被上面刚起的 worker 抢先 claim 成 running——两种都算「有活干」,一律跳过
@@ -1504,22 +1518,24 @@ func (e *Engine) handlePlannerRoundOutcome(t *Task, round int64, triggers []agen
 	}
 }
 
-func (e *Engine) workerLoop(ctx context.Context, t *Task, name string) {
+func (e *Engine) workerLoop(ctx context.Context, t *Task, name string, retire <-chan struct{}) {
 	for {
 		select {
 		case <-ctx.Done():
+			return
+		case <-retire:
 			return
 		default:
 		}
 		_, worker := e.snapshotFor(t)
 		if worker == nil {
-			if sleepCtx(ctx, 1500*time.Millisecond) {
+			if sleepOrRetire(ctx, retire, 1500*time.Millisecond) {
 				return
 			}
 			continue
 		}
 		if e.IsPaused(t.ID) {
-			if sleepCtx(ctx, 1000*time.Millisecond) {
+			if sleepOrRetire(ctx, retire, 1000*time.Millisecond) {
 				return
 			}
 			continue // user-paused: don't claim/execute intents
@@ -1528,26 +1544,167 @@ func (e *Engine) workerLoop(ctx context.Context, t *Task, name string) {
 			return
 		}
 		if e.isSettling(t.ID) {
-			if sleepCtx(ctx, 1000*time.Millisecond) {
+			if sleepOrRetire(ctx, retire, 1000*time.Millisecond) {
 				return
 			}
 			continue // 任务超时收尾中:不再领新意图(在跑的自行收尾,协调器等其 drain)
 		}
 		if isTerminalStatus(e.m.TaskStatus(t.ID)) {
-			if sleepCtx(ctx, 1000*time.Millisecond) {
+			if sleepOrRetire(ctx, retire, 1000*time.Millisecond) {
 				return
 			}
 			continue // 任务已终态(done/failed/timeout):停止领取遗留意图,别在完成后空跑 frontier
+		}
+		select {
+		case <-retire: // 缩容：在两个 claim 之间退出，正在执行的意图不受影响
+			return
+		default:
 		}
 		if !e.beginTaskOperation(t.ID) {
 			return
 		}
 		claimed := e.runWorkerStep(ctx, t, name, worker)
 		e.decInflight(t.ID)
-		if !claimed && sleepCtx(ctx, 800*time.Millisecond) {
+		if !claimed && sleepOrRetire(ctx, retire, 800*time.Millisecond) {
 			return
 		}
 	}
+}
+
+// sleepOrRetire 等待 d 或退出信号（ctx 取消 / retire 缩容）。返回 true 表示应退出循环。
+func sleepOrRetire(ctx context.Context, retire <-chan struct{}, d time.Duration) bool {
+	select {
+	case <-ctx.Done():
+		return true
+	case <-retire:
+		return true
+	case <-time.After(d):
+		return false
+	}
+}
+
+// workerScaler 维护一个任务存活 worker 循环的名册，支持扩（起新循环）/缩（发 retire
+// 信号，循环在 claim 之间退出，正在执行的意图跑完本步才退）。reconciler 是唯一
+// 写入方；缩容只关编号最大的循环，保持 work#1..N 编号稳定。
+type workerScaler struct {
+	mu      sync.Mutex
+	running []string           // 存活循环名（work#N），按创建顺序
+	retire  map[string]chan struct{}
+}
+
+func newWorkerScaler(desired int) *workerScaler {
+	return &workerScaler{retire: map[string]chan struct{}{}}
+}
+
+func (s *workerScaler) add(name string) chan struct{} {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	ch := make(chan struct{})
+	s.running = append(s.running, name)
+	s.retire[name] = ch
+	return ch
+}
+
+// trim 从队尾回收 n 个循环，返回被 retire 的名字。
+func (s *workerScaler) trim(n int) []string {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	var out []string
+	for n > 0 && len(s.running) > 0 {
+		name := s.running[len(s.running)-1]
+		s.running = s.running[:len(s.running)-1]
+		if ch, ok := s.retire[name]; ok {
+			close(ch)
+			delete(s.retire, name)
+		}
+		out = append(out, name)
+		n--
+	}
+	return out
+}
+
+func (s *workerScaler) count() int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return len(s.running)
+}
+
+func (s *workerScaler) nextName() string {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	max := 0
+	for _, n := range s.running {
+		var i int
+		if _, err := fmt.Sscanf(n, "work#%d", &i); err == nil && i > max {
+			max = i
+		}
+	}
+	return fmt.Sprintf("work#%d", max+1)
+}
+
+func (s *workerScaler) retireAll() {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	for _, ch := range s.retire {
+		close(ch)
+	}
+	s.retire = map[string]chan struct{}{}
+	s.running = nil
+}
+
+// workerReconciler 每 10s 把并发 worker 数对齐到设置值（issue #150）：扩容即起新
+// 循环，缩容从编号最大的循环开始 retire——正在执行的意图跑完本步才退出。
+func (e *Engine) workerReconciler(ctx context.Context, t *Task, scaler *workerScaler) {
+	tick := time.NewTicker(10 * time.Second)
+	defer tick.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			scaler.retireAll()
+			return
+		case <-tick.C:
+		}
+		if e.IsDeleting(t.ID) || isTerminalStatus(e.m.TaskStatus(t.ID)) {
+			scaler.retireAll()
+			return
+		}
+		target := e.m.Workers()
+		if target < 1 {
+			continue
+		}
+		cur := scaler.count()
+		if cur < target {
+			for i := 0; i < target-cur; i++ {
+				if !e.spawnExtraWorker(ctx, t.ID, scaler, t) {
+					return
+				}
+			}
+			log.Printf("[engine] task %s 并发 worker 扩容至 %d", t.ID, scaler.count())
+		} else if cur > target {
+			for _, name := range scaler.trim(cur - target) {
+				log.Printf("[engine] task %s 并发 worker 缩容：%s 将在当前步结束后退出", t.ID, name)
+			}
+		}
+	}
+}
+
+// spawnExtraWorker 在既有 task runtime 下补起一个 worker 循环（扩容路径）。
+// wg.Add 需在 deleteMu 读锁内完成，避免与 StopTask 的 Wait 竞争。
+func (e *Engine) spawnExtraWorker(ctx context.Context, taskID string, scaler *workerScaler, t *Task) bool {
+	e.deleteMu.RLock()
+	defer e.deleteMu.RUnlock()
+	e.runtimeMu.Lock()
+	rt := e.runtimes[taskID]
+	if rt == nil || e.stopped.Load() {
+		e.runtimeMu.Unlock()
+		return false
+	}
+	rt.wg.Add(1)
+	e.runtimeMu.Unlock()
+	name := scaler.nextName()
+	ch := scaler.add(name)
+	runTaskRoutine(rt, func(loopCtx context.Context) { e.workerLoop(loopCtx, t, name, ch) })
+	return true
 }
 
 // runWorkerStep claims one intent from the frontier and fully settles it via
