@@ -388,7 +388,7 @@ export function ResourceCard({ className }: { className?: string }) {
                 应用推荐任务并发（{plan.task_concurrency}）
               </Button>
               <span className="text-muted-foreground text-xs">
-                worker 并发改动对运行中的任务约 10 秒内自动扩/缩；任务并发上限仍对之后启动的任务生效。资源计划每小时自动重算一次。
+                worker/任务并发对之后启动的任务生效；运行中的作业不受影响，计划每小时自动重算一次。
               </span>
             </div>
           </>
