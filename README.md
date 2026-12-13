@@ -2,9 +2,7 @@
 
 [🇨🇳 中文](README.md) | [🇬🇧 English](README.en.md) | [🇷🇺 Русский](README.ru.md) | [🇯🇵 日本語](README.ja.md) | [🇰🇷 한국어](README.ko.md)
 
-<img src="screenshots/pojun-logo.png" width="96" alt="Pojun"/>
-
-<img src="screenshots/zh-CN/pojun-dashboard.png" width="720" alt="破军 Pojun — 战情指挥台"/>
+<img src="screenshots/pojun-logo.png" width="88" alt="Pojun"/>
 
 # 破军 Pojun
 
@@ -23,6 +21,12 @@
 **Go 单体后端** · **Next.js 内嵌前端** · **PostgreSQL** · **多 Agent 自主推进** · **全程证据留痕**
 
 📦 [一条命令安装](#快速开始) · 🧠 [单技能版 pojun-skill](https://github.com/chu0119/pojun-skill) —— 本平台方法论的单 skill 版，任意 AI Agent 即装即用
+
+📊 **实战基线（真实授权项目，Kali 部署）**：12 任务 · 56,000+ 工具调用 · **295 个确认漏洞**（严重 28 / 高危 140）· 全程无人值守
+
+<img src="screenshots/zh-CN/pojun-dashboard.png" width="860" alt="破军 Pojun — 战情指挥台"/>
+
+<sub>↑ 战情指挥台 · 界面支持中文 / English / Русский / 日本語 / 한국어（图为合成演示数据，见[界面速览](#界面速览)）</sub>
 
 </div>
 
@@ -87,12 +91,26 @@ docker compose up -d
 | | |
 |---|---|
 | **🚀 部署** | [快速开始](#快速开始) · [安装详解](#安装详解) · [配置速查](#配置速查) |
-| **🧭 先读** | [为什么是破军](#为什么是破军) · [60 秒看懂](#60-秒看懂) · [界面速览](#界面速览) |
+| **🧭 先读** | [最近值得注意的更新](#-最近值得注意的更新) · [为什么是破军](#为什么是破军) · [60 秒看懂](#60-秒看懂) · [界面速览](#界面速览) |
 | **🧠 能力** | [核心能力总览](#核心能力总览) · [特色能力深潜](#特色能力深潜) · [能力深潜](#能力深潜) · [系统架构](#系统架构) |
 | **📱 专项** | [微信小程序](#13-微信小程序渗透包是入口后端才是主战场) · [APK/移动端](#14-移动端与二进制apk-只是入口之一) · [源码/JS/契约](#15-源码--前端--api-契约把看不见的接口挖出来) · [出口基础设施](#17-出口基础设施代理池clashssh-跳板c2) |
 | **⚖️ 差异** | [关键设计取舍](#关键设计取舍与不变量) · [与同类项目的差异](#与同类项目的差异) · [适用与不适用](#适用与不适用) |
 | **🧰 资产** | [内置资产清单](#内置资产清单技能--mcp--工具) · [实战纪律](#实战纪律与安全边界) |
 | **👥 参与** | [开发与贡献](#开发与贡献) · [文档索引](#文档索引) · [来源声明](#来源声明) · [许可与免责声明](#许可与免责声明) |
+
+---
+
+## 🆕 最近值得注意的更新
+
+| 更新 | 说明 |
+|---|---|
+| **界面五语化** | 中文 / English / Русский / 日本語 / 한국語：安装时选择、升级永不重置、设置页随时切换；全站徽章、表格、表单、错误信息随语言切换 |
+| **出口熔断与自愈** | 出口连续连接失败自动熔断、按 5→15→30→60→120 分钟退避自动恢复，恢复后自动续跑被暂停的任务——断网断电不再等于任务报废 |
+| **调度韧性** | 电价峰谷时段自动暂停/恢复、进程崩溃重启自动恢复、超时任务原地重启（图谱与发现零丢失） |
+| **规划可见性** | planner 每轮研判、超时、失败均在任务页内联可见，不再黑盒 |
+| **通知与保留** | 钉钉/企微/飞书/Telegram/Webhook 推送、失败重试、流量保留策略与保护集 fail-closed |
+
+> 内部版在此基础上还有一代差能力：**蜜罐反制执行沙箱、OPSEC 治理中枢、后渗透四域状态机、涉网黑灰产打击专项**——详见 [📌 内部版发行公告](https://github.com/chu0119/Pojun/issues/133)。
 
 ---
 
@@ -109,6 +127,9 @@ docker compose up -d
    上下文一短又接不上攻击链。
 4. **它的边界可信吗？** 说「只测授权范围」，但 Bash、MCP、浏览器、代理各走各的，
    平台根本不知道真实出口和真实请求。
+
+**这四件事，友商大多交给提示词；破军把它们全部做成了代码级机制**——目标闸门、
+证据分级与回归、三层上下文、写回守卫与出口回执，下面逐一展开。
 
 破军的设计目标不是「让 AI 多打几个工具」，而是把一名守纪律的渗透测试工程师的
 工作方式拆成可执行的机制：**目标要可验收、发现要可证明、攻击链要能续跳、
@@ -143,7 +164,7 @@ docker compose up -d
 3. **多攻击面**：AI/LLM、云/K8s、Windows AD、MQTT/AMQP/Kafka 等 15 个协议库、无线/硬件、
    智能合约，不是只有 Web 扫描。
 4. **出口基础设施**：代理池 + Clash/mihomo + SSH 跳板 + C2 三形态 + 每任务出口回执。
-5. **可组装平台**：24 Skill / 10 MCP / 92 工具 / 5 Playbook / 自定义工具与 Agent，
+5. **可组装平台**：24 Skill / 13 MCP / 92 工具 / 5 Playbook / 自定义工具与 Agent，
    全部 UI 配置，下一次装配生效。
 6. **质量闭环**：目标闸门 + 证据分级 + 确定性回归 + 20 个评测场景 + OTel/命令/日志审计。
 
@@ -623,7 +644,7 @@ pojun-maint bench compare --a run-a.json --b run-b.json --markdown diff.md
 | 无线 / 硬件 / 合约 | `wireless-hardware-attack`、`smart-contract-audit`、固件/硬件方法论 | 专项 finding 与证据附件 |
 | 资产测绘 | 资产图、企业 scope、FOFA MCP、ScopeSentry 同步、覆盖矩阵 | 资产真值库 → 规划 → 覆盖缺口 → 报告 |
 | 出口基础设施 | 代理池、Clash/mihomo 订阅、SSH 跳板、C2 三形态、出口回执 | 真实出口声明 → 录制/证据 → 交付 |
-| 可扩展性 | 24 Skill、10 MCP 预设、92 工具、5 Playbook、自定义 command/script/http/shell 工具 | 按任务装配 → 下一次运行生效 |
+| 可扩展性 | 24 Skill、13 MCP 预设、92 工具、5 Playbook、自定义 command/script/http/shell 工具 | 按任务装配 → 下一次运行生效 |
 | 质量与运营 | 目标闸门、证据分级、确定性回归、评测 harness、OTel、命令/日志审计 | 可验收、可复测、可排障 |
 
 > 大多数同类项目只覆盖其中 1–2 行，且停在「工具输出」；破军把每一行都接到
@@ -804,9 +825,9 @@ Apache CXF、RabbitMQ、MQTT broker、MariaDB、GitLab、Splunk、F5、Fortinet 
 
 ### 18. 可扩展性：Skill / MCP / 工具 / Playbook 都是平台一等公民
 
-- **Skill**：24 个内置方法论，agentskills.io 规范；`SKILL.md` 只做索引，`references/`
+- **Skill**：24 个常用方法论（资产清单全量 32 项），agentskills.io 规范；`SKILL.md` 只做索引，`references/`
   按需读取，不把整库塞进上下文；支持自定义/上传/zip 安装；
-- **MCP**：10 个预设（FOFA、Playwright、Burp、Chrome DevTools、HexStrike 等），
+- **MCP**：13 个预设（FOFA、Playwright、Burp、Chrome DevTools、HexStrike 等），
   按 Agent 授权可见性；启动健康检查 + 失败冷却；支持 HTTP/stdio；
 - **工具**：92 项宿主工具/协议库统一体检与安装；系统工具 + 自定义工具；
   自定义工具支持 `command` / `script`（Python）/ `http` / `shell`，JSON Schema 参数、

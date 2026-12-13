@@ -2,9 +2,7 @@
 
 [🇨🇳 中文](README.md) | **🇬🇧 English** | [🇷🇺 Русский](README.ru.md) | [🇯🇵 日本語](README.ja.md) | [🇰🇷 한국어](README.ko.md)
 
-<img src="screenshots/pojun-logo.png" width="96" alt="Pojun"/>
-
-<img src="screenshots/en/pojun-dashboard.png" width="720" alt="Pojun — Operations Situation"/>
+<img src="screenshots/pojun-logo.png" width="88" alt="Pojun"/>
 
 # Pojun
 
@@ -23,6 +21,12 @@
 **Go monolith backend** · **Next.js embedded frontend** · **PostgreSQL** · **Multi-agent autonomous execution** · **Full evidence trail**
 
 📦 [One-command install](#quick-start) · 🧠 [Single-skill edition pojun-skill](https://github.com/chu0119/pojun-skill) — the platform's methodology as one installable skill for any AI agent
+
+📊 **Field baseline (real authorized engagement, Kali deployment)**: 12 tasks · 56,000+ tool calls · **295 confirmed vulnerabilities** (28 critical / 140 high) — fully unattended
+
+<img src="screenshots/en/pojun-dashboard.png" width="860" alt="Pojun — Operations Situation"/>
+
+<sub>↑ Operations console · UI in 中文 / English / Русский / 日本語 / 한국어 (synthetic demo data, see [Interface](#interface))</sub>
 
 </div>
 
@@ -81,6 +85,20 @@ docker compose up -d
 
 ---
 
+## 🆕 Notable recent updates
+
+| Update | What it means |
+|---|---|
+| **UI in 5 languages** | 中文 / English / Русский / 日本語 / 한국어: chosen at install, survives upgrades, switchable in Settings — badges, tables, forms and server messages included |
+| **Egress circuit breaker & self-healing** | Repeated connect failures trip the breaker, back off 5→15→30→60→120 min, recover automatically and resume paused tasks — a network outage no longer kills the engagement |
+| **Scheduling resilience** | Peak/valley power-pricing auto pause-resume, crash-restart recovery, in-place restart of timed-out tasks (graph and findings untouched) |
+| **Planning visibility** | Every planner round, timeout and failure is visible inline on the task page — no more black box |
+| **Notifications & retention** | DingTalk / WeCom / Feishu / Telegram / Webhook delivery with retries; traffic retention policy with a fail-closed protection set |
+
+> The internal edition adds another capability generation on top: **honeypot-resistant execution sandbox, OPSEC governance hub, post-exploitation four-domain state machine, and a cyber-crime crackdown module** — see the [📌 internal edition announcement](https://github.com/chu0119/Pojun/issues/133).
+
+---
+
 ## Why Pojun
 
 "Autonomous pentest agent" is easily misunderstood as "let an LLM call scanners in a
@@ -97,6 +115,10 @@ scans — it is these four problems:
 4. **Is its boundary trustworthy?** It says "authorized scope only", but Bash, MCP,
    browser and proxy all go their own way — the platform doesn't know the real egress
    or the real requests.
+
+**These four problems, competitors mostly leave to prompts; Pojun turns all of them into code-level mechanisms** — goal gate,
+evidence grading & regression, three-layer context, write-back guard and egress
+receipts — detailed below.
 
 Pojun's goal is not "more tool calls per run". It decomposes the working style of a
 disciplined penetration engineer into mechanisms: **goals must be acceptable, findings
@@ -133,7 +155,7 @@ nodes — fully unattended.
 3. **Multi attack surface**: AI/LLM, cloud/K8s, Windows AD, 15 middleware protocol
    libraries (MQTT/AMQP/Kafka…), wireless/hardware, smart contracts — not just web scanning.
 4. **Egress infrastructure**: proxy pool + Clash/mihomo + SSH pivots + C2 in three forms + per-task egress receipt.
-5. **Composable platform**: 24 skills / 10 MCP presets / 92 tools / 5 playbooks / custom
+5. **Composable platform**: 24 skills / 13 MCP presets / 92 tools / 5 playbooks / custom
    tools & agents — all UI-configured, effective on next agent assembly.
 6. **Quality loop**: goal gate + evidence grading + deterministic regression + 20 eval
    scenarios + OTel / command / log audit trails.
@@ -248,7 +270,7 @@ nodes — fully unattended.
 | Wireless / hardware / contracts | `wireless-hardware-attack`, `smart-contract-audit`, firmware/hardware methodology | Dedicated findings and evidence attachments |
 | Asset mapping | Asset graph, company scope, FOFA MCP, ScopeSentry sync, coverage matrix | Asset ground truth → planning → coverage gaps → report |
 | Egress infrastructure | Proxy pool, Clash/mihomo subscriptions, SSH pivots, C2 (3 forms), egress receipts | Real egress declaration → recording/evidence → delivery |
-| Extensibility | 24 skills, 10 MCP presets, 92 tools, 5 playbooks, custom command/script/http/shell tools | Per-task assembly → effective next run |
+| Extensibility | 24 skills, 13 MCP presets, 92 tools, 5 playbooks, custom command/script/http/shell tools | Per-task assembly → effective next run |
 | Quality & ops | Goal gate, evidence grading, deterministic regression, eval harness, OTel, command/log audit | Acceptable, retestable, debuggable |
 
 > Most comparable projects cover one or two rows of this table and stop at "tool

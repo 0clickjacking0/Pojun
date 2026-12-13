@@ -2,15 +2,13 @@
 
 [🇨🇳 中文](README.md) | [🇬🇧 English](README.en.md) | [🇷🇺 Русский](README.ru.md) | **🇯🇵 日本語** | [🇰🇷 한국어](README.ko.md)
 
-<img src="screenshots/pojun-logo.png" width="96" alt="Pojun"/>
-
-<img src="screenshots/ja/pojun-dashboard.png" width="720" alt="Pojun — 戦況ステータス"/>
+<img src="screenshots/pojun-logo.png" width="88" alt="Pojun"/>
 
 # Pojun · 破军
 
 **AI 自律ペネトレーションテストプラットフォーム · 一言の目標から納品可能な脆弱性レポートまで**
 
-> 破军（ポジュン）— 北斗七星の第七星、決断と変局を司る星。<br/>
+> 破军（ポジュン）— 北斗七星の第七星、決断と変革を司る星。<br/>
 > 防御線の亀裂を見つけ、その亀裂を証明してみせる。
 
 [![Release](https://img.shields.io/github/v/release/chu0119/Pojun?label=バージョン&color=red)](https://github.com/chu0119/Pojun/releases)
@@ -23,6 +21,12 @@
 **Go モノリスバックエンド** · **Next.js 組み込みフロントエンド** · **PostgreSQL** · **マルチエージェント自律実行** · **完全なエビデンストレイル**
 
 📦 [ワンコマンドインストール](#クイックスタート) · 🧠 [単一スキル版 pojun-skill](https://github.com/chu0119/pojun-skill) — 本プラットフォームの手法を 1 スキルに凝縮、任意の AI エージェントで即利用可
+
+📊 **実環境での実測ベースライン（実際の許可案件、Kali 配備）**：12 タスク · 56,000+ ツール呼び出し · **295 件の確認済み脆弱性**（重大 28 / 高危険 140）· 完全無人
+
+<img src="screenshots/ja/pojun-dashboard.png" width="860" alt="Pojun — 戦況ステータス"/>
+
+<sub>↑ 戦況コンソール · UI は 中文 / English / Русский / 日本語 / 한국語 対応（合成デモデータ、[スクリーンショット](#スクリーンショット)参照）</sub>
 
 </div>
 
@@ -76,6 +80,20 @@ docker compose up -d
 
 ---
 
+## 🆕 最近の注目アップデート
+
+| 更新 | 意味 |
+|---|---|
+| **UI の 5 言語対応** | 中文 / English / Русский / 日本語 / 한국語：インストール時に選択、アップデート後も保持、設定で随時切替 — バッジ・テーブル・フォーム・サーバーメッセージまで含む |
+| **出口サーキットブレーカと自己修復** | 接続失敗が連続するとブレーカが作動、5→15→30→60→120 分のバックオフで自動復旧し、一時停止タスクを自動再開 — ネットワーク断でも案件は死にません |
+| **スケジューリング耐性** | 電価ピーク帯の自動一時停止・再開、クラッシュ後の自動復旧、タイムアウトタスクのその場再起動（グラフ・発見は無傷） |
+| **プランニングの可視化** | planner の各ラウンド・タイムアウト・失敗がタスクページにインライン表示 — ブラックボックス解消 |
+| **通知と保持** | DingTalk / WeCom / Feishu / Telegram / Webhook 配信とリトライ。トラフィック保持ポリシーは fail-closed の保護セット付き |
+
+> 内部版はさらに一代差の能力を追加：**ハニーポット対策の実行サンドボックス、OPSEC ガバナンスハブ、ポストエクスプロイト 4 ドメイン状態機械、サイバー犯罪取り締まりモジュール** — [📌 内部版リリースアナウンス](https://github.com/chu0119/Pojun/issues/133) 参照。
+
+---
+
 ## なぜ Pojun か
 
 「自律ペネトレ Agent = LLM がスキャナを呼び続ける」と思われがちですが、実際に
@@ -89,6 +107,10 @@ docker compose up -d
    スコープを忘れる。短すぎると攻撃チェーンを継げません。
 4. **境界は信頼できるか？** 「許可範囲のみ」と書いても、Bash・MCP・ブラウザ・プロキシが
    それぞれ別ルートで通信し、プラットフォームは実際の出口と実際のリクエストを知りません。
+
+**この 4 つの問題、他社の多くはプロンプトに委ねています。Pojun はすべてコードレベルの
+メカニズムにしました** — 目標ゲート、エビデンス grading と回帰、3 層コンテキスト、
+書き戻しガードと出口受領書 — 以下で順に展開します。
 
 Pojun の設計目標は「AI にもっとツールを呼ばせること」ではなく、規律あるペネトレーション
 エンジニアの働き方を実行可能なメカニズムへ分解すること：**目標は検収可能、発見は証明可能、
@@ -105,7 +127,7 @@ Pojun の設計目標は「AI にもっとツールを呼ばせること」で�
 | スコープ制御 | プロンプトに「範囲外禁止」 | タスクスコープ + 書き戻しガード + Program Profile によるネイティブ HTTP ハード制約 |
 | 出口 | トラフィックの実出口が不明 | タスク構築時に読み取り専用の出口受領書：ロール・キャプチャ・プロキシプール・UA |
 | 品質回帰 | 手動での再実行 | 内蔵 20 評価シナリオ + 決定論的 finding 回帰ライブラリ |
-| 攻撃面 | Web スキャン中心 | 小程序 / APK / ソース / JS / LLM / クラウド / AD / ミドルウェア / 無線 / コントラクト |
+| 攻撃面 | Web スキャン中心 | ミニプログラム / APK / ソース / JS / LLM / クラウド / AD / ミドルウェア / 無線 / コントラクト |
 | コスト | 単一チャネルがレート制限まで燃焼 | マルチチャネルローテーション + サーキットブレーカ + ロールルーティング + 予算ゲート + ツールルーティング学習 |
 
 > Pojun は「ワンクリックで全標的を突破する」ことを目指しません。許可された範囲内で
@@ -123,7 +145,7 @@ Pojun の設計目標は「AI にもっとツールを呼ばせること」で�
 3. **マルチ攻撃面**：AI/LLM、クラウド/K8s、Windows AD、15 プロトコルライブラリ（MQTT/AMQP/Kafka…）、
     無線/ハードウェア、スマートコントラクト — Web スキャンだけではありません。
 4. **出口インフラ**：プロキシプール + Clash/mihomo + SSH 踏み台 + C2 の 3 形態 + タスク別出口受領書。
-5. **組み立て可能なプラットフォーム**：24 スキル / 10 MCP プリセット / 92 ツール / 5 プレイブック /
+5. **組み立て可能なプラットフォーム**：24 スキル / 13 MCP プリセット / 92 ツール / 5 プレイブック /
     カスタムツール・エージェント — すべて UI 設定、次のエージェント組立で反映。
 6. **品質ループ**：目標ゲート + エビデンス grading + 決定論的回帰 + 20 評価シナリオ +
     OTel / コマンド / ログ監査。
@@ -135,7 +157,7 @@ Pojun の設計目標は「AI にもっとツールを呼ばせること」で�
 | フェーズ | Pojun の動作 |
 |---|---|
 | **入力** | 一行の目標 + 許可範囲（ドメイン/IP/企業）；任意で SRC Program Profile（プラットフォーム、scope、excluded、RPS、時間窓、並行数、dry-run） |
-| **専門面** | 小程序（wxapkg）/ APK / ソース / JS / AI-LLM / クラウド-K8s / AD / ミドルウェアプロトコル / 無線 / コントラクト — 各自のスキルとツールチェーンをロードし、Web の型を無理に当てはめない |
+| **専門面** | ミニプログラム（wxapkg）/ APK / ソース / JS / AI-LLM / クラウド-K8s / AD / ミドルウェアプロトコル / 無線 / コントラクト — 各自のスキルとツールチェーンをロードし、Web の型を無理に当てはめない |
 | **分解** | goals エージェントが「最終検収可能目標 + criteria」を生成。偵察・スキャン・検証といった過程を最終目標にすることを禁止 |
 | **オーケストレーション** | planner が二重グラフの状況を読み、アンカー付き intent を 0〜4 件 frontier へ投入。worker は CAS で 1 件ずつ取得 |
 | **実行** | ネイティブ `http_request` / `session_login` / バックグラウンドジョブ / タスク単位スクリプト / Bash / MCP。HTTP(S) は MITM 経由でリクエスト単位に記録 |
@@ -162,7 +184,7 @@ Pojun の設計目標は「AI にもっとツールを呼ばせること」で�
 
 **タスク実行とヒューマンインループ**
 
-| タスク作戦台：planner の状況判断と worker の実行セッションをリアルタイム表示 | タスク概要：目標達成・出口受領書・Program Profile・ログイン凭証 |
+| タスク作戦台：planner の状況判断と worker の実行セッションをリアルタイム表示 | タスク概要：目標達成・出口受領書・Program Profile・ログイン認証情報 |
 | :---: | :---: |
 | ![タスク詳細](screenshots/ja/pojun-task-detail.png) | ![タスク概要](screenshots/ja/pojun-task-overview.png) |
 
@@ -194,7 +216,7 @@ Pojun の設計目標は「AI にもっとツールを呼ばせること」で�
 | :---: | :---: |
 | ![モデル](screenshots/ja/pojun-llm.png) | ![ホスト環境](screenshots/ja/pojun-hostenv.png) |
 
-| システム設定：セキュリティ強化・通知保持・表示言語（5 言語）切り替え | ログイン：初回インストール時に言語を選択 — 5 言語を即 利用可能 |
+| システム設定：セキュリティ強化・通知保持・表示言語（5 言語）切り替え | ログイン：初回インストール時に言語を選択 — 5 言語をすぐに利用可能 |
 | :---: | :---: |
 | ![システム設定](screenshots/ja/pojun-settings.png) | ![ログイン](screenshots/ja/pojun-login.png) |
 
@@ -232,13 +254,13 @@ Pojun の設計目標は「AI にもっとツールを呼ばせること」で�
 | APK / モバイル | `apk-reverse` スキル、jadx/apktool/aapt/adb/frida/objection、再パックの脚本化 | パッケージハッシュ証跡 → API・署名・秘密鍵 → バックエンド API ペネトレ |
 | ソース / フロント | `source-code-hunting` スキル、`js_audit` の sourcemap 復元、semgrep/gitleaks | ソース行 → 到達性検証 → 実リクエスト証跡 |
 | AI / LLM アプリ | `ai-llm-app-attack` スキル、プロンプト注入/RAG/ツール濫用の手法 | 対話・ツール呼び出し・OOB 証跡 → finding |
-| クラウド / K8s | `cloud-attack-methods` スキル、メタデータ/STS/IAM/オブジェクトストレージ/K8s/CI-CD の経路 | 凭証ファクト → 読み取り専用の影響検証 → 証跡 |
+| クラウド / K8s | `cloud-attack-methods` スキル、メタデータ/STS/IAM/オブジェクトストレージ/K8s/CI-CD の経路 | 認証情報ファクト → 読み取り専用の影響検証 → 証跡 |
 | Windows AD | `active-directory-attack` スキル、impacket/netexec/certipy/BloodHound/kerbrute | ドメイン内経路 → 最小権限の証明 → 攻撃チェーンレポート |
 | ミドルウェアプロトコル | MQTT/AMQP/Kafka/MongoDB/MySQL/PostgreSQL/Redis/SOAP/GitLab/Splunk/ネットワーク機器クライアント | プロトコルレベルの列挙 → 設定・データ面の証跡 |
 | 無線 / ハードウェア / コントラクト | `wireless-hardware-attack`、`smart-contract-audit`、ファームウェア/ハードウェア手法 | 専門 finding と証跡添付 |
 | アセットマッピング | アセットグラフ、企業 scope、FOFA MCP、ScopeSentry 同期、カバレッジマトリクス | アセットの真値 → 計画 → カバレッジギャップ → レポート |
 | 出口インフラ | プロキシプール、Clash/mihomo 購読、SSH 踏み台、C2（3 形態）、出口受領書 | 実出口の宣言 → 記録・証跡 → 納品 |
-| 拡張性 | 24 スキル、10 MCP プリセット、92 ツール、5 プレイブック、カスタム command/script/http/shell ツール | タスク別に組立て → 次の実行から反映 |
+| 拡張性 | 24 スキル、13 MCP プリセット、92 ツール、5 プレイブック、カスタム command/script/http/shell ツール | タスク別に組立て → 次の実行から反映 |
 | 品質と運用 | 目標ゲート、エビデンス grading、決定論的回帰、評価 harness、OTel、コマンド/ログ監査 | 検収可能・再テスト可能・障害解析可能 |
 
 > 多くの類似プロジェクトはこの表の 1〜2 行しか満たし、「ツール出力」で止まります。
@@ -409,7 +431,7 @@ HexStrike（150+ セキュリティツールを橋接続）/ Context7 ドキュ�
 **92 項のホストツール / プロトコルライブラリ**（ヘルスチェック + 必要時導入）：ネットワーク・ホスト
 （nmap/masscan/naabu/tlsx/openssl/nc/ssh/tcpdump）、サブドメイン・DNS（subfinder/dig/dnsx/
 amass/gau/waybackurls）、Web・API（httpx/katana/ffuf/feroxbuster/gobuster/nikto/whatweb/
-dalfox/arjun/wafw00f/nuclei/sqlmap）、凭証・エクスプロイト（hydra/john/hashcat/impacket/
+dalfox/arjun/wafw00f/nuclei/sqlmap）、認証情報・エクスプロイト（hydra/john/hashcat/impacket/
 netexec/certipy/bloodhound-python/kerbrute/responder/evil-winrm/ysoserial/pwntools/searchsploit）、
 トンネル・横展開（chisel/ligolo-ng/socat/proxychains/sshuttle）、ポストエクスプロイト列挙
 （linpeas/winpeas/pspy/gitleaks/trivy）、モバイル（jadx/apktool/aapt/adb/frida/objection/
@@ -427,9 +449,9 @@ killwxapkg/wedecode）、ミドルウェアプロトコル（MQTT/AMQP/DB クラ
 | 重複排除 | タイトル/URL 一致 | マルチキー dedup（cve/root/endpoint/param）+ 統合タイムライン + タスク横断 |
 | 深掘り | 確認で終了 | 攻撃チェーン自動継続（次元 → 次のホップ）、L1→L4 昇格規律 |
 | 長時間タスク | 一度のタイムアウトで全滅 | バックグラウンドジョブ + タスク単位共有スクリプト + セッション再利用 |
-| トラフィック証跡 | 無し or スクショ | MITM のリクエスト単位保管 + 4 類バインディング + sha256 版本管理 + レポート参照 |
+| トラフィック証跡 | 無し or スクショ | MITM のリクエスト単位保管 + 4 類バインディング + sha256 バージョン管理 + レポート参照 |
 | 事後検証 | 手動での再実行 | finding 単位の決定論的回帰：proof 再生 + token/diff/status アサーション |
-| 攻撃面 | Web スキャン | 小程序 / APK / ソース / JS / LLM / クラウド / AD / ミドルウェア / 無線 / コントラクト |
+| 攻撃面 | Web スキャン | ミニプログラム / APK / ソース / JS / LLM / クラウド / AD / ミドルウェア / 無線 / コントラクト |
 | コンテキスト | 全履歴 / 単純切断 | Index 3KB / Summary 12KB / Raw オンデマンド。規律フィールドは圧縮しない |
 | スコープ | プロンプト制約 | タスクスコープ + 書き戻しガード + Program Profile のネイティブ HTTP ハード制約 |
 | 出口の透明性 | 未宣言 or プロキシ住所のみ | プロキシプール / Clash-mihomo / SSH 踏み台 / C2（3 形態）+ タスク別出口受領書 |
@@ -468,7 +490,7 @@ v0.4.138 時点で、この**組合せ**（目標ゲート + エビデンス gra
   変更は人間へ。
 - **再テストは手動のみ**：プラットフォームが自動で再テストを発火することはありません。回帰検査も
   紐付け済み proof トラフィックのみを再生し、状態変更メソッドは明示的な `allow_write` が必要。
-- **凭証衛生**：LLM キー / FOFA キー / プロキシ凭証はランタイム設定のみに存在。リポジトリ・
+- **認証情報衛生**：LLM キー / FOFA キー / プロキシ認証情報はランタイム設定のみに存在。リポジトリ・
   レポート・スクリーンショットには入りません。エクスポートとログはマスキング済み。
 - **境界への誠実さ**：Program Profile のハード制約が Coverage するのはネイティブ HTTP のみ。
   Bash/MCP の出口とスコープはプロンプト・ホストポリシー・操作者の規律に依存し、
