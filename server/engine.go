@@ -958,6 +958,11 @@ func (e *Engine) EmitSystemActivity(t *Task, summary string) {
 // failure is now LOGGED (it used to be swallowed by an `if err == nil`), so the
 // underlying DB error is finally visible for diagnosis.
 func (e *Engine) appendActivity(t *Task, r db.Activity) (int64, error) {
+	// 未装配存储的 Engine（单测里的规划收尾断言等）没有可写的 exploration。
+	// 不在这里兜底会空指针 panic：emitActivity 的调用方假定任务一定来自 DB。
+	if t == nil || t.Store == nil {
+		return 0, errors.New("activity store 未就绪")
+	}
 	var id int64
 	var err error
 	for attempt := 1; attempt <= 3; attempt++ {
