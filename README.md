@@ -1,5 +1,7 @@
 <div align="center">
 
+[🇨🇳 中文](README.md) | [🇬🇧 English](README.en.md) | [🇷🇺 Русский](README.ru.md) | [🇯🇵 日本語](README.ja.md) | [🇰🇷 한국어](README.ko.md)
+
 <img src="screenshots/pojun-logo.png" width="96" alt="Pojun"/>
 
 # 破军 Pojun
