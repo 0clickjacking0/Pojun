@@ -82,6 +82,10 @@ type Server struct {
 	totp          *totpStore
 	mfaChallenges *mfaChallengeStore
 
+	// 目标连续不可达熔断的退避自动重试（v0.12.19 下放 v0.4.137）。
+	egressMu     sync.Mutex
+	egressResume map[string]*egressResumeState
+
 	// 文档预览（v0.4.21）：Office/PDF 取样转图片，单 worker 串行（LibreOffice
 	// 的 UserInstallation 不能并发），queue 只放 artifact id。
 	previewOnce    sync.Once
@@ -325,7 +329,21 @@ func New(ctx context.Context, m *Manager, skillDir string, dataDir string, keyDi
 		defer s.cfgMu.Unlock()
 		return s.llmOn
 	})
-	// Wire DB-stored prompt templates into the agents (新版方案 §3.3 / §5a). With no
+
+	// 目标连续不可达（v0.4.137 下放 v0.12.18/19）：engine 判定命中后由 server 落地
+	// 自动暂停（DB 持久化 + 取消在跑会话 + 补偿），并安排退避自动恢复。
+	s.engine.SetAutoPause(func(t *Task, cause error) {
+		if _, err := s.applyTaskControlWithCause(t, "pause", cause); err != nil {
+			log.Printf("[egress] task %s 自动暂停失败: %v", t.ID, err)
+			return
+		}
+		// 退避自动重试：暂停不是终点，按 5/15/30/60/120 分钟恢复再试；
+		// 仍不可达会再次暂停并进入下一档退避。
+		delay, level := s.scheduleEgressResume(t.ID)
+		s.engine.EmitSystemActivity(t, fmt.Sprintf(
+			"目标连续不可达：已暂停，将在 %s 后自动恢复重试（第 %d 次退避；仍失败则继续按 5/15/30/60/120 分钟递增）。",
+			delay.Round(time.Second), level))
+	})	// Wire DB-stored prompt templates into the agents (新版方案 §3.3 / §5a). With no
 	// override row, agents keep their built-in defaults — behavior is unchanged.
 	if m.pg != nil {
 		agent.PromptOverride = func(key string) (string, bool) {
@@ -398,6 +416,7 @@ func New(ctx context.Context, m *Manager, skillDir string, dataDir string, keyDi
 		s.goBackground(func() { s.evidenceStore().RunGC(s.ctx) })
 		s.goBackground(s.recoverPendingPreviews)              // 文档预览：恢复上次未完成的队列（v0.4.23）
 		s.goBackground(s.recoverEmptyFindingReports)          // 空报告巡检：重启/崩溃后补写被中断的报告（v0.4.63）
+		s.goBackground(s.pruneNotificationHistory)            // 通知历史保留 90 天（v0.12.14 下放 v0.4.137）
 		s.seedPythonInterpreter()                             // 自定义脚本工具:开机检测 python 解释器入库(仅空时)
 		s.goBackground(func() { newScheduler(s).Run(s.ctx) }) // P3 触发器调度(定时/finding/目标事件),仅自定义 agent
 		// 漏洞 IM 推送投递引擎。与 Scheduler 并列但独立：推送的实时性要求(3s)
@@ -483,6 +502,7 @@ func (s *Server) Shutdown() {
 // Close releases process-scoped resources owned by Server. It is safe to call
 // repeatedly; listener.Manager.Stop is idempotent.
 func (s *Server) Close() {
+	s.stopAllEgressResumes()
 	if s == nil {
 		return
 	}
@@ -1697,6 +1717,8 @@ func (s *Server) control(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, 409, err.Error())
 		return
 	}
+	// 用户手动控制会接管节奏：取消平台排定的自动恢复并重置退避级别。
+	s.cancelEgressResume(t.ID)
 	writeJSON(w, 200, result)
 }
 
@@ -5405,4 +5427,37 @@ func zipDocxFiles(stage, zipPath string) error {
 		_, _ = f.Write(data)
 	}
 	return nil
+}
+
+// pruneNotificationHistory 是通知历史保留策略的后台驱动（v0.12.14 下放 v0.4.137）：
+// 每 24h 清理一次 90 天前的终态投递与不再被引用的已分派事件。pending/sending
+// 与未分派事件永不删。通知表小，但没有保留策略会无限增长。
+func (s *Server) pruneNotificationHistory() {
+	if s.m == nil || s.m.pg == nil {
+		return
+	}
+	const notifyKeepDays = 90
+	run := func() {
+		ctx, cancel := context.WithTimeout(s.ctx, 5*time.Minute)
+		defer cancel()
+		dN, eN, err := s.m.pg.PruneNotificationsBefore(ctx, time.Now().Add(-notifyKeepDays*24*time.Hour))
+		if err != nil {
+			log.Printf("[notify] 历史清理失败: %v", err)
+			return
+		}
+		if dN+eN > 0 {
+			log.Printf("[notify] 历史清理：删除投递 %d 条 / 事件 %d 条（保留 %d 天）", dN, eN, notifyKeepDays)
+		}
+	}
+	run() // 启动即清一次
+	t := time.NewTicker(24 * time.Hour)
+	defer t.Stop()
+	for {
+		select {
+		case <-s.ctx.Done():
+			return
+		case <-t.C:
+			run()
+		}
+	}
 }
