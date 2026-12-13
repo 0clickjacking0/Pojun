@@ -37,6 +37,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { api } from "@/lib/api";
+import { useT } from "@/lib/i18n/i18n-provider";
 import type { LLMProfile, Task } from "@/lib/types";
 
 import { PlanReviewSheet } from "./plan-review-sheet";
@@ -216,6 +217,7 @@ function TaskLLMControl({ task, profiles, onUpdated }: { task: Task; profiles: L
 
 function TaskDetailInner() {
   const router = useRouter();
+  const { t, tf } = useT();
   const searchParams = useSearchParams();
   const id = searchParams.get("id") ?? "";
   const [task, setTask] = React.useState<Task | null>(null);
@@ -410,29 +412,33 @@ function TaskDetailInner() {
   const terminal = ["done", "failed", "timeout"].includes(task.status);
   const archiveLifecycleEligible = terminal || paused || task.status === "paused";
   const canArchive = archiveLifecycleEligible && !task.archive_blocked_by_task_id;
-  let archiveDisabledReason = task.queued ? "排队中的任务必须先暂停" : "运行中的任务必须先暂停";
+  let archiveDisabledReason = task.queued
+    ? tf("tasks.archiveQueuedReason", "排队中的任务必须先暂停")
+    : tf("tasks.archiveRunningReason", "运行中的任务必须先暂停");
   if (archiveLifecycleEligible && task.archive_blocked_by_task_id) {
-    archiveDisabledReason = `任务被未归档任务 #${task.archive_blocked_by_task_id} 直接继承，请先归档依赖任务`;
+    archiveDisabledReason = tf("tasks.archiveInheritedReason", "任务被未归档任务 #{id} 直接继承，请先归档依赖任务", {
+      id: task.archive_blocked_by_task_id,
+    });
   }
   const engineMode = paused ? "paused" : (task.engine_mode ?? "idle");
   let controlVariant: "default" | "secondary" | "outline" = "outline";
   let controlIcon = <PauseIcon data-icon="inline-start" />;
-  let controlLabel = "暂停";
+  let controlLabel = t("tasks.control.pause");
   if (terminal) {
     controlVariant = "secondary";
     controlIcon = <CheckIcon data-icon="inline-start" />;
-    controlLabel = completed ? "已完成" : "已结束";
+    controlLabel = completed ? t("status.task.done") : tf("tasks.ended", "已结束");
   } else if (paused) {
     controlVariant = "default";
     controlIcon = <PlayIcon data-icon="inline-start" />;
-    controlLabel = "恢复";
+    controlLabel = t("tasks.control.resume");
   }
   const archiveTrigger = (
     <Button
       size="icon-sm"
       variant="ghost"
       disabled={!canArchive || archiving}
-      aria-label={canArchive ? "归档任务" : archiveDisabledReason}
+      aria-label={canArchive ? t("tasks.archive") : archiveDisabledReason}
     >
       {archiving ? <Spinner /> : <ArchiveIcon />}
     </Button>
@@ -471,15 +477,14 @@ function TaskDetailInner() {
               <AlertDialogTrigger asChild>{archiveTrigger}</AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
-                  <AlertDialogTitle>归档任务 #{task.id}？</AlertDialogTitle>
+                  <AlertDialogTitle>{tf("tasks.archiveTitle", "归档任务 #{id}？", { id: task.id })}</AlertDialogTitle>
                   <AlertDialogDescription>
-                    任务图谱、关联记录、独占资产与流量、工作文件和 LLM
-                    历史将压缩到冷存储。归档完成后可在任务列表的“已归档”页还原。
+                    {tf("tasks.archiveBody", "任务图谱、关联记录、独占资产与流量、工作文件和 LLM 历史将压缩到冷存储。归档完成后可在任务列表的“已归档”页还原。")}
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogCancel>取消</AlertDialogCancel>
-                  <AlertDialogAction onClick={() => void archiveTask()}>确认归档</AlertDialogAction>
+                  <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
+                  <AlertDialogAction onClick={() => void archiveTask()}>{tf("tasks.archiveConfirm", "确认归档")}</AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>
             </AlertDialog>
@@ -497,20 +502,20 @@ function TaskDetailInner() {
             variant={autopilot ? "default" : "outline"}
             onClick={toggleAutopilot}
             disabled={terminal || togglingAutopilot}
-            title="自主推进：停滞自动重规划、目标未达成不收尾、deadline 自动延长（审批门照常生效）"
+            title={tf("tasks.autopilotTip", "自主推进：停滞自动重规划、目标未达成不收尾、deadline 自动延长（审批门照常生效）")}
           >
             <BotIcon className="size-4" />
-            {autopilot ? "自主推进中" : "自主推进"}
+            {autopilot ? tf("tasks.autopilotOn", "自主推进中") : tf("tasks.autopilot", "自主推进")}
           </Button>
           <Button
             size="sm"
             variant="outline"
             onClick={() => setPlanReviewOpen(true)}
             disabled={terminal}
-            title="规划纠偏：调整优先级、暂停/恢复待领意图、纠偏或终止运行中意图，并把新方向作为提案交给规划者"
+            title={tf("tasks.planReviewTip", "规划纠偏：调整优先级、暂停/恢复待领意图、纠偏或终止运行中意图，并把新方向作为提案交给规划者")}
           >
             <BrainIcon className="size-4" />
-            规划纠偏
+            {tf("tasks.planReview", "规划纠偏")}
           </Button>
           <Button size="sm" variant={controlVariant} onClick={togglePause} disabled={terminal}>
             {controlIcon}
@@ -524,11 +529,11 @@ function TaskDetailInner() {
                   size="sm"
                   variant="outline"
                   disabled={restarting}
-                  aria-label={`重新启动超时任务 #${task.id}`}
-                  title="重新启动：超时预算重置后继续探索，图谱与发现保留"
+                  aria-label={tf("tasks.restartTimeoutAria", "重新启动超时任务 #{id}", { id: task.id })}
+                  title={tf("tasks.restartTip", "重新启动：超时预算重置后继续探索，图谱与发现保留")}
                 >
                   <RotateCcwIcon data-icon="inline-start" />
-                  重新启动
+                  {t("tasks.restart")}
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>
@@ -567,7 +572,7 @@ function TaskDetailInner() {
               className="h-7 px-2.5 text-xs"
               onClick={() => changeTab(g.tabs[0])}
             >
-              {g.label}
+              {tf(`tasks.group.${g.key}`, g.label)}
             </Button>
           ))}
         </div>
@@ -575,7 +580,7 @@ function TaskDetailInner() {
           <TabsList variant="default" className="flex-wrap">
             {TABS.filter((t) => TAB_GROUPS.find((g) => g.key === activeGroup)?.tabs.includes(t.value)).map((t) => (
               <TabsTrigger key={t.value} value={t.value}>
-                {t.label}
+                {tf(`tasks.tab.${t.value}`, t.label)}
                 {t.value === "intercept" && interceptPendingCount > 0 && (
                   <span className="ml-1.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-amber-500 px-1 font-semibold text-[10px] text-white leading-none">
                     {interceptPendingCount > 99 ? "99+" : interceptPendingCount}

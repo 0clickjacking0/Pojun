@@ -140,6 +140,7 @@ import type {
   TaskCategory,
   TaskStatus,
 } from "@/lib/types";
+import { useT } from "@/lib/i18n/i18n-provider";
 import { cn } from "@/lib/utils";
 import { BatchCreateDialog } from "./_components/batch-create-dialog";
 
@@ -328,14 +329,14 @@ function fmtDateTime(unix?: number): string {
   return `${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 
-const STATUS_OPTIONS: { value: TaskStatus; label: string }[] = [
-  { value: "created", label: "已创建" },
-  { value: "queued", label: "排队中" },
-  { value: "running", label: "运行中" },
-  { value: "paused", label: "已暂停" },
-  { value: "done", label: "已完成" },
-  { value: "failed", label: "失败" },
-  { value: "timeout", label: "已超时" },
+const STATUS_OPTIONS: { value: TaskStatus }[] = [
+  { value: "created" },
+  { value: "queued" },
+  { value: "running" },
+  { value: "paused" },
+  { value: "done" },
+  { value: "failed" },
+  { value: "timeout" },
 ];
 
 // Select 不接受空字符串 value,所以「无分类」在筛选器、新建表单和批量移动里
@@ -409,6 +410,7 @@ function compareTasks(left: Task, right: Task, field: TaskSortField, direction: 
 }
 
 export default function TasksPage() {
+  const { t, tf } = useT();
   const [activeTab, setActiveTab] = React.useState("current");
   const [tasks, setTasks] = React.useState<Task[]>([]);
   const [categories, setCategories] = React.useState<TaskCategory[]>([]);
@@ -966,9 +968,9 @@ export default function TasksPage() {
   return (
     <div className="flex min-w-0 flex-col gap-5">
       <StatHero
-        eyebrow="TARGETS / TASK QUEUE"
-        title="任务"
-        description="从目标接入到自主推进：管理任务描述、目标范围、LLM 配置链与执行状态。点击任务进入作战台查看 planner/worker 实时进展。"
+        eyebrow={t("tasks.eyebrow")}
+        title={t("tasks.title")}
+        description={t("tasks.description")}
         actions={
           <div className="flex flex-wrap items-center gap-2">
           <BatchCreateDialog onCreated={refreshCategoriesAndTasks} />
@@ -981,10 +983,10 @@ export default function TasksPage() {
           </div>
         }
         stats={[
-          { label: "运行中", value: tasks.filter((t) => taskEffectiveStatus(t) === "running").length },
-          { label: "排队", value: tasks.filter((t) => taskEffectiveStatus(t) === "queued").length },
+          { label: t("tasks.running"), value: tasks.filter((t) => taskEffectiveStatus(t) === "running").length },
+          { label: t("tasks.queued"), value: tasks.filter((t) => taskEffectiveStatus(t) === "queued").length },
           {
-            label: "漏洞",
+            label: t("tasks.table.findings"),
             value: tasks.reduce(
               (n, t) =>
                 n +
@@ -1002,8 +1004,8 @@ export default function TasksPage() {
       )}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="gap-4">
       <TabsList variant="line" className="mb-1">
-        <TabsTrigger value="current">当前任务</TabsTrigger>
-        <TabsTrigger value="archived">已归档</TabsTrigger>
+        <TabsTrigger value="current">{t("tasks.tab.current")}</TabsTrigger>
+        <TabsTrigger value="archived">{t("tasks.tab.archived")}</TabsTrigger>
       </TabsList>
       <TabsContent value="current">
         <Card>
@@ -1012,7 +1014,7 @@ export default function TasksPage() {
               <div className="relative w-full sm:max-w-xs">
                 <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
-                  placeholder="搜索描述 / 目标 / ID"
+                  placeholder={tf("tasks.searchPlaceholder", "搜索描述 / 目标 / ID")}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   className="pl-8"
@@ -1021,7 +1023,7 @@ export default function TasksPage() {
                   <button
                     type="button"
                     onClick={() => setQuery("")}
-                    aria-label="清除搜索"
+                    aria-label={tf("tasks.clearSearch", "清除搜索")}
                     className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                   >
                     <XIcon className="size-4" />
@@ -1030,14 +1032,14 @@ export default function TasksPage() {
               </div>
               <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v as TaskStatus | "all")}>
                 <SelectTrigger className="w-36">
-                  <SelectValue placeholder="状态" />
+                  <SelectValue placeholder={t("common.status")} />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectItem value="all">全部状态</SelectItem>
+                    <SelectItem value="all">{tf("tasks.filter.allStatuses", "全部状态")}</SelectItem>
                     {STATUS_OPTIONS.map((s) => (
                       <SelectItem key={s.value} value={s.value}>
-                        {s.label}
+                        {tf(`status.task.${s.value}`, "")}
                       </SelectItem>
                     ))}
                   </SelectGroup>
@@ -1045,12 +1047,12 @@ export default function TasksPage() {
               </Select>
               <Select value={categoryFilter} onValueChange={setCategoryFilter}>
                 <SelectTrigger className="w-40">
-                  <SelectValue placeholder="任务分类" />
+                  <SelectValue placeholder={tf("tasks.filter.category", "任务分类")} />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectItem value="all">全部分类</SelectItem>
-                    <SelectItem value={UNCATEGORIZED_VALUE}>未分类</SelectItem>
+                    <SelectItem value="all">{tf("tasks.filter.allCategories", "全部分类")}</SelectItem>
+                    <SelectItem value={UNCATEGORIZED_VALUE}>{tf("tasks.uncategorized", "未分类")}</SelectItem>
                     {categories.map((category) => (
                       <SelectItem key={category.id} value={String(category.id)}>
                         {category.name}
@@ -1064,9 +1066,9 @@ export default function TasksPage() {
               </span>
               {selectedIds.size > 0 && (
                 <>
-                  <span className="text-xs tabular-nums">已选 {selectedIds.size} 个</span>
+                  <span className="text-xs tabular-nums">{tf("tasks.selectedCount", "已选 {n} 个", { n: selectedIds.size })}</span>
                   <Button size="sm" variant="ghost" onClick={() => setSelectedIds(new Set())}>
-                    取消选择
+                    {tf("tasks.clearSelection", "取消选择")}
                   </Button>
                   {pausableTaskIDs.length > 0 && (
                     <Button
@@ -1080,7 +1082,7 @@ export default function TasksPage() {
                       ) : (
                         <PauseIcon data-icon="inline-start" />
                       )}
-                      暂停 {pausableTaskIDs.length}
+                      {t("tasks.control.pause")} {pausableTaskIDs.length}
                     </Button>
                   )}
                   {resumableTaskIDs.length > 0 && (
@@ -1095,7 +1097,7 @@ export default function TasksPage() {
                       ) : (
                         <PlayIcon data-icon="inline-start" />
                       )}
-                      继续 {resumableTaskIDs.length}
+                      {t("tasks.control.resume")} {resumableTaskIDs.length}
                     </Button>
                   )}
                   {archivableTaskIDs.length > 0 && (
@@ -1105,7 +1107,7 @@ export default function TasksPage() {
                       trigger={
                         <Button size="sm" variant="outline">
                           <ArchiveIcon data-icon="inline-start" />
-                          归档 {archivableTaskIDs.length}
+                          {tf("tasks.archiveN", "归档 {n}", { n: archivableTaskIDs.length })}
                         </Button>
                       }
                     />
@@ -1139,23 +1141,22 @@ export default function TasksPage() {
               llmReady === false ? (
                 // 冷启动第一屏：没配 LLM 时空列表只会让人茫然——直接给出下一步。
                 <div className="mx-4 flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed py-16 text-center lg:mx-6">
-                  <p className="font-medium text-sm text-foreground">先配置 LLM 通道，再创建第一个任务</p>
+                  <p className="font-medium text-sm text-foreground">{tf("tasks.emptyNoLLMTitle", "先配置 LLM 通道，再创建第一个任务")}</p>
                   <p className="text-muted-foreground max-w-md text-sm">
-                    探索由 LLM 多 Agent 驱动：没有可用通道，任务创建后也无法推进。
-                    支持 Anthropic / OpenAI / 任意 OpenAI 兼容网关，建议配 ≥2 个通道开启轮询。
+                    {tf("tasks.emptyNoLLMBody", "探索由 LLM 多 Agent 驱动：没有可用通道，任务创建后也无法推进。支持 Anthropic / OpenAI / 任意 OpenAI 兼容网关，建议配 ≥2 个通道开启轮询。")}
                   </p>
                   <Button asChild size="sm">
-                    <Link href="/system/llm">去配置 LLM</Link>
+                    <Link href="/system/llm">{tf("tasks.goConfigureLLM", "去配置 LLM")}</Link>
                   </Button>
                 </div>
               ) : (
                 <div className="mx-4 flex items-center justify-center rounded-lg border border-dashed py-20 text-muted-foreground text-sm lg:mx-6">
-                  暂无任务，点击右上角「新建任务」开始。
+                  {tf("tasks.emptyNoTasks", "暂无任务，点击右上角「新建任务」开始。")}
                 </div>
               )
             ) : filtered.length === 0 ? (
               <div className="mx-4 flex items-center justify-center rounded-lg border border-dashed py-20 text-muted-foreground text-sm lg:mx-6">
-                没有匹配的任务。
+                {tf("tasks.emptyNoMatch", "没有匹配的任务。")}
               </div>
             ) : (
               <>
@@ -1185,38 +1186,38 @@ export default function TasksPage() {
                       <Checkbox
                         checked={headerChecked}
                         onCheckedChange={(checked) => toggleSelectedPage(checked === true)}
-                        aria-label="选择本页全部任务"
+                        aria-label={tf("tasks.selectAllPage", "选择本页全部任务")}
                       />
                     </TableHead>
                     <SortableTaskHead
                       field="id"
-                      label="ID"
+                      label={t("tasks.table.id")}
                       activeField={sortField}
                       direction={sortDirection}
                       className="w-24 font-mono text-[11px]"
                       onSort={sortTasksBy}
                     />
-                    <TableHead>名称</TableHead>
-                    <TableHead className="hidden min-[1700px]:table-cell">描述</TableHead>
-                    <TableHead className="hidden min-[1700px]:table-cell">目标</TableHead>
+                    <TableHead>{t("tasks.table.name")}</TableHead>
+                    <TableHead className="hidden min-[1700px]:table-cell">{t("tasks.table.description")}</TableHead>
+                    <TableHead className="hidden min-[1700px]:table-cell">{t("tasks.table.goal")}</TableHead>
                     <SortableTaskHead
                       field="status"
-                      label="状态"
+                      label={t("tasks.table.status")}
                       activeField={sortField}
                       direction={sortDirection}
                       onSort={sortTasksBy}
                     />
-                    <TableHead className="hidden w-20 text-center xl:table-cell">目标进度</TableHead>
-                    <TableHead className="hidden w-32 text-center xl:table-cell" title="严重 / 高 / 中 / 低">
-                      漏洞
+                    <TableHead className="hidden w-20 text-center xl:table-cell">{t("tasks.table.goalProgress")}</TableHead>
+                    <TableHead className="hidden w-32 text-center xl:table-cell" title={tf("tasks.sevHeader", "严重 / 高 / 中 / 低")}>
+                      {t("tasks.table.findings")}
                     </TableHead>
-                    <TableHead className="w-24 text-center" title="运行中 Worker">
+                    <TableHead className="w-24 text-center" title={tf("shell.runningWorkers", "运行中 Worker")}>
                       Worker
                     </TableHead>
-                    <TableHead className="text-center">运行中 Worker</TableHead>
+                    <TableHead className="text-center">{tf("tasks.runningWorkersCol", "运行中 Worker")}</TableHead>
                     <SortableTaskHead
                       field="created"
-                      label="创建时间"
+                      label={tf("tasks.createdCol", "创建时间")}
                       activeField={sortField}
                       direction={sortDirection}
                       align="right"
@@ -1224,15 +1225,15 @@ export default function TasksPage() {
                     />
                     <SortableTaskHead
                       field="duration"
-                      label="运行时长"
+                      label={tf("tasks.durationCol", "运行时长")}
                       activeField={sortField}
                       direction={sortDirection}
                       align="right"
                       onSort={sortTasksBy}
                     />
-                    <TableHead className="hidden w-44 text-right min-[1700px]:table-cell" title="输入 / 缓存 / 输出（悬停单行查看精确值）">Token</TableHead>
+                    <TableHead className="hidden w-44 text-right min-[1700px]:table-cell" title={tf("tasks.tokenHeader", "输入 / 缓存 / 输出（悬停单行查看精确值）")}>{t("tasks.table.token")}</TableHead>
                     <TableHead className="sticky right-0 z-10 w-44 bg-card text-right shadow-[-1px_0_0_0_var(--border)]">
-                      操作
+                      {t("common.actions")}
                     </TableHead>
                   </TableRow>
                 </TableHeader>

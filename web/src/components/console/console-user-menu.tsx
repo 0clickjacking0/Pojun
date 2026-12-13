@@ -18,10 +18,12 @@ import {
 import { useCurrentUser } from "@/hooks/use-current-user";
 import { auth } from "@/lib/auth";
 import { withBase } from "@/lib/base-path";
+import { useT } from "@/lib/i18n/i18n-provider";
 import { getInitials } from "@/lib/utils";
 
 export function ConsoleUserMenu() {
   const user = useCurrentUser();
+  const { t } = useT();
   const [pwOpen, setPwOpen] = React.useState(false);
   const [revokeOpen, setRevokeOpen] = React.useState(false);
 
@@ -35,7 +37,7 @@ export function ConsoleUserMenu() {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button type="button" className="c-avatar-btn" aria-label="账户菜单">
+          <button type="button" className="c-avatar-btn" aria-label={t("shell.userMenu")}>
             <Avatar className="size-6">
               <AvatarImage src={user.avatar || undefined} alt={user.name} />
               <AvatarFallback className="bg-transparent text-[10px]">{getInitials(user.name)}</AvatarFallback>
@@ -58,16 +60,16 @@ export function ConsoleUserMenu() {
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => setPwOpen(true)}>
             <KeyRound />
-            修改密码
+            {t("shell.changePassword")}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setRevokeOpen(true)} className="text-destructive focus:text-destructive">
             <ShieldAlert />
-            吊销所有登录会话
+            {t("shell.revokeSessions")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={handleLogout} className="text-destructive focus:text-destructive">
             <LogOut />
-            退出登录
+            {t("shell.logout")}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

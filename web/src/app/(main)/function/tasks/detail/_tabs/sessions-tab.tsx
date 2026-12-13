@@ -54,6 +54,7 @@ import { api, sseUrl } from "@/lib/api";
 import { shouldSubmitOnKey, useChatSendMode } from "@/lib/chat-send-mode";
 import { MOCK } from "@/lib/mock/enabled";
 import { isBtwCommand } from "@/lib/side-questions";
+import { useT } from "@/lib/i18n/i18n-provider";
 import { taskAssetSourceLabel, taskAssetTypeLabel } from "@/lib/task-assets";
 import type {
   Activity,
@@ -300,7 +301,8 @@ const mainSessionId = (seg: number) => `s-main-${seg}`;
 // mainSessionKey 的 key 带任务前缀（见 taskScopedKey）——任务 3 与任务 4 的
 // "main:0" 在字面上相同，不加前缀会互相串。
 const mainSessionKey = (taskId: string, seg: number) => taskScopedKey(taskId, `main:${seg}`);
-const mainSessionTitle = (seg: number) => `主 Agent · 会话 #${seg + 1}`;
+// title 只存段号（i18n：展示层用 sessionDisplayTitle 拼完整标题）
+const mainSessionTitle = (seg: number) => `${seg + 1}`;
 const MAIN_ID = mainSessionId(0);
 const MAIN_SESSION: Session = {
   id: MAIN_ID,
@@ -531,6 +533,7 @@ function WorkerAssetBadge({ assets }: { assets: IntentAsset[] }) {
 }
 
 export function SessionsTab({ taskId }: { taskId: string }) {
+  const { t, tf } = useT();
   const approvalFocus = useApprovalFocus({ taskId });
   const [selectedSessionId, setActiveId] = React.useState(MAIN_ID);
   const focusSession = React.useMemo<Session | undefined>(() => {
@@ -1690,7 +1693,7 @@ export function SessionsTab({ taskId }: { taskId: string }) {
                 <ChevronDownIcon
                   className={cn("size-3.5 shrink-0 transition-transform lg:hidden", !listOpen && "-rotate-90")}
                 />
-                <span className="shrink-0">会话列表</span>
+                <span className="shrink-0">{t("sessions.listTitle")}</span>
                 {!listOpen && (
                   <>
                     <span className="min-w-0 truncate text-foreground lg:hidden" title={activeDisplayTitle}>
@@ -1710,17 +1713,19 @@ export function SessionsTab({ taskId }: { taskId: string }) {
                     "inline-flex items-center gap-1 text-[10px]",
                     sseLive ? "text-success" : "text-warning",
                   )}
-                  title={sseLive ? "实时连接正常" : "实时连接中断，正在自动重连（历史仍可见）"}
+                  title={sseLive
+                    ? t("sessions.liveOk")
+                    : t("sessions.liveBroken")}
                 >
                   {sseLive ? (
                     <>
                       <span className="size-1 animate-pulse rounded-full bg-success" />
-                      实时
+                      {t("sessions.live")}
                     </>
                   ) : (
                     <>
                       <WifiOffIcon className="size-3" />
-                      重连中
+                      {t("sessions.reconnecting")}
                     </>
                   )}
                 </span>
@@ -1730,7 +1735,7 @@ export function SessionsTab({ taskId }: { taskId: string }) {
               <Tooltip>
                 <TooltipTrigger asChild>
                   <div className="mt-2 flex min-w-0 flex-wrap items-center gap-1 text-muted-foreground text-xs">
-                    <span>任务总计</span>
+                    <span>{t("sessions.taskTotal")}</span>
                     <span>·</span>
                     <TokenMetrics
                       input={taskTokens.input_tokens}
@@ -1746,8 +1751,8 @@ export function SessionsTab({ taskId }: { taskId: string }) {
                   </div>
                 </TooltipTrigger>
                 <TooltipContent>
-                  输入 {(taskTokens.input_tokens ?? 0).toLocaleString()} · 输出 {(taskTokens.output_tokens ?? 0).toLocaleString()} ·
-                  缓存读取 {(taskTokens.cache_read_tokens ?? 0).toLocaleString()} · 缓存写入{" "}
+                  {t("sessions.in")} {(taskTokens.input_tokens ?? 0).toLocaleString()} · {t("sessions.out")} {(taskTokens.output_tokens ?? 0).toLocaleString()} ·
+                  {t("sessions.cacheR")} {(taskTokens.cache_read_tokens ?? 0).toLocaleString()} · {t("sessions.cacheW")}{" "}
                   {(taskTokens.cache_write_tokens ?? 0).toLocaleString()}
                   {taskCost ? (
                     <>
@@ -1785,8 +1790,8 @@ export function SessionsTab({ taskId }: { taskId: string }) {
                           type="button"
                           onClick={() => setConfirmNewMain(true)}
                           disabled={creatingMain}
-                          title="新建主 Agent 会话（清空上下文，任务状态保留）"
-                          aria-label="新建主 Agent 会话"
+                          title={t("sessions.newMainTitle")}
+                          aria-label={t("sessions.newMainAria")}
                           className="ml-auto flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] text-muted-foreground hover:bg-accent/60 hover:text-foreground disabled:opacity-50"
                         >
                           {creatingMain ? (
@@ -1794,7 +1799,7 @@ export function SessionsTab({ taskId }: { taskId: string }) {
                           ) : (
                             <PlusIcon className="size-3.5" />
                           )}
-                          新建
+                          {t("sessions.new")}
                         </button>
                       )}
                     </div>
@@ -1835,7 +1840,7 @@ export function SessionsTab({ taskId }: { taskId: string }) {
                         ) : (
                           <RotateCwIcon className="size-3.5" />
                         )}
-                        加载更早的 Worker
+                        {t("sessions.loadOlderWorkers")}
                       </button>
                     )}
                     {/* 继承来的 worker 会话（来自别的任务）折叠成独立分组，默认收起。
@@ -1897,7 +1902,7 @@ export function SessionsTab({ taskId }: { taskId: string }) {
                 );
               })}
               {mainLoaded && !ownWorkerSessions.length && (
-                <div className="px-2 py-1 text-muted-foreground text-xs">暂无运行中的 Worker 会话。</div>
+                <div className="px-2 py-1 text-muted-foreground text-xs">{t("sessions.noWorkers")}</div>
               )}
             </div>
           </ScrollArea>
@@ -1915,7 +1920,11 @@ export function SessionsTab({ taskId }: { taskId: string }) {
                 const meta = isWorker ? sessionMeta.get(active.id) : undefined;
                 // Worker: the intent moved into the transcript as a message, so the
                 // header shows a stable generic label (intent JSON stays on hover).
-                const title = isWorker ? "Worker 执行会话" : active.title;
+                const title = isWorker
+                  ? t("sessions.workerSession")
+                  : active.role === "mainagent"
+                    ? tf("sessions.mainSessionTitle", `主 Agent · 会话 #${active.seg ? active.seg + 1 : 1}`, { n: (active.seg ?? 0) + 1 })
+                    : active.title;
                 const titleEl = <span className="min-w-0 truncate font-medium text-sm">{title}</span>;
                 return meta?.json ? (
                   <Tooltip>
@@ -1989,9 +1998,9 @@ export function SessionsTab({ taskId }: { taskId: string }) {
                       </span>
                     </TooltipTrigger>
                     <TooltipContent>
-                      输入 {(activeTokens.input_tokens ?? 0).toLocaleString()} · 输出{" "}
-                      {(activeTokens.output_tokens ?? 0).toLocaleString()} · 缓存读取{" "}
-                      {(activeTokens.cache_read_tokens ?? 0).toLocaleString()} · 缓存写入{" "}
+                      {t("sessions.in")} {(activeTokens.input_tokens ?? 0).toLocaleString()} · {t("sessions.out")}{" "}
+                      {(activeTokens.output_tokens ?? 0).toLocaleString()} · {t("sessions.cacheR")}{" "}
+                      {(activeTokens.cache_read_tokens ?? 0).toLocaleString()} · {t("sessions.cacheW")}{" "}
                       {(activeTokens.cache_write_tokens ?? 0).toLocaleString()}
                     </TooltipContent>
                   </Tooltip>
@@ -2002,7 +2011,7 @@ export function SessionsTab({ taskId }: { taskId: string }) {
                     {fmtDuration(runDuration)}
                   </span>
                 )}
-                {isMain && <span>可交互</span>}
+                {isMain && <span>{t("sessions.interactive")}</span>}
               </div>
             </div>
             {(() => {
@@ -2045,7 +2054,7 @@ export function SessionsTab({ taskId }: { taskId: string }) {
                 {activeState?.loadingMore && (
                   <div className="flex items-center justify-center gap-2 pb-2 text-muted-foreground text-xs">
                     <Loader2Icon className="size-3.5 animate-spin" />
-                    加载更早历史…
+                    {t("sessions.loadEarlier")}
                   </div>
                 )}
                 {showLoader ? (
@@ -2076,7 +2085,7 @@ export function SessionsTab({ taskId }: { taskId: string }) {
                   />
                 ) : (
                   <div className="pl-9 text-muted-foreground text-xs">
-                    {isMain ? "还没有对话。在下方给主 Agent 发消息，引导探索方向或介入流程。" : "暂无活动记录。"}
+                    {isMain ? t("sessions.emptyMain") : t("sessions.emptyNone")}
                   </div>
                 )}
               </div>
@@ -2119,7 +2128,7 @@ export function SessionsTab({ taskId }: { taskId: string }) {
                     rows={1}
                     aria-label="给主 Agent 发消息"
                     placeholder={
-                      mainBusy ? "主 Agent 正在运行，可输入 /btw 提问…" : "给主 Agent 发消息，@ 引用漏洞、资产等…"
+                      mainBusy ? t("sessions.mainBusyPlaceholder") : t("sessions.mainPlaceholder")
                     }
                     value={input}
                     disabled={sending}

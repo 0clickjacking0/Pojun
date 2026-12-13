@@ -11,9 +11,13 @@ import { api } from "@/lib/api";
 import { withBase } from "@/lib/base-path";
 
 import { CONSOLE_DOMAINS, domainForPath } from "./console-nav";
+import { useNavLabels } from "./use-nav-labels";
+import { useT } from "@/lib/i18n/i18n-provider";
 
 export function ConsoleRail() {
   const pathname = usePathname();
+  const { domainLabel } = useNavLabels();
+  const { tf } = useT();
   const activeId = domainForPath(pathname).domain.id;
   const [workers, setWorkers] = React.useState<number | null>(null);
 
@@ -36,8 +40,8 @@ export function ConsoleRail() {
   }, []);
 
   return (
-    <aside className="c-rail" aria-label="作战域">
-      <Link prefetch={false} href="/dashboard" className="c-brand" aria-label="破军">
+    <aside className="c-rail" aria-label={tf("shell.railDomain", "作战域")}>
+      <Link prefetch={false} href="/dashboard" className="c-brand" aria-label="Pojun">
         {/* 沿用原品牌标（劈星），不另造符号 */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {/* 品牌图由模块导入（不在 public/，避免未鉴权可枚举的稳定 URL） */}
@@ -47,6 +51,7 @@ export function ConsoleRail() {
       <nav className="c-nav">
         {CONSOLE_DOMAINS.map((domain) => {
           const Icon = domain.icon;
+          const label = domainLabel(domain);
           return (
             <Link
               prefetch={false}
@@ -54,16 +59,16 @@ export function ConsoleRail() {
               href={domain.home}
               className="c-nav-item"
               data-active={domain.id === activeId}
-              title={domain.label}
+              title={label}
             >
               <Icon aria-hidden />
-              <span>{domain.label}</span>
+              <span>{label}</span>
             </Link>
           );
         })}
       </nav>
 
-      <div className="c-rail-foot" title="运行中 Worker">
+      <div className="c-rail-foot" title={tf("shell.runningWorkers", "运行中 Worker")}>
         <b className="tabular-nums">{workers ?? "—"}</b>
         <span>WORKERS</span>
       </div>

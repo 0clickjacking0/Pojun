@@ -53,6 +53,7 @@ import type {
   FindingStatus,
   Severity,
 } from "@/lib/types";
+import { useT } from "@/lib/i18n/i18n-provider";
 import { cn } from "@/lib/utils";
 
 import { AssetTree, assetPathOf } from "./_components/asset-tree";
@@ -132,6 +133,7 @@ const EMPTY_STATS: FindingStats = {
 };
 
 export default function FindingsPage() {
+  const { t, tf } = useT();
   const [view, setView] = React.useState<FindingView>("flat");
   const [severity, setSeverity] = React.useState<"all" | Severity>("all");
   const [status, setStatus] = React.useState<"all" | FindingStatus>("all");
@@ -755,12 +757,12 @@ export default function FindingsPage() {
   }
 
   const statCards = [
-    { label: "发现总数", value: stats.total, tone: "neutral" as const, icon: <BugIcon className="size-3" /> },
-    { label: "待处理", value: stats.pending, tone: "warn" as const, icon: <ClockIcon className="size-3" /> },
-    { label: "严重", value: stats.critical, tone: "danger" as const, icon: <ShieldAlertIcon className="size-3" /> },
-    { label: "高危", value: stats.high, tone: "danger" as const, icon: <TriangleAlertIcon className="size-3" /> },
-    { label: "中危", value: stats.medium, tone: "warn" as const, icon: <TriangleAlertIcon className="size-3" /> },
-    { label: "低危", value: stats.low, tone: "neutral" as const, icon: <InfoIcon className="size-3" /> },
+    { label: tf("findings.stat.total", "发现总数"), value: stats.total, tone: "neutral" as const, icon: <BugIcon className="size-3" /> },
+    { label: t("status.finding.pending"), value: stats.pending, tone: "warn" as const, icon: <ClockIcon className="size-3" /> },
+    { label: t("status.severity.critical"), value: stats.critical, tone: "danger" as const, icon: <ShieldAlertIcon className="size-3" /> },
+    { label: t("status.severity.high"), value: stats.high, tone: "danger" as const, icon: <TriangleAlertIcon className="size-3" /> },
+    { label: t("status.severity.medium"), value: stats.medium, tone: "warn" as const, icon: <TriangleAlertIcon className="size-3" /> },
+    { label: t("status.severity.low"), value: stats.low, tone: "neutral" as const, icon: <InfoIcon className="size-3" /> },
   ];
 
   // 导出弹窗里「当前筛选」的条数:两个视图的筛选一致,只是统计口径来源不同。
@@ -799,7 +801,7 @@ export default function FindingsPage() {
           </div>
         ) : (
           <>
-            <FindingsTable items={flat.items} selectAllLabel="选择当前页全部" {...rowProps} />
+            <FindingsTable items={flat.items} selectAllLabel={tf("findings.selectAllPage", "选择当前页全部")} {...rowProps} />
             <TablePagination
               page={flatPage}
               pageSize={flatPageSize}
@@ -820,15 +822,15 @@ export default function FindingsPage() {
   return (
     <div className="flex flex-1 flex-col gap-4 md:gap-6">
       <PageHeader
-        eyebrow="RESULTS / FINDINGS"
-        title="漏洞发现"
-        description="跨任务汇总已验证漏洞。强键（同根因 / CVE / 参数 / 端点）的重复上报会自动合并，弱键只给出合并候选；证据与来源保留在更新记录中。"
+        eyebrow={t("findings.eyebrow")}
+        title={t("findings.title")}
+        description={t("findings.description")}
         tabs={
           <Tabs value={view} onValueChange={(v) => setView(v as FindingView)}>
             <TabsList variant="line">
-              <TabsTrigger value="flat">全部发现</TabsTrigger>
-              <TabsTrigger value="grouped">按任务分组</TabsTrigger>
-              <TabsTrigger value="asset">按资产</TabsTrigger>
+              <TabsTrigger value="flat">{t("findings.tab.flat")}</TabsTrigger>
+              <TabsTrigger value="grouped">{t("findings.tab.grouped")}</TabsTrigger>
+              <TabsTrigger value="asset">{t("findings.tab.asset")}</TabsTrigger>
             </TabsList>
           </Tabs>
         }
@@ -842,8 +844,8 @@ export default function FindingsPage() {
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="检索漏洞内容"
-              aria-label="检索漏洞内容"
+              placeholder={t("findings.searchPlaceholder")}
+              aria-label={t("findings.searchPlaceholder")}
             />
             <InputGroupAddon>
               <SearchIcon aria-hidden="true" />
@@ -860,14 +862,14 @@ export default function FindingsPage() {
           >
             {(
               [
-                ["all", "全部"],
-                ["critical", "严重"],
-                ["high", "高危"],
-                ["medium", "中危"],
-                ["low", "低危"],
+                ["all", t("common.all")],
+                ["critical", t("status.severity.critical")],
+                ["high", t("status.severity.high")],
+                ["medium", t("status.severity.medium")],
+                ["low", t("status.severity.low")],
               ] as const
             ).map(([val, label]) => (
-              <ToggleGroupItem key={val} value={val} aria-label={`按${label}等级筛选`}>
+              <ToggleGroupItem key={val} value={val} aria-label={label}>
                 {label}
               </ToggleGroupItem>
             ))}
@@ -875,13 +877,13 @@ export default function FindingsPage() {
 
           <Select value={status} onValueChange={(v) => setStatus(v as "all" | FindingStatus)}>
             <SelectTrigger size="sm" className="w-32">
-              <SelectValue placeholder="状态" />
+              <SelectValue placeholder={t("common.status")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">全部状态</SelectItem>
+              <SelectItem value="all">{tf("findings.filter.allStatuses", "全部状态")}</SelectItem>
               {FINDING_STATUSES.map((st) => (
                 <SelectItem key={st} value={st}>
-                  {statusMeta("finding", st).label}
+                  {t(`status.finding.${st}`)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -889,10 +891,10 @@ export default function FindingsPage() {
 
           <Select value={vulnclass} onValueChange={setVulnclass}>
             <SelectTrigger size="sm" className="w-40">
-              <SelectValue placeholder="漏洞类型" />
+              <SelectValue placeholder={tf("findings.filter.type", "漏洞类型")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">全部类型</SelectItem>
+              <SelectItem value="all">{tf("findings.filter.allTypes", "全部类型")}</SelectItem>
               {stats.vulnclasses.map((vc) => (
                 <SelectItem key={vc} value={vc}>
                   {vc}
@@ -903,14 +905,14 @@ export default function FindingsPage() {
 
           <Select value={task} onValueChange={setTask}>
             <SelectTrigger size="sm" className="w-48">
-              <SelectValue placeholder="任务" />
+              <SelectValue placeholder={tf("findings.filter.task", "任务")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">全部任务</SelectItem>
-              <SelectItem value={UNASSIGNED_TASK}>未关联 / 任务已删除</SelectItem>
+              <SelectItem value="all">{tf("findings.filter.allTasks", "全部任务")}</SelectItem>
+              <SelectItem value={UNASSIGNED_TASK}>{tf("findings.unassignedTask", "未关联 / 任务已删除")}</SelectItem>
               {(stats.tasks ?? []).map((t) => {
                 const id = String(t.id);
-                const label = t.name || t.description || `任务 #${id}（已删除）`;
+                const label = t.name || t.description || tf("findings.deletedTask", `任务 #${id}（已删除）`, { id });
                 return (
                   <SelectItem key={id} value={id}>
                     <span className="flex w-full items-center gap-2">
@@ -933,17 +935,19 @@ export default function FindingsPage() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="severity">按严重度</SelectItem>
-              <SelectItem value="time">按时间</SelectItem>
+              <SelectItem value="severity">{tf("findings.sortSeverity", "按严重度")}</SelectItem>
+              <SelectItem value="time">{tf("findings.sortTime", "按时间")}</SelectItem>
             </SelectContent>
           </Select>
 
           <div className="ml-auto flex items-center gap-3">
             {selectedIds.size > 0 && (
-              <span className="text-muted-foreground text-xs tabular-nums">已选 {selectedIds.size} 条</span>
+              <span className="text-muted-foreground text-xs tabular-nums">
+                {tf("findings.selectedCount", "已选 {n} 条", { n: selectedIds.size })}
+              </span>
             )}
             <Button size="sm" variant="outline" onClick={openExport}>
-              <DownloadIcon /> 导出
+              <DownloadIcon /> {tf("findings.export", "导出")}
             </Button>
           </div>
         </div>

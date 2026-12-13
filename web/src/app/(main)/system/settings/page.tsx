@@ -6,6 +6,7 @@ import { CpuIcon, DatabaseIcon, FlaskConicalIcon, GaugeIcon, KeyboardIcon, Radio
 import { toast } from "sonner";
 
 import { PageHeader } from "@/components/page-header";
+import { useT } from "@/lib/i18n/i18n-provider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -27,6 +28,7 @@ import { PeakValleyCard } from "./_components/peak-valley-card";
 import { ResourceCard } from "./_components/resource-card";
 
 export default function SystemSettingsPage() {
+  const { t, tf } = useT();
   const [trafficCapture, setTrafficCapture] = React.useState(false);
   const [trafficMode, setTrafficMode] = React.useState<"off" | "evidence" | "full">("off");
   const [retentionCfg, setRetentionCfg] = React.useState({
@@ -564,19 +566,19 @@ export default function SystemSettingsPage() {
   return (
     <div className="flex flex-1 flex-col gap-4 md:gap-6">
       <PageHeader
-        eyebrow="SYSTEM / SETTINGS"
-        title="系统配置"
-        description="全局运行时开关：更新、执行并发、自主推进边界、网络与流量、模型上下文与维护。任务级覆盖在任务详情中设置。"
+        eyebrow={t("settings.eyebrow")}
+        title={t("settings.title")}
+        description={t("settings.description")}
       />
 
       {/* 两列网格 + 分区标题（参考内部版）：卡片按语义分组、同行等高；
           分区标题本身是 col-span-2 的网格项，因此总在新区块行首。 */}
       <div className="grid grid-cols-1 items-stretch gap-4 md:gap-6 lg:grid-cols-2 [&_[data-slot=card]]:h-full [&_[data-slot=card-content]]:flex-1">
-        <div className="order-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:col-span-2">版本更新</div>
+        <div className="order-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:col-span-2">{t("settings.section.version")}</div>
         <div className="order-2 lg:col-span-2 [&_[data-slot=card]]:h-full">
           <UpdateCard />
         </div>
-        <div className="order-12 text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:col-span-2">安全与管理</div>
+        <div className="order-12 text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:col-span-2">{t("settings.section.security")}</div>
         <div className="order-13 lg:col-span-2 [&_[data-slot=card]]:h-full">
           <LanguageCard />
         </div>
@@ -589,14 +591,14 @@ export default function SystemSettingsPage() {
         <div className="order-15 lg:col-span-2 [&_[data-slot=card]]:h-full">
           <PathPrefixCard />
         </div>
-        <div className="order-22 text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:col-span-2">网络与流量</div>
-        <div className="order-20 text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:col-span-2">执行与并发</div>
+        <div className="order-22 text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:col-span-2">{t("settings.section.network")}</div>
+        <div className="order-20 text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:col-span-2">{t("settings.section.runtime")}</div>
         <div className="order-21 lg:col-span-1 [&_[data-slot=card]]:h-full">
           <PeakValleyCard />
         </div>
-        <div className="order-30 text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:col-span-2">模型与上下文</div>
-        <div className="order-40 text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:col-span-2">功能与偏好</div>
-        <div className="order-50 text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:col-span-2">系统维护</div>
+        <div className="order-30 text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:col-span-2">{t("settings.section.model")}</div>
+        <div className="order-40 text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:col-span-2">{t("settings.section.prefs")}</div>
+        <div className="order-50 text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:col-span-2">{t("settings.section.maintenance")}</div>
 
         <Card className="order-13">
           <CardHeader>

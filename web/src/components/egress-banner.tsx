@@ -8,17 +8,9 @@ import { ShieldAlertIcon, ShieldXIcon } from "lucide-react";
 
 import { api } from "@/lib/api";
 import type { EgressStatus } from "@/lib/types";
+import { useT } from "@/lib/i18n/i18n-provider";
 
 const POLL_MS = 15_000;
-
-const SOURCE_LABEL: Record<EgressStatus["source"], string> = {
-  recording: "录制代理",
-  pool: "代理池",
-  global: "全局代理",
-  "strict-block": "严格出口阻断",
-  "recording-unavailable": "录制代理未启动",
-  direct: "直连",
-};
 
 /**
  * 常驻出口横幅：只在「被严格出口阻断（红色）」或「本会直连泄漏（琥珀色）」时出现。
@@ -26,6 +18,7 @@ const SOURCE_LABEL: Record<EgressStatus["source"], string> = {
  * 出口异常是安全状态，不允许被手动隐藏。
  */
 export function EgressBanner() {
+  const { t } = useT();
   const [status, setStatus] = React.useState<EgressStatus | null>(null);
   const [failed, setFailed] = React.useState(false);
 
@@ -60,6 +53,7 @@ export function EgressBanner() {
   const leaking = !blocked && !!status.leaking;
   if (!blocked && !leaking) return null;
 
+  const sourceLabel = t(`shell.egress.source.${status.source}`);
   return (
     <div
       role="alert"
@@ -70,17 +64,19 @@ export function EgressBanner() {
       }
     >
       {blocked ? <ShieldXIcon className="size-4 shrink-0" /> : <ShieldAlertIcon className="size-4 shrink-0" />}
-      <span className="font-medium">{blocked ? "严格出口已阻断目标流量" : "目标流量将直连（出口泄漏风险）"}</span>
+      <span className="font-medium">{blocked ? t("shell.egress.blockedTitle") : t("shell.egress.leakingTitle")}</span>
       <span className="min-w-0 break-words">
         {status.reason ||
-          (blocked ? "没有可用的出口代理" : `已配置出口但本次解析为直连（来源：${SOURCE_LABEL[status.source]}）`)}
+          (blocked
+            ? t("shell.egress.noProxy")
+            : `${t("shell.egress.directResolved")}（${t("shell.egress.sourcePrefix")}：${sourceLabel}）`)}
       </span>
       <span className="ml-auto flex shrink-0 items-center gap-3">
         <Link className="underline underline-offset-2 hover:no-underline" href="/system/proxypool">
-          代理池
+          {t("shell.egress.pool")}
         </Link>
         <Link className="underline underline-offset-2 hover:no-underline" href="/system/settings">
-          出口设置
+          {t("shell.egress.settings")}
         </Link>
       </span>
     </div>

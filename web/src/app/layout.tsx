@@ -13,6 +13,7 @@ import { PREFERENCE_DEFAULTS } from "@/lib/preferences/preferences-config";
 import { AssetBootScript } from "@/scripts/asset-boot";
 import { LocaleBootScript } from "@/scripts/locale-boot";
 import { ThemeBootScript } from "@/scripts/theme-boot";
+import { LocaleGate } from "@/lib/i18n/locale-gate";
 import { PreferencesStoreProvider } from "@/stores/preferences/preferences-provider";
 
 import "./globals.css";
@@ -53,12 +54,14 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             navbarStyle={navbar_style}
             font={font}
           >
-            <ConfirmProvider>
-              {children}
-              <BuildGuard />
-              <AssetFailureGuard />
-            </ConfirmProvider>
-            <Toaster />
+            <LocaleGate>
+              <ConfirmProvider>
+                {children}
+                <BuildGuard />
+                <AssetFailureGuard />
+              </ConfirmProvider>
+              <Toaster />
+            </LocaleGate>
           </PreferencesStoreProvider>
         </TooltipProvider>
       </body>

@@ -13,6 +13,7 @@ import * as React from "react";
 
 import { api } from "@/lib/api";
 import type { StatusBar as StatusBarData } from "@/lib/types";
+import { useT } from "@/lib/i18n/i18n-provider";
 import { cn } from "@/lib/utils";
 
 function fmtBytesGB(n: number): string {
@@ -39,6 +40,7 @@ function pct(v: number): string {
 }
 
 export function StatusBar() {
+  const { t } = useT();
   const [data, setData] = React.useState<StatusBarData | null>(null);
 
   React.useEffect(() => {
@@ -96,22 +98,22 @@ export function StatusBar() {
       aria-live="off"
     >
       <span className={cn("tabular-nums", hot(cpu) && "font-medium text-destructive")}>
-        CPU {pct(cpu)}
+        {t("shell.status.cpu")} {pct(cpu)}
       </span>
       <span aria-hidden className="h-3 w-px shrink-0 bg-border" />
       <span className="tabular-nums">
-        内存 {pct(memPct)}
+        {t("shell.status.mem")} {pct(memPct)}
         {available && data && data.mem_total > 0 && (
           <span className="hidden text-muted-foreground/70 sm:inline"> / {fmtBytesGB(data.mem_total)}</span>
         )}
       </span>
       <span aria-hidden className="h-3 w-px shrink-0 bg-border" />
       <span className={cn("tabular-nums", hot(disk) && "font-medium text-destructive")}>
-        磁盘 {pct(disk)}
+        {t("shell.status.disk")} {pct(disk)}
       </span>
       <span aria-hidden className="h-3 w-px shrink-0 bg-border" />
       <span className="tabular-nums">
-        <span className="hidden sm:inline">运行 </span>
+        <span className="hidden sm:inline">{t("shell.status.uptime")} </span>
         {available ? fmtUptime(uptime) : "—"}
       </span>
     </div>

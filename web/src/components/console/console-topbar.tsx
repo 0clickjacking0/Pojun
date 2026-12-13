@@ -27,11 +27,14 @@ import { cn } from "@/lib/utils";
 
 import { domainForPath } from "./console-nav";
 import { ConsoleUserMenu } from "./console-user-menu";
+import { useNavLabels } from "./use-nav-labels";
+import { useT } from "@/lib/i18n/i18n-provider";
 
 // 版本/代次小徽标（公开版 v0.4.136 保留旧全局头的信息量）：服务器版本 +
 // 「本页前端代次落后于服务器」的琥珀提示。构建守卫（build-guard）已做全局
 // 横幅，这里是常驻的静态指示。
 function VersionChip() {
+  const { t, tf } = useT();
   const [version, setVersion] = React.useState("");
   const [stale, setStale] = React.useState(false);
 
@@ -54,9 +57,13 @@ function VersionChip() {
         "hidden font-medium text-[10px] tracking-wide tabular-nums sm:inline",
         stale ? "text-amber-600 dark:text-amber-400" : "text-muted-foreground",
       )}
-      title={stale ? "本页前端代次落后于服务器，刷新后更新（/api/version）" : "服务器版本（/api/version）"}
+      title={
+        stale
+          ? tf("shell.versionStaleTip", "本页前端代次落后于服务器，刷新后更新（/api/version）")
+          : tf("shell.versionTip", "服务器版本（/api/version）")
+      }
     >
-      {stale ? "代次落后 · " : "版本 · "}
+      {stale ? t("shell.chipStale") : t("shell.chipVersion")}
       {version}
     </span>
   );
@@ -65,6 +72,8 @@ function VersionChip() {
 export function ConsoleTopbar() {
   const pathname = usePathname();
   const { domain, item } = domainForPath(pathname);
+  const { domainLabel, entryTitle } = useNavLabels();
+  const { tf } = useT();
   const [workers, setWorkers] = React.useState<number | null>(null);
   const activeRef = React.useRef<HTMLAnchorElement | null>(null);
 
@@ -116,6 +125,7 @@ export function ConsoleTopbar() {
     };
   }, [domain.id, pathname]);
 
+  const dLabel = domainLabel(domain);
   return (
     <header className="c-topbar">
       <div className="c-crumbs">
@@ -125,15 +135,15 @@ export function ConsoleTopbar() {
         </span>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button type="button" className="c-crumb-trigger" aria-label="切换域内页面">
-              <span>{domain.label}</span>
+            <button type="button" className="c-crumb-trigger" aria-label={tf("shell.switchDomainPages", "切换域内页面")}>
+              <span>{dLabel}</span>
               <ChevronRight className="c-sep c-crumb-current size-3" aria-hidden />
-              {item ? <b className="c-crumb-current">{item.title}</b> : null}
+              {item ? <b className="c-crumb-current">{entryTitle(item)}</b> : null}
               <ChevronDown className="c-sep hidden size-3 max-[900px]:inline" aria-hidden />
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" sideOffset={6} className="max-h-80 w-60 overflow-y-auto">
-            <DropdownMenuLabel>{domain.label}</DropdownMenuLabel>
+            <DropdownMenuLabel>{dLabel}</DropdownMenuLabel>
             {domain.items.map((entry) => (
               <DropdownMenuItem key={entry.id} asChild>
                 <Link
@@ -142,7 +152,7 @@ export function ConsoleTopbar() {
                   data-active={entry.id === item?.id}
                   className="flex items-center justify-between gap-2"
                 >
-                  <span>{entry.title}</span>
+                  <span>{entryTitle(entry)}</span>
                   {entry.id === item?.id ? <span className="text-primary">●</span> : null}
                 </Link>
               </DropdownMenuItem>
@@ -151,7 +161,7 @@ export function ConsoleTopbar() {
         </DropdownMenu>
       </div>
 
-      <nav className="c-subnav" aria-label={`${domain.label}功能`} ref={navRef} data-overflow={navOverflow ? "true" : "false"}>
+      <nav className="c-subnav" aria-label={`${dLabel} ${tf("shell.subnavFeatures", "功能")}`} ref={navRef} data-overflow={navOverflow ? "true" : "false"}>
         {domain.items.map((entry) => (
           <Link
             prefetch={false}
@@ -162,7 +172,7 @@ export function ConsoleTopbar() {
             target={entry.newTab ? "_blank" : undefined}
             rel={entry.newTab ? "noreferrer" : undefined}
           >
-            {entry.title}
+            {entryTitle(entry)}
           </Link>
         ))}
       </nav>
@@ -170,12 +180,12 @@ export function ConsoleTopbar() {
       {navOverflow ? (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button type="button" className="c-iconbtn" aria-label="展开全部页面">
+            <button type="button" className="c-iconbtn" aria-label={tf("shell.expandPages", "展开全部页面")}>
               <Ellipsis className="size-4" />
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" sideOffset={6} className="max-h-80 w-60 overflow-y-auto">
-            <DropdownMenuLabel>{domain.label}</DropdownMenuLabel>
+            <DropdownMenuLabel>{dLabel}</DropdownMenuLabel>
             {domain.items.map((entry) => (
               <DropdownMenuItem key={entry.id} asChild>
                 <Link
@@ -184,7 +194,7 @@ export function ConsoleTopbar() {
                   data-active={entry.id === item?.id}
                   className="flex items-center justify-between gap-2"
                 >
-                  <span>{entry.title}</span>
+                  <span>{entryTitle(entry)}</span>
                   {entry.id === item?.id ? <span className="text-primary">●</span> : null}
                 </Link>
               </DropdownMenuItem>
@@ -196,13 +206,13 @@ export function ConsoleTopbar() {
       <span className="c-spacer" />
 
       <VersionChip />
-      <span className="c-live" title="运行中 Worker">
+      <span className="c-live" title={tf("shell.runningWorkers", "运行中 Worker")}>
         <i />
         {workers ?? "—"} WORKERS · LIVE
       </span>
       <SearchDialog />
       <LanguageSwitcher />
-      <Link prefetch={false} href="/system/notify" className="c-iconbtn" aria-label="通知推送">
+      <Link prefetch={false} href="/system/notify" className="c-iconbtn" aria-label={tf("nav.notify", "通知推送")}>
         <Bell className="size-4" />
       </Link>
       <ThemeSwitcher />

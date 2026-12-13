@@ -24,7 +24,8 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { api } from "@/lib/api";
+import { api } from "@/lib/api"
+import { useT } from "@/lib/i18n/i18n-provider";
 import type { CoverageAssetRef, CoverageAssetRefs, CoverageGraphEdge, CoverageGraphNode } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -460,6 +461,7 @@ function FoldSheet({
 
 // ---------------------------------------------------------------------------
 function GraphInner({ taskId, coverageEnabled = true }: { taskId: string; coverageEnabled?: boolean }) {
+  const { t, tf } = useT();
   const [data, setData] = React.useState<{
     nodes: CoverageGraphNode[];
     edges: CoverageGraphEdge[];
@@ -656,17 +658,17 @@ function GraphInner({ taskId, coverageEnabled = true }: { taskId: string; covera
         <div className="flex items-center justify-between gap-3">
           {total > 0 ? (
             <span className="text-muted-foreground">
-              范围内 <span className="font-semibold text-foreground tabular-nums">{inScope}</span>
+              {t("cov.inScope")} <span className="font-semibold text-foreground tabular-nums">{inScope}</span>
               {coverageEnabled && (
                 <>
                   {" "}
-                  · 已测{" "}
+                  · {t("cov.tested")}{" "}
                   <span className="font-semibold text-success tabular-nums">{tested}</span>
                 </>
               )}
             </span>
           ) : (
-            <span className="text-muted-foreground">{loading ? "加载中…" : "暂无范围内资产（先锚定任务范围）"}</span>
+            <span className="text-muted-foreground">{loading ? t("common.loading") : t("cov.empty")}</span>
           )}
           <Button variant="ghost" size="icon" className="size-6" onClick={fetchGraph} title="刷新">
             <RefreshCw className={cn("size-3.5", loading && "animate-spin")} />
@@ -690,19 +692,19 @@ function GraphInner({ taskId, coverageEnabled = true }: { taskId: string; covera
           {coverageEnabled && (
             <>
               <span className="inline-flex items-center gap-1.5">
-                <span className="size-3 rounded-full bg-info" /> 已测（彩色 = 按类型；绿色描边）
+                <span className="size-3 rounded-full bg-info" /> {t("cov.legendTested")}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="size-3 rounded-full bg-muted-foreground" /> 未测
+                <span className="size-3 rounded-full bg-muted-foreground" /> {t("cov.legendUntested")}
               </span>
             </>
           )}
           <span className="inline-flex items-center gap-1.5">
-            <span className="size-3 rounded-full border border-border border-dashed bg-muted" /> 范围外
+            <span className="size-3 rounded-full border border-border border-dashed bg-muted" /> {t("cov.legendOut")}
           </span>
         </div>
         <p className="border-border/60 border-t pt-2 text-muted-foreground/80 leading-relaxed">
-          力导向布局，可拖拽节点、滚轮缩放；灰色「⋯」是折叠节点，点开可展开更多。
+          {t("cov.hint")}
         </p>
       </div>
 
@@ -721,6 +723,7 @@ function GraphInner({ taskId, coverageEnabled = true }: { taskId: string; covera
 }
 
 export function CoverageGraphTab({ taskId, coverageEnabled = true }: { taskId: string; coverageEnabled?: boolean }) {
+  const { t, tf } = useT();
   return (
     <Card>
       <CardContent className="p-0">

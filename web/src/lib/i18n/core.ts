@@ -58,3 +58,33 @@ export function translate(
     params[name] === undefined ? m : String(params[name]),
   );
 }
+
+// id → 字典键：sidebar item id 是 kebab-case（payload-lab），键是 camelCase（payloadLab）。
+export function navItemKey(id: string): string {
+  return `nav.${id.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())}`;
+}
+
+// 带显式回退的翻译：整条链都没命中（返回键名本身）时用调用方给的兜底文案。
+// 用于字典尚未覆盖的键——中文用户永远看到原文，不会看到裸键名。
+export function translateFallback(
+  locale: LocaleKey,
+  key: string,
+  fallback: string,
+  params?: Record<string, unknown>,
+): string {
+  const msg = translate(locale, key, params);
+  return msg === key ? fallback : msg;
+}
+
+// 分组（域）id（1–5，sidebar-items 顺序固定）→ nav.domain.* 键。
+const DOMAIN_KEYS: Record<string, string> = {
+  "1": "nav.domain.situation",
+  "2": "nav.domain.targets",
+  "3": "nav.domain.results",
+  "4": "nav.domain.actions",
+  "5": "nav.domain.system",
+};
+
+export function navDomainKey(groupId: string | number): string {
+  return DOMAIN_KEYS[String(groupId)] ?? "";
+}

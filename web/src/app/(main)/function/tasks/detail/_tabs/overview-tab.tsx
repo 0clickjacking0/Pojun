@@ -52,6 +52,7 @@ import { Progress } from "@/components/ui/progress";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/lib/api";
+import { useT } from "@/lib/i18n/i18n-provider";
 import { toast } from "sonner";
 import type {
   AuthCheckResult,
@@ -144,6 +145,7 @@ function StatCard({
 }
 
 export function OverviewTab({ taskId }: { taskId: string }) {
+  const { t, tf } = useT();
   const [task, setTask] = React.useState<Task | null>(null);
   const [stats, setStats] = React.useState<Stats | null>(null);
   const [intents, setIntents] = React.useState<TaskNode[]>([]);
@@ -511,16 +513,16 @@ export function OverviewTab({ taskId }: { taskId: string }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <TargetIcon className="size-4 text-primary" /> 任务描述与目标
+            <TargetIcon className="size-4 text-primary" /> {t("ov.descGoals")}
           </CardTitle>
         </CardHeader>
         <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-1.5">
-            <div className="font-medium text-muted-foreground text-xs">描述</div>
+            <div className="font-medium text-muted-foreground text-xs">{t("ov.desc")}</div>
             <p className="whitespace-pre-wrap break-words text-sm">{task?.description?.trim() || "—"}</p>
           </div>
           <div className="flex flex-col gap-1.5">
-            <div className="font-medium text-muted-foreground text-xs">目标</div>
+            <div className="font-medium text-muted-foreground text-xs">{t("ov.goal")}</div>
             <p className="whitespace-pre-wrap break-words text-sm">{task?.goal?.trim() || "—"}</p>
           </div>
         </CardContent>
@@ -537,7 +539,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <ListChecksIcon className="size-4 text-primary" /> 目标管理
+            <ListChecksIcon className="size-4 text-primary" /> {t("ov.goalsTitle")}
             <span className="font-normal text-muted-foreground text-xs">
               （最终可核验的目标，共 {goals.length} 条；新增/修改会通知规划者并复活任务）
             </span>
@@ -659,7 +661,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <ShieldAlertIcon className="size-4 text-warning" /> 操作约束
+            <ShieldAlertIcon className="size-4 text-warning" /> {t("ov.constraintsTitle")}
             <span className="font-normal text-muted-foreground text-xs">
               （框定 planner/worker 的探索边界，共 {constraints.length} 条；改动下一轮规划生效）
             </span>
@@ -786,7 +788,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <TargetIcon className="size-4 text-success" /> 资产测试覆盖度
+              <TargetIcon className="size-4 text-success" /> {t("ov.coverageTitle")}
               <span className="font-normal text-muted-foreground text-xs">（粗估，仅供参考）</span>
             </CardTitle>
           </CardHeader>
@@ -796,7 +798,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
                 {coverage.pct != null ? `${Math.round(coverage.pct * 100)}%` : "—"}
               </span>
               <span className="text-muted-foreground text-sm">
-                已测 {coverage.tested} / 范围内 {coverage.denominator}
+                {t("ov.tested")} {coverage.tested} / {t("ov.inScope")} {coverage.denominator}
               </span>
             </div>
             {coverage.pct != null && <Progress value={Math.round(coverage.pct * 100)} />}
@@ -819,7 +821,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <CoinsIcon className="size-4 text-warning" /> LLM Token 用量
+            <CoinsIcon className="size-4 text-warning" /> {t("ov.tokenTitle")}
             <span className="font-normal text-muted-foreground text-xs">
               （按模型统计{tokenTotals.calls > 0 ? `，共 ${tokenTotals.calls} 次调用` : ""}）
             </span>
@@ -890,7 +892,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <ShieldCheckIcon className="size-4 text-success" /> 测试范围
+            <ShieldCheckIcon className="size-4 text-success" /> {t("ov.scopeTitle")}
             <span className="font-normal text-muted-foreground text-xs">
               （覆盖度分母 + 授权边界，共 {scope.length} 条
               {scope.some((s) => s.state === "pending" && s.task_id.toString() === taskId)
@@ -1515,6 +1517,7 @@ function egressAddressText(snapshot: TaskEgressSnapshot): string {
 // SRC/众测 program profile 卡（v0.4.112）：任务级元数据，默认未配置=零行为变化。
 // 保存后 invalidate agent bundle，下一次 planner/worker 装配生效；运行中的 run 不中断。
 function TaskProgramProfileCard({ taskId }: { taskId: string }) {
+  const { t, tf } = useT();
   type Form = {
     platform: string;
     handle: string;
@@ -1631,7 +1634,7 @@ function TaskProgramProfileCard({ taskId }: { taskId: string }) {
       <Collapsible>
         <CardHeader>
           <CardTitle className="flex flex-wrap items-center gap-2 text-base">
-            <TargetIcon className="size-4 text-primary" /> SRC / 众测 Program Profile
+            <TargetIcon className="size-4 text-primary" /> {t("ov.programProfile")}
             <Badge variant="outline">任务级</Badge>
             {configured ? (
               <>
@@ -1762,6 +1765,7 @@ function TaskProgramProfileCard({ taskId }: { taskId: string }) {
 }
 
 function TaskEgressCard({ taskId, status }: { taskId: string; status?: string }) {
+  const { t, tf } = useT();
   const [data, setData] = React.useState<TaskEgressResponse | null>(null);
   const [error, setError] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
@@ -1812,7 +1816,7 @@ function TaskEgressCard({ taskId, status }: { taskId: string; status?: string })
     <Card>
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center gap-2 text-base">
-          <GlobeIcon className="size-4 text-primary" /> 出口回执
+          <GlobeIcon className="size-4 text-primary" /> {t("ov.egressReceipt")}
           <Badge variant="outline">只读</Badge>
           <Button
             variant="ghost"
@@ -1848,7 +1852,7 @@ function TaskEgressCard({ taskId, status }: { taskId: string; status?: string })
           <>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div className="flex min-w-0 flex-col gap-1.5">
-                <div className="font-medium text-muted-foreground text-xs">出口类型</div>
+                <div className="font-medium text-muted-foreground text-xs">{t("ov.egressType")}</div>
                 <div>
                   <Badge variant={egressBadgeVariant(snapshot.egress.kind)}>
                     {EGRESS_KIND_LABEL[snapshot.egress.kind] ?? snapshot.egress.kind}
@@ -1856,7 +1860,7 @@ function TaskEgressCard({ taskId, status }: { taskId: string; status?: string })
                 </div>
               </div>
               <div className="flex min-w-0 flex-col gap-1.5">
-                <div className="font-medium text-muted-foreground text-xs">出口地址</div>
+                <div className="font-medium text-muted-foreground text-xs">{t("ov.egressAddr")}</div>
                 <code className="block truncate font-mono text-xs" title={egressAddressText(snapshot)}>
                   {egressAddressText(snapshot)}
                 </code>
@@ -1873,7 +1877,7 @@ function TaskEgressCard({ taskId, status }: { taskId: string; status?: string })
                 )}
               </div>
               <div className="flex min-w-0 flex-col gap-1.5">
-                <div className="font-medium text-muted-foreground text-xs">流量捕获</div>
+                <div className="font-medium text-muted-foreground text-xs">{t("ov.capture")}</div>
                 <div>
                   <Badge variant="outline">{captureLabel}</Badge>
                 </div>
@@ -1890,7 +1894,7 @@ function TaskEgressCard({ taskId, status }: { taskId: string; status?: string })
                 )}
               </div>
               <div className="flex min-w-0 flex-col gap-1.5">
-                <div className="font-medium text-muted-foreground text-xs">默认 UA</div>
+                <div className="font-medium text-muted-foreground text-xs">{t("ov.defaultUa")}</div>
                 <div className="truncate text-sm" title={singleFixedUA || undefined}>
                   {chrome || (fixedValues.length > 1 ? "见明细" : "运行时决定")}
                 </div>
@@ -2037,6 +2041,7 @@ function TaskEgressCard({ taskId, status }: { taskId: string; status?: string })
 // TaskAuthCard 显示任务级登录凭据摘要，并提供一次真实登录自检（后端发真实请求，
 // 回显只含状态码/命中说明，不含密码）。未配置凭据时整卡不渲染。
 function TaskAuthCard({ taskId }: { taskId: string }) {
+  const { t, tf } = useT();
   const confirm = useConfirm();
   const [cfg, setCfg] = React.useState<TaskAuthConfigView | null>(null);
   const [creds, setCreds] = React.useState<TaskCredential[]>([]);
@@ -2112,7 +2117,7 @@ function TaskAuthCard({ taskId }: { taskId: string }) {
     <Card>
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center gap-2 text-base">
-          <KeyRoundIcon className="size-4 text-primary" /> 目标登录凭据
+          <KeyRoundIcon className="size-4 text-primary" /> {t("ov.creds")}
           {creds.length > 0 ? <Badge variant="secondary">多角色 · {creds.length}</Badge> : null}
           {creds.length === 0 && cfg?.enabled ? <Badge variant="outline">旧单账号</Badge> : null}
           <Button
@@ -2124,7 +2129,7 @@ function TaskAuthCard({ taskId }: { taskId: string }) {
               setDialogOpen(true);
             }}
           >
-            添加角色
+            {t("ov.addRole")}
           </Button>
           {creds.length === 0 && cfg?.enabled ? (
             <Button size="sm" variant="outline" disabled={busy} onClick={() => void checkLegacy()}>
