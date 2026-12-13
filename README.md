@@ -4,6 +4,8 @@
 
 <img src="screenshots/pojun-logo.png" width="96" alt="Pojun"/>
 
+<img src="screenshots/zh-CN/pojun-dashboard.png" width="720" alt="破军 Pojun — 战情指挥台"/>
+
 # 破军 Pojun
 
 **AI 自主渗透测试平台 · 从一句话目标到可交付漏洞报告**
@@ -172,49 +174,47 @@ docker compose up -d
 
 **全局态势**
 
-| 总览：任务 / 发现 / 资产 / 流量 / Token 全局态势 | 任务列表：状态、目标进度、漏洞分布一屏可见 |
+| 战情总览：待处置发现、异常任务、Token 消耗、活动流一屏统览 | 任务列表：状态、目标进度、漏洞分布、Worker 一屏可见 |
 | :---: | :---: |
-| ![总览](screenshots/pojun-dashboard.png) | ![任务列表](screenshots/pojun-tasks.png) |
+| ![战情总览](screenshots/zh-CN/pojun-dashboard.png) | ![任务列表](screenshots/zh-CN/pojun-tasks.png) |
 
 **任务执行与人在环路**
 
-| 任务详情：多 Agent 会话，planner 态势研判实时可见 | 对话工作台：跨 Agent 对话、引用漏洞/资产、工具触发回放 |
+| 任务详情·作战台：planner 研判与 worker 执行会话流实时可见 | 任务总览：目标达成、出口回执、Program Profile、目标登录凭据 |
 | :---: | :---: |
-| ![任务详情](screenshots/pojun-task-detail.png) | ![对话工作台](screenshots/pojun-chat.png) |
+| ![任务详情](screenshots/zh-CN/pojun-task-detail.png) | ![任务总览](screenshots/zh-CN/pojun-task-overview.png) |
 
-**任务治理：目标、约束、范围、出口**
-
-| 任务总览：描述、出口回执、Program Profile、目标与覆盖率 | 目标与操作约束：逐条验收标准 + allow/deny 边界 |
+| 资产覆盖图：已测/未测与覆盖缺口，力导向图交互探索 | 跨任务发现：严重度统计、任务归属、复测/深入入口 |
 | :---: | :---: |
-| ![任务总览](screenshots/pojun-task-overview.png) | ![目标与约束](screenshots/pojun-task-goals.png) |
+| ![资产覆盖图](screenshots/zh-CN/pojun-task-coverage.png) | ![发现](screenshots/zh-CN/pojun-findings.png) |
 
-| SRC / 众测 Program Profile：scope、excluded、RPS、时间窗、并发、dry-run | 漏洞详情：摘要、复现命令、证据 PoC、状态卡 |
+**发现、证据与红队**
+
+| 漏洞详情：摘要、复现命令、证据 PoC、状态卡、导出 Word | 全局流量：所有 HTTP(S) 往来逐请求留存，可按漏洞绑定回放 |
 | :---: | :---: |
-| ![Program Profile](screenshots/pojun-program-profile.png) | ![漏洞详情](screenshots/pojun-finding-detail.png) |
+| ![漏洞详情](screenshots/zh-CN/pojun-finding-detail.png) | ![流量](screenshots/zh-CN/pojun-traffic.png) |
 
-**发现、证据与回归**
-
-| 跨任务发现：严重度统计、任务归属、复测/深入入口 | 确定性回归：从 finding 的 proof 流量生成可重放断言 |
+| 原生 C2：监听器、植入体注册审批、任务控制台与出口形态 | 全局资产：企业 / 根域名 / IP / 子域名 / 应用 / 服务 / 接口统一台账 |
 | :---: | :---: |
-| ![发现](screenshots/pojun-findings.png) | ![确定性回归](screenshots/pojun-regression.png) |
-
-| 资产覆盖图：六类资产节点 + 已测/未测 + 覆盖缺口 | 全局流量：所有 HTTP(S) 往来逐请求留存 |
-| :---: | :---: |
-| ![资产覆盖图](screenshots/pojun-assets-graph.png) | ![流量](screenshots/pojun-traffic.png) |
+| ![C2](screenshots/zh-CN/pojun-c2.png) | ![资产](screenshots/zh-CN/pojun-assets.png) |
 
 **平台配置与质量运营**
 
-| 漏洞情报：NVD / KEV / GHSA / PoC 时间流与同步水位 | 技能库：32 个方法论技能（含小程序 / APK / 云 / AD / 中间件 / 黑灰产） |
+| 漏洞情报：NVD / KEV / GHSA / PoC 时间流、EPSS 评分与同步水位 | 技能库：方法论技能、调用排行与未命中告警 |
 | :---: | :---: |
-| ![漏洞情报](screenshots/pojun-vulnintel.png) | ![技能库](screenshots/pojun-skills.png) |
+| ![漏洞情报](screenshots/zh-CN/pojun-vulnintel.png) | ![技能库](screenshots/zh-CN/pojun-skills.png) |
 
-| MCP：预设、按 Agent 授权、启动健康检查与延迟 | Agent：按角色配模型、Skill、MCP 与工具可见性 |
+| MCP：常用预设、按 Agent 授权可见、健康检查与延迟 | Agents：内置多角色 + 自定义，按角色配模型 / Skill / MCP / 工具 |
 | :---: | :---: |
-| ![MCP](screenshots/pojun-mcp.png) | ![Agent](screenshots/pojun-agents.png) |
+| ![MCP](screenshots/zh-CN/pojun-mcp.png) | ![Agent](screenshots/zh-CN/pojun-agents.png) |
 
-| LLM：多通道轮询、熔断、故障转移 | 宿主环境：92 项工具/协议库体检 + 按需安装 |
+| 模型与路由：多通道轮询、熔断、故障转移、额度与窗口 | 宿主环境：92 项工具/协议库体检、装机代理与镜像源、一键安装 |
 | :---: | :---: |
-| ![LLM](screenshots/pojun-llm.png) | ![宿主环境](screenshots/pojun-hostenv.png) |
+| ![LLM](screenshots/zh-CN/pojun-llm.png) | ![宿主环境](screenshots/zh-CN/pojun-hostenv.png) |
+
+| 系统配置：安全加固、通知保留、界面语言（五语）切换 | 登录：首装即选界面语言，五语开箱即用 |
+| :---: | :---: |
+| ![系统配置](screenshots/zh-CN/pojun-settings.png) | ![登录](screenshots/zh-CN/pojun-login.png) |
 
 ---
 
