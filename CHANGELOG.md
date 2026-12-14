@@ -2,7 +2,7 @@
 
 本项目的重要变更记录在此文件中，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
-## [Unreleased]
+## [0.4.139] - 2026-12-14
 
 ### 内部版下放批（v0.12.45–49 评估落地）：公开版角标 + DeepSeek 原生搜索 + 能力契约 + 设置页分区
 
