@@ -2,7 +2,18 @@
 
 本项目的重要变更记录在此文件中，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
-## [Unreleased]
+## [0.4.140] - 2026-12-15
+
+### 修复：更新链路镜像下载被误拒（issue #161）
+
+- 探测排序时镜像请求挂 `mirrorChecker`（镜像 host 放行 + 内嵌 GitHub 原始地址过
+  白名单），下载却用默认 GitHub-only 校验——健康镜像（如 gh-proxy.com）在发请求前
+  被「拒绝非 GitHub 域名」误拒，探测与下载互相矛盾，国内直连不稳的环境更新实际不可用。
+- 新增 `checkerForURL` 统一两端口径：官方白名单直通；镜像借道地址套与探测一致的
+  校验；无内嵌 GitHub 地址的借道与非白名单 host 维持拒绝（防借道 SSRF 语义不变）；
+  调用方已显式挂校验器时优先尊重。内容真伪仍由 SHA256 比对锚定。
+- 守门测试 TestCheckerForURLMirrorPassThrough 四象限全覆盖。感谢 #161 的根因分析
+  与双版本复现。
 
 ### 范围：Agent 自主审批（scope_auto_approve，内部版 v0.12.50 下放）
 
