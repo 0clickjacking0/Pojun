@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { CpuIcon, DatabaseIcon, FlaskConicalIcon, GaugeIcon, KeyboardIcon, RadioTowerIcon, SearchIcon, ShieldAlertIcon, TimerResetIcon, WalletIcon } from "lucide-react";
+import { CpuIcon, DatabaseIcon, FlaskConicalIcon, GaugeIcon, KeyboardIcon, RadioTowerIcon, SearchIcon, ShieldAlertIcon, ShieldCheckIcon, TimerResetIcon, WalletIcon } from "lucide-react";
 import { toast } from "sonner";
 
 import { PageHeader } from "@/components/page-header";
@@ -42,6 +42,8 @@ export default function SystemSettingsPage() {
   const { t, tf } = useT();
   // A2 分区化：默认只显示日常设置项；开关打开后追加高级卡（约束注入/预算/压缩/实验等）。
   const [showAdvanced, setShowAdvanced] = React.useState(false);
+  // scope_auto_approve（Agent 自主审批）：off/covered/all，默认 all（与内部版一致）。
+  const [scopeAutoApprove, setScopeAutoApprove] = React.useState("all");
   const [trafficCapture, setTrafficCapture] = React.useState(false);
   const [trafficMode, setTrafficMode] = React.useState<"off" | "evidence" | "full">("off");
   const [retentionCfg, setRetentionCfg] = React.useState({
@@ -131,6 +133,7 @@ export default function SystemSettingsPage() {
     setBraveKeySet(!!s.brave_key_set);
     setTavilyKeySet(!!s.tavily_key_set);
     setDsBaseUrl(s.web_search_base_url ?? "");
+    setScopeAutoApprove(s.scope_auto_approve || "all");
     setDsKeySet(!!s.web_search_api_key_set);
     setProxyInput(s.web_search_proxy ?? "");
     setGlobalProxyInput(s.global_proxy ?? "");
@@ -476,6 +479,27 @@ export default function SystemSettingsPage() {
           .catch(() => undefined);
       })
       .finally(() => setSaving(false));
+  };
+
+  const saveScopeAutoApprove = (v: string) => {
+    const prev = scopeAutoApprove;
+    setScopeAutoApprove(v);
+    api
+      .setSettings({ scope_auto_approve: v })
+      .then((s) => {
+        apply(s);
+        toast.success(
+          v === "all"
+            ? "Agent 范围申请将全部自动批准（危险范围校验仍生效）"
+            : v === "covered"
+              ? "命中已批准归属的范围才自动批准"
+              : "已切换为人工审批：Agent 申请落 pending，任务页逐条批准",
+        );
+      })
+      .catch((e) => {
+        setScopeAutoApprove(prev);
+        toast.error(`保存失败：${(e as Error).message}`);
+      });
   };
 
   // DeepSeek 独立搜索凭据（原生 /v1/tools/search 接口）：与 brave/tavily 同款
@@ -863,6 +887,47 @@ export default function SystemSettingsPage() {
         </div>
         <div className="order-15 lg:col-span-2 [&_[data-slot=card]]:h-full">
           <PathPrefixCard />
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-base">
+                <ShieldCheckIcon className="size-4" />
+                Agent 范围申请自动审批
+              </CardTitle>
+              <CardDescription>
+                Agent 用 add_task_scope 申请扩大授权范围时的批准口径。危险范围校验始终生效：
+                公共后缀、过宽网段（0.0.0.0/0 等）、疑似任务目标拼写变体的申请一律拒绝；
+                Agent 可用 remove_task_scope 撤回<b>自己添加</b>的范围，运营者/导入/系统自动行受保护。
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-3">
+              <div className="flex flex-col gap-2">
+                {[
+                  ["all", "Agent 自主审批（全部自动批准，默认）", "申请即 approved；适合 SRC/众测等 Agent 自主推进场景"],
+                  ["covered", "命中已批准归属才自动批准", "候选已被任务/企业已批准范围覆盖、或企业资产已登记时才批准，其余落 pending"],
+                  ["off", "人工审批（逐条批准）", "Agent 申请落 pending，任务页「测试范围」卡逐条批准/拒绝；批准前不放行连接"],
+                ].map(([v, label, desc]) => (
+                  <label key={v} className="flex cursor-pointer items-start gap-3 rounded-md border border-border/60 p-3 text-sm" data-checked={scopeAutoApprove === v}>
+                    <input
+                      type="radio"
+                      name="scope-auto-approve"
+                      className="mt-0.5"
+                      checked={scopeAutoApprove === v}
+                      disabled={!loaded || saving}
+                      onChange={() => saveScopeAutoApprove(v)}
+                    />
+                    <span>
+                      <span className="font-medium">{label}</span>
+                      <span className="block text-muted-foreground text-xs">{desc}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+              <p className="text-muted-foreground text-xs">
+                当前口径：{scopeAutoApprove === "all" ? "Agent 自主审批" : scopeAutoApprove === "covered" ? "命中归属才批准" : "人工审批"}。
+                策略调宽后会自动把存量 pending 按新口径收口一次。
+              </p>
+            </CardContent>
+          </Card>
         </div>
             </div>
           </section>

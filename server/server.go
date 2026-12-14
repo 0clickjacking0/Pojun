@@ -399,6 +399,8 @@ func New(ctx context.Context, m *Manager, skillDir string, dataDir string, keyDi
 			}
 			return a.TaskTimeoutWrapupMaxTurns, true
 		}
+		// scope_auto_approve 策略注入（默认 all；POJUN_SCOPE_AUTO_APPROVE/设置页可覆盖）。
+		m.pg.SetScopeAutoApprove(func() string { return scopeAutoApproveFromPG(m.pg) })
 		wireAgentAugment(m.pg, s.skillDir, s.hostTools)        // 可见 skills/MCP + 流量/编排 host 工具装配进 agent 工具集
 		agent.SetCweSkillIndex(BuildCweSkillIndex(s.skillDir)) // CWE→方法论 skill 联动（漏洞情报工具输出 related_skills）
 		// 只放二进制、漏带 skills/ 是常见部署错误（内部版 v0.12.50 同款）：技能库会
@@ -4236,6 +4238,7 @@ func (s *Server) settingsPayload() map[string]any {
 		"storage_llm_keep_days":         s.llmKeepDays(),
 		"storage_llm_max_rows":          s.llmMaxRows(),
 		"agent_traffic_binding":         s.m.pg.GetBool(settingAgentTrafficBinding, false),
+		"scope_auto_approve":            scopeAutoApproveFromPG(s.m.PG()),
 		"llm_record":                    s.m.LLMRecordEnabled(),
 		"llm_record_body_mode":          s.m.LLMRecordBodyMode(),
 		"web_search_enabled":            on,
@@ -4421,6 +4424,7 @@ func (s *Server) putSettings(w http.ResponseWriter, r *http.Request) {
 		ArtifactMaxBytes *int64 `json:"artifact_max_bytes"`
 		// 授权边界守卫与跨任务去重（v0.4.63）。
 		ScopeWriteGuard      *bool `json:"scope_write_guard"`
+		ScopeAutoApprove     *string `json:"scope_auto_approve"` // off/covered/all：Agent 申请范围自动批准口径
 		ScopeInheritWrites   *bool `json:"scope_inherit_writes"`
 		NotifyCrossTaskDedup *bool `json:"notify_cross_task_dedup"`
 		// 纵深缺口提醒（v0.4.63）。
@@ -4738,6 +4742,17 @@ func (s *Server) putSettings(w http.ResponseWriter, r *http.Request) {
 		if err := s.m.pg.SetBool("scope_write_guard", *req.ScopeWriteGuard); err != nil {
 			writeErr(w, 500, err.Error())
 			return
+		}
+	}
+	if req.ScopeAutoApprove != nil {
+		v := normalizeScopeAutoApprove(*req.ScopeAutoApprove)
+		if err := s.m.pg.SetSetting("scope_auto_approve", v); err != nil {
+			writeErr(w, 500, err.Error())
+			return
+		}
+		// 策略调宽（covered/all）后把存量 pending 按新策略收口一次，无需逐条点击。
+		if v != "off" {
+			go s.reconcileAllTaskScopes()
 		}
 	}
 	if req.ScopeInheritWrites != nil {
@@ -5518,5 +5533,66 @@ func (s *Server) pruneNotificationHistory() {
 		case <-t.C:
 			run()
 		}
+	}
+}
+
+// normalizeScopeAutoApprove 把设置值归一成 off/covered/all（未知按 covered）。
+func normalizeScopeAutoApprove(v string) string {
+	switch strings.ToLower(strings.TrimSpace(v)) {
+	case "off", "none", "false":
+		return "off"
+	case "all", "always", "true", "on":
+		return "all"
+	default:
+		return "covered"
+	}
+}
+
+// scopeAutoApproveFromPG 读取自动批准策略；公开版缺省 all（与内部版一致：
+// Agent 申请即批准，危险范围校验仍生效，错的/过宽的可由 remove_task_scope 撤回）。
+// POJUN_SCOPE_AUTO_APPROVE 可覆盖数据库设置。
+func scopeAutoApproveFromPG(pg *db.DB) string {
+	if v := strings.TrimSpace(os.Getenv("POJUN_SCOPE_AUTO_APPROVE")); v != "" {
+		return normalizeScopeAutoApprove(v)
+	}
+	if pg == nil {
+		return "all"
+	}
+	v, ok, err := pg.GetSetting("scope_auto_approve")
+	if err != nil || !ok {
+		return "all"
+	}
+	return normalizeScopeAutoApprove(v)
+}
+
+// reconcileAllTaskScopes 把所有仍有 pending 范围的任务按当前策略收口一次。
+// 设置页改 scope_auto_approve 后异步调用；策略 off 时 db 层直接返回 0。
+func (s *Server) reconcileAllTaskScopes() {
+	if s.m == nil || s.m.pg == nil || s.m.pg.Assets() == nil {
+		return
+	}
+	rows, err := s.m.pg.Query(`SELECT DISTINCT task_id FROM task_scope WHERE state='pending'`)
+	if err != nil {
+		return
+	}
+	var ids []int64
+	for rows.Next() {
+		var id int64
+		if rows.Scan(&id) == nil && id > 0 {
+			ids = append(ids, id)
+		}
+	}
+	rows.Close()
+	total := 0
+	for _, id := range ids {
+		n, rerr := s.m.pg.Assets().ReconcileAutoApprovableScopes(id)
+		if rerr != nil {
+			log.Printf("[scope] 任务 %d 自动批准失败: %v", id, rerr)
+			continue
+		}
+		total += n
+	}
+	if total > 0 {
+		log.Printf("[scope] 按当前策略自动批准 %d 条范围（共扫描 %d 个任务）", total, len(ids))
 	}
 }
