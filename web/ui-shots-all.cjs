@@ -75,6 +75,38 @@ const server = http.createServer((req, res) => {
       await page.waitForTimeout(1500);
       await page.screenshot({ path: path.join(dir, 'pojun-' + name + '.png'), fullPage: false });
     }
+    // ---- 交互特写：FOFA 配置抽屉与设置页高级态 ----
+    await page.goto('http://127.0.0.1:' + PORT + '/system/mcp', { waitUntil: 'networkidle', timeout: 45000 }).catch(() => {});
+    await page.waitForTimeout(1200);
+    const fofaEdit = page.locator('[data-slot=card]:has-text("fofa") [data-slot=card-title]').first();
+    if (await fofaEdit.count()) {
+      await fofaEdit.click();
+      await page.waitForTimeout(1000);
+      await page.screenshot({ path: path.join(dir, 'pojun-mcp-fofa.png'), fullPage: false });
+    }
+    await page.goto('http://127.0.0.1:' + PORT + '/system/settings', { waitUntil: 'networkidle', timeout: 45000 }).catch(() => {});
+    await page.waitForTimeout(1200);
+    const adv = page.locator('#show-advanced');
+    if (await adv.count()) {
+      await adv.click();
+      await page.waitForTimeout(600);
+      await page.screenshot({ path: path.join(dir, 'pojun-settings-advanced.png'), fullPage: false });
+    }
+
+    // ---- 移动端 3 张（390x844）：对话 / 任务 / 设置 ----
+    const mctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const mpage = await mctx.newPage();
+    await mpage.addInitScript((loc) => {
+      window.localStorage.setItem('pojun_token', 'mock-token');
+      document.cookie = 'pojun_locale=' + loc + '; path=/; max-age=604800';
+    }, locale);
+    for (const [name, route] of [['mobile-chat', '/chat'], ['mobile-tasks', '/function/tasks'], ['mobile-settings', '/system/settings']]) {
+      await mpage.goto('http://127.0.0.1:' + PORT + route, { waitUntil: 'networkidle', timeout: 45000 }).catch(() => {});
+      await mpage.waitForTimeout(1500);
+      await mpage.screenshot({ path: path.join(dir, 'pojun-' + name + '.png'), fullPage: false });
+    }
+    await mctx.close();
+
     console.log('locale done:', locale);
     await ctx.close();
   }

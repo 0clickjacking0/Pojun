@@ -228,6 +228,18 @@ docker compose up -d
 | :---: | :---: |
 | ![系统配置](screenshots/zh-CN/pojun-settings.png) | ![登录](screenshots/zh-CN/pojun-login.png) |
 
+| 对话与协同：任务问答、即席分析、多会话上下文引用 | 出口状态：录制代理/代理池/全局代理/直连形态与泄露判定 |
+| :---: | :---: |
+| ![对话](screenshots/zh-CN/pojun-chat.png) | ![出口状态](screenshots/zh-CN/pojun-egress.png) |
+
+| FOFA 连接配置：中转站端点、多 Key 轮换、一键测试连通 | 系统日志：引擎/服务事件流，审计与排障 |
+| :---: | :---: |
+| ![FOFA 配置](screenshots/zh-CN/pojun-mcp-fofa.png) | ![系统日志](screenshots/zh-CN/pojun-logs.png) |
+
+| 高级设置：约束注入/意图软预算/峰谷调度/压缩参数/实验功能按需开启 | 移动端：390 宽度下对话/任务/设置可用 |
+| :---: | :---: |
+| ![高级设置](screenshots/zh-CN/pojun-settings-advanced.png) | ![移动端](screenshots/zh-CN/pojun-mobile-chat.png) |
+
 ---
 
 ## 核心能力总览

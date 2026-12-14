@@ -212,6 +212,18 @@ Pojun の設計目標は「AI にもっとツールを呼ばせること」で�
 | :---: | :---: |
 | ![システム設定](screenshots/ja/pojun-settings.png) | ![ログイン](screenshots/ja/pojun-login.png) |
 
+| チャット & 協働：タスクへの質問、アドホック分析、複数セッションのコンテキスト参照 | Egress 状態：録画プロキシ / プール / グローバル / 直接の形態とリーク判定 |
+| :---: | :---: |
+| ![チャット](screenshots/ja/pojun-chat.png) | ![Egress 状態](screenshots/ja/pojun-egress.png) |
+
+| FOFA 接続設定：中継エンドポイント、複数キーローテーション、ワンクリック接続テスト | システムログ：エンジン/サービスのイベントストリーム（監査とトラブルシュート） |
+| :---: | :---: |
+| ![FOFA 設定](screenshots/ja/pojun-mcp-fofa.png) | ![システムログ](screenshots/ja/pojun-logs.png) |
+
+| 詳細設定：制約注入 / インテント軟予算 / ピークバレースケジュール / 圧縮 / 実験機能を必要に応じて表示 | モバイル：390px 幅でチャット / タスク / 設定が利用可能 |
+| :---: | :---: |
+| ![詳細設定](screenshots/ja/pojun-settings-advanced.png) | ![モバイル](screenshots/ja/pojun-mobile-chat.png) |
+
 ---
 
 ## コア機能一覧

@@ -209,6 +209,18 @@ Pojun의 목표는 "AI가 더 많은 도구를 호출하게 하는 것"이 아�
 | :---: | :---: |
 | ![시스템 설정](screenshots/ko/pojun-settings.png) | ![로그인](screenshots/ko/pojun-login.png) |
 
+| 채팅 & 협업: 작업 Q&A, 즉석 분석, 다중 세션 컨텍스트 참조 | Egress 상태: 녹화 프록시 / 풀 / 글로벌 / 직접 형태와 누출 판정 |
+| :---: | :---: |
+| ![채팅](screenshots/ko/pojun-chat.png) | ![Egress 상태](screenshots/ko/pojun-egress.png) |
+
+| FOFA 연결 설정: 릴레이 엔드포인트, 다중 키 로테이션, 원클릭 연결 테스트 | 시스템 로그: 엔진/서비스 이벤트 스트림(감사와 문제 해결) |
+| :---: | :---: |
+| ![FOFA 설정](screenshots/ko/pojun-mcp-fofa.png) | ![시스템 로그](screenshots/ko/pojun-logs.png) |
+
+| 고급 설정: 제약 주입 / 인텐트 소프트 예산 / 피크밸 스케줄 / 압축 / 실험 기능을 필요시 표시 | 모바일: 390px 폭에서 채팅 / 작업 / 설정 사용 가능 |
+| :---: | :---: |
+| ![고급 설정](screenshots/ko/pojun-settings-advanced.png) | ![모바일](screenshots/ko/pojun-mobile-chat.png) |
+
 ---
 
 ## 핵심 기능 목록

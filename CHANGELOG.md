@@ -2,6 +2,31 @@
 
 本项目的重要变更记录在此文件中，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [Unreleased]
+
+### 新增：FOFA MCP 图形化配置与测试（内部版 v0.12.53–54 下放）
+
+- MCP 抽屉内置「FOFA 连接配置」卡片：API 端点（留空官方，支持中转站自动补
+  `/api/v1`）、多行 Keys（首行 `FOFA_KEY`，其余 `FOFA_KEYS` 自动轮换，key-only
+  可不配邮箱），一键「测试连接」——新增 `POST /api/mcp/fofa/test`，主号（带邮箱）
+  → 备用 key-only 顺序探测，探测请求走维护出口（装机代理→全局代理→直连），
+  Key 只发往配置端点、不回显不落日志。
+- `mcp-servers/fofa`：支持 `FOFA_BASE_URL` 自定义端点/中转站与 `FOFA_KEYS`
+  多 Key 轮换；不配置时行为不变。
+
+### 修复
+
+- 提示词引用不存在的 `asset_neighbors` 工具（planner 态势段与 `node_detail`
+  描述 ×3 处）→ 统一改为 `list_assets`（内部版 v0.12.54 同款审计）。
+- 任务 DTO 下发 `created_only` / `first_run_unix`：「仅创建」= paused + 从未
+  真正运行 + 仍是 created（四象限守门测试；跑过再暂停/终态复活不再误标）。
+
+### 文档与截图
+
+- 五语 README 界面速览扩至 24 张截图（新增对话、出口状态、FOFA 配置、系统日志、
+  高级设置与移动端 3 张），全部为同一套合成演示数据、同一 1440×900 / 390×844 视口；
+  未引用的历史截图已清理。
+
 ## [0.4.140] - 2026-12-15
 
 ### 修复：更新链路镜像下载被误拒（issue #161）

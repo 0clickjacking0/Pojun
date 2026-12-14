@@ -222,6 +222,18 @@ nodes — fully unattended.
 | :---: | :---: |
 | ![Settings](screenshots/en/pojun-settings.png) | ![Sign-in](screenshots/en/pojun-login.png) |
 
+| Chat & collaboration: task Q&A, ad-hoc analysis, multi-session context | Egress status: recording proxy / pool / global / direct forms and leak verdicts |
+| :---: | :---: |
+| ![Chat](screenshots/en/pojun-chat.png) | ![Egress status](screenshots/en/pojun-egress.png) |
+
+| FOFA connection config: relay endpoint, multi-key rotation, one-click connectivity test | System logs: engine/service event stream for audit & troubleshooting |
+| :---: | :---: |
+| ![FOFA config](screenshots/en/pojun-mcp-fofa.png) | ![System logs](screenshots/en/pojun-logs.png) |
+
+| Advanced settings: constraint injection / intent soft budget / peak-valley scheduling / compaction / experiments, on demand | Mobile: chat / tasks / settings usable at 390px |
+| :---: | :---: |
+| ![Advanced settings](screenshots/en/pojun-settings-advanced.png) | ![Mobile](screenshots/en/pojun-mobile-chat.png) |
+
 ---
 
 ## Core capabilities
