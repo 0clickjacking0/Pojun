@@ -401,6 +401,11 @@ func New(ctx context.Context, m *Manager, skillDir string, dataDir string, keyDi
 		}
 		wireAgentAugment(m.pg, s.skillDir, s.hostTools)        // 可见 skills/MCP + 流量/编排 host 工具装配进 agent 工具集
 		agent.SetCweSkillIndex(BuildCweSkillIndex(s.skillDir)) // CWE→方法论 skill 联动（漏洞情报工具输出 related_skills）
+		// 只放二进制、漏带 skills/ 是常见部署错误（内部版 v0.12.50 同款）：技能库会
+		// 静默为空，Agent 看不到内置方法论。明确提示一次便于运维发现（不阻断启动）。
+		if ents, rerr := os.ReadDir(s.skillDir); rerr == nil && len(ents) == 0 {
+			log.Printf("[skills] 技能目录为空（%s）：发布包需要带 skills/，或用 POJUN_SKILL_DIR 指定；否则内置技能不可见", s.skillDir)
+		}
 		// 知识库：检索/采纳工具共享同一 store；内容包按 id+version 幂等播种。
 		// 单个包损坏只记日志、不阻断启动（skills 目录可由用户自行扩展）。
 		agent.SetKBStore(m.pg.KB())
