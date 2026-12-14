@@ -431,7 +431,8 @@ export const api = {
       payload,
     ),
   // 侧栏态势（S2）：低频轮询计数。
-  sidebarStatus: () => get<{ tasks_running: number; c2_online: number; proxy_usable: number }>("/sidebar-status"),  statusBar: () => get<StatusBar>("/system/statusbar"),
+  sidebarStatus: () => get<{ tasks_running: number; c2_online: number; proxy_usable: number }>("/sidebar-status"),
+  statusBar: () => get<StatusBar>("/system/statusbar"),
   egressStatus: () => get<EgressStatus>(`/egress/status`),
 
 
@@ -1184,6 +1185,8 @@ export const api = {
     web_search_proxy?: string;
     brave_search_api_key?: string;
     tavily_search_api_key?: string;
+    web_search_base_url?: string;
+    web_search_api_key?: string;
   }) => post<{ ok: boolean; error?: string; count?: number; backend?: string }>(`/settings/web-search/test`, patch),
 
   // ---- 漏洞 IM 推送 ----

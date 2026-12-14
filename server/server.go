@@ -4205,6 +4205,7 @@ func (s *Server) getSettings(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) settingsPayload() map[string]any {
 	on, backend, braveKey, tavilyKey, proxy := s.m.WebSearch()
+	dsBaseURL, dsAPIKey, dsModel := s.m.WebSearchIndependent()
 	pyStored, _, _ := s.m.pg.GetSetting(settingPythonInterp)
 	concOn, concLimit := s.m.ConcurrencyLimit()
 	if concLimit == 0 {
@@ -4236,7 +4237,10 @@ func (s *Server) settingsPayload() map[string]any {
 		"web_search_backend":            backend,
 		"brave_key_set":                 strings.TrimSpace(braveKey) != "",
 		"tavily_key_set":                strings.TrimSpace(tavilyKey) != "",
-		"web_search_proxy":              proxy,                                                     // 独立出口代理(http/https/socks5)，空=直连
+		"web_search_base_url":           dsBaseURL, // DeepSeek 独立搜索 base_url；空=回退激活 LLM 配置
+		"web_search_api_key_set":        strings.TrimSpace(dsAPIKey) != "",
+		"web_search_model":              dsModel, // 兼容保留：原生搜索接口不使用模型，忽略
+		"web_search_proxy":              proxy,  // 独立出口代理(http/https/socks5)，空=直连
 		"global_proxy":                  s.m.GlobalProxy(),                                         // 全局出口代理(http/https/socks5)，所有目标流量走它，空=直连
 		"artifact_max_count":            func() int { c, _ := s.m.pg.ArtifactQuota(); return c }(), // #45/#50 证据附件限额（生效值）
 		"artifact_max_bytes":            func() int64 { _, b := s.m.pg.ArtifactQuota(); return b }(),
@@ -4367,7 +4371,10 @@ func (s *Server) putSettings(w http.ResponseWriter, r *http.Request) {
 		WebSearchBackend *string `json:"web_search_backend"`
 		BraveKey         *string `json:"brave_search_api_key"`
 		TavilyKey        *string `json:"tavily_search_api_key"`
-		WebSearchProxy   *string `json:"web_search_proxy"`   // 独立出口代理(http/https/socks5)；null=不改，""=清空
+		WebSearchBaseURL *string `json:"web_search_base_url"` // DeepSeek 独立搜索 base_url；null=不改，""=回退激活配置
+		WebSearchAPIKey  *string `json:"web_search_api_key"`  // DeepSeek 独立搜索 Key；null=不改，""=清除
+		WebSearchModel   *string `json:"web_search_model"`    // 兼容保留：原生搜索接口不使用模型，忽略
+		WebSearchProxy   *string `json:"web_search_proxy"`    // 独立出口代理(http/https/socks5)；null=不改，""=清空
 		GlobalProxy      *string `json:"global_proxy"`       // 全局出口代理(http/https/socks5)；null=不改，""=清空(直连)
 		InstallProxy     *string `json:"install_proxy"`      // 装机代理：null=不改，""=清空设置。不触发 agent 重建
 		UpdateProxy      *string `json:"update_proxy"`       // 更新专用代理；null=不改，""=清除并继承环境变量/装机/全局代理
@@ -5002,7 +5009,8 @@ func (s *Server) putSettings(w http.ResponseWriter, r *http.Request) {
 		}
 		// 缓存已在 saveUpdateMirrors 里失效；不动 agent（与目标流量无关）。
 	}
-	if req.WebSearchEnabled != nil || req.WebSearchBackend != nil || req.BraveKey != nil || req.TavilyKey != nil || req.WebSearchProxy != nil {
+	if req.WebSearchEnabled != nil || req.WebSearchBackend != nil || req.BraveKey != nil || req.TavilyKey != nil || req.WebSearchProxy != nil ||
+		req.WebSearchBaseURL != nil || req.WebSearchAPIKey != nil || req.WebSearchModel != nil {
 		// Fill unspecified fields from current state so a partial PUT doesn't reset them.
 		on, backend, _, _, _ := s.m.WebSearch()
 		if req.WebSearchEnabled != nil {
@@ -5011,7 +5019,7 @@ func (s *Server) putSettings(w http.ResponseWriter, r *http.Request) {
 		if req.WebSearchBackend != nil {
 			backend = *req.WebSearchBackend
 		}
-		if err := s.m.SetWebSearch(on, backend, req.BraveKey, req.TavilyKey, req.WebSearchProxy); err != nil {
+		if err := s.m.SetWebSearch(on, backend, req.BraveKey, req.TavilyKey, req.WebSearchProxy, req.WebSearchBaseURL, req.WebSearchAPIKey, req.WebSearchModel); err != nil {
 			writeErr(w, 500, err.Error())
 			return
 		}
@@ -5043,6 +5051,9 @@ func (s *Server) testWebSearch(w http.ResponseWriter, r *http.Request) {
 		Proxy     string `json:"web_search_proxy"`
 		BraveKey  string `json:"brave_search_api_key"`
 		TavilyKey string `json:"tavily_search_api_key"`
+		BaseURL   string `json:"web_search_base_url"`
+		APIKey    string `json:"web_search_api_key"`
+		Model     string `json:"web_search_model"` // 兼容保留，忽略
 	}
 	// Empty body is fine — fall back entirely to the saved config below.
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil && err != io.EOF {
@@ -5068,15 +5079,24 @@ func (s *Server) testWebSearch(w http.ResponseWriter, r *http.Request) {
 	cfg := actool.WebSearchConfig{Backend: backend, BraveAPIKey: braveKey, TavilyAPIKey: tavilyKey, Proxy: proxy}
 	// Hard cap so a slow/blocked proxy can't hang the request.
 	wall := 30 * time.Second
-	// deepseek 的凭据不在表单里，来自当前激活的 LLM 配置；同时它每次搜索都跑一次
-	// 模型推理，30s 的通用上限偏紧，单独放宽。这里不预判配置能不能用——测这一下
-	// 本来就是给用户自己确认的手段，真跑不通时下面的报错比预判更有信息量。
+	// deepseek 的凭据同样可以来自表单（未填写的部分回退到独立配置 / 激活配置）。
+	// 原生搜索接口可能做页面摘要抽取，30s 偏紧，单独放宽到 60s。这里不预判配置
+	// 能不能用——测这一下本来就是给用户自己确认的手段，真跑不通时下面的报错比
+	// 预判更有信息量。
 	probeQuery := "test"
 	if strings.TrimSpace(backend) == deepSeekWebSearchBackend {
-		cfg.DeepSeekBaseURL, cfg.DeepSeekAPIKey, cfg.DeepSeekModel = s.m.deepSeekSearchCreds()
-		wall = 120 * time.Second
-		// 搜索词由 DeepSeek 端的模型自行决定，"test" 太空泛会让它跳过搜索直接作答。
-		probeQuery = "DeepSeek company official website"
+		cfg.DeepSeekBaseURL, cfg.DeepSeekAPIKey, _ = s.m.deepSeekSearchCreds()
+		if v := strings.TrimSpace(req.BaseURL); v != "" {
+			cfg.DeepSeekBaseURL = v
+		}
+		if v := strings.TrimSpace(req.APIKey); v != "" {
+			cfg.DeepSeekAPIKey = v
+		}
+		if strings.TrimSpace(cfg.DeepSeekAPIKey) != "" && !deepSeekBaseUsable(cfg.DeepSeekBaseURL) {
+			writeJSON(w, 200, map[string]any{"ok": false, "error": "DeepSeek Base URL 无效：官方域名必须使用 https", "backend": backend})
+			return
+		}
+		wall = 60 * time.Second
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), wall)
 	defer cancel()

@@ -2211,6 +2211,12 @@ for _n in $(seq 1 30); do
     esac
     if [ "$ACCESS_WILDCARD" = "1" ]; then
       warn "监听所有接口（${LISTEN_ADDR}）：其他主机可通过本机 IP 访问控制台；默认仅本机，跨机请显式指定绑定地址或走反向代理"
+      # 防火墙提示（v0.12.48 同款易用件；只提示不自动改防火墙）
+      if command -v ufw >/dev/null 2>&1 && sudo -n ufw status 2>/dev/null | grep -q "active"; then
+        warn "检测到 ufw 已启用：如其他主机无法访问，放行端口 ${PORT} → sudo ufw allow ${PORT}/tcp"
+      elif command -v firewall-cmd >/dev/null 2>&1 && firewall-cmd --state >/dev/null 2>&1; then
+        warn "检测到 firewalld 已启用：如其他主机无法访问，放行端口 → sudo firewall-cmd --add-port=${PORT}/tcp --permanent && sudo firewall-cmd --reload"
+      fi
     elif [ "$PROBE_HOST" = "127.0.0.1" ] || [ "$PROBE_HOST" = "[::1]" ]; then
       info "默认仅本机；跨机访问需显式 --listen=0.0.0.0:${PORT} 或反向代理"
     else
