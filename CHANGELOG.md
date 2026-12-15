@@ -2,7 +2,7 @@
 
 本项目的重要变更记录在此文件中，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
-## [Unreleased]
+## [0.4.141] - 2026-12-16
 
 ### 新增：FOFA MCP 图形化配置与测试（内部版 v0.12.53–54 下放）
 
@@ -20,12 +20,29 @@
   描述 ×3 处）→ 统一改为 `list_assets`（内部版 v0.12.54 同款审计）。
 - 任务 DTO 下发 `created_only` / `first_run_unix`：「仅创建」= paused + 从未
   真正运行 + 仍是 created（四象限守门测试；跑过再暂停/终态复活不再误标）。
+- **agent 能力修复批**（对照实验配套，见 `docs/能力倒退调查-2026-12-16.md`）：
+  idle-stop 防盲拦——prevent 态放行整理性只读查询（graph_overview/list_facts/
+  node_detail 等白名单，实测曾盲拦约 150 次）；扫描器限速放宽到均衡档
+  （ffuf -t30 -rate50 / nuclei -rate-limit 50 / ferox 50 / gobuster --delay 100ms）；
+  移除提示词中不存在的 `asset_neighbors` 幻影引用。
+
+### 新增：五语翻译质量门禁（内部版 v0.12.55 同款 QA 落地）
+
+- `scripts/i18n-check.mjs` 内置禁用译法门禁（ru 工人/发动机/委员会类误译、
+  ja 作業者/意図、ko 작업자/도면、en employee/intention 等语义撞车词表）；
+- 移植内部版术语表为 `docs/i18n-glossary.md`（核心术语五语对照、禁译词、
+  禁用译法、风格约定与翻译流程），后续新增文案照此执行；
+- 修复 ko `tasks.planReviewTip`（의도）、ja `tasks.autopilotTip`（自動）两处误译。
 
 ### 文档与截图
 
 - 五语 README 界面速览扩至 24 张截图（新增对话、出口状态、FOFA 配置、系统日志、
   高级设置与移动端 3 张），全部为同一套合成演示数据、同一 1440×900 / 390×844 视口；
   未引用的历史截图已清理。
+- 五语全量截图重截至 26 页 × 5 语 = 130 张（21 基础页 + FOFA 配置特写 +
+  设置高级态 + 移动端 3 张），翻译修复入图，zh-CN 补齐 mobile 两张与 FOFA 特写。
+- 新增 `docs/能力对照实验-DVWA-2026-12-16.md`：原版 vs 现版 DVWA 双轮对照实验
+  （设计、ground truth、数据与行动项）。
 
 ## [0.4.140] - 2026-12-15
 
