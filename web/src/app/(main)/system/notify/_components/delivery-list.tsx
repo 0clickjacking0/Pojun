@@ -11,6 +11,7 @@ import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { api } from "@/lib/api";
+import { tfNow } from "@/lib/i18n/now";
 import { statusMeta, toneClasses } from "@/lib/status";
 import type { NotificationChannel, NotificationDelivery } from "@/lib/types";
 
@@ -32,7 +33,7 @@ export function DeliveryList({ channels }: { channels: NotificationChannel[] }) 
         setRows(r.deliveries);
         setTotal(r.total);
       })
-      .catch((e) => toast.error(`读取投递记录失败：${(e as Error).message}`))
+      .catch((e) => toast.error(tfNow("ntf.i046", "读取投递记录失败：{message}", { message: (e as Error).message })))
       .finally(() => setLoading(false));
   }, [channelID, state, page]);
   React.useEffect(() => {
@@ -42,10 +43,10 @@ export function DeliveryList({ channels }: { channels: NotificationChannel[] }) 
   async function retry(id: number) {
     try {
       await api.notifyRetryDelivery(id);
-      toast.success("已重新入队");
+      toast.success(tfNow("ntf.i047", "已重新入队"));
       load();
     } catch (e) {
-      toast.error(`重发失败：${(e as Error).message}`);
+      toast.error(tfNow("ntf.i048", "重发失败：{message}", { message: (e as Error).message }));
     }
   }
 
@@ -62,10 +63,10 @@ export function DeliveryList({ channels }: { channels: NotificationChannel[] }) 
           }}
         >
           <SelectTrigger size="sm" className="w-44">
-            <SelectValue placeholder="全部渠道" />
+            <SelectValue placeholder={tfNow("ntf.i049", "全部渠道")} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">全部渠道</SelectItem>
+            <SelectItem value="all">{tfNow("ntf.i049", "全部渠道")}</SelectItem>
             {channels.map((c) => (
               <SelectItem key={c.id} value={String(c.id)}>
                 {c.name}
@@ -81,10 +82,10 @@ export function DeliveryList({ channels }: { channels: NotificationChannel[] }) 
           }}
         >
           <SelectTrigger size="sm" className="w-32">
-            <SelectValue placeholder="全部状态" />
+            <SelectValue placeholder={tfNow("tasks.filter.allStatuses", "全部状态")} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">全部状态</SelectItem>
+            <SelectItem value="all">{tfNow("tasks.filter.allStatuses", "全部状态")}</SelectItem>
             {["pending", "sending", "sent", "failed", "skipped"].map((s) => (
               <SelectItem key={s} value={s}>
                 {statusMeta("delivery", s).label}
@@ -102,12 +103,12 @@ export function DeliveryList({ channels }: { channels: NotificationChannel[] }) 
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-40">时间</TableHead>
-              <TableHead>漏洞</TableHead>
-              <TableHead className="w-40">渠道</TableHead>
-              <TableHead className="w-24">状态</TableHead>
-              <TableHead className="w-16">尝试</TableHead>
-              <TableHead>错误</TableHead>
+              <TableHead className="w-40">{tfNow("findings.col.time", "时间")}</TableHead>
+              <TableHead>{tfNow("tasks.table.findings", "漏洞")}</TableHead>
+              <TableHead className="w-40">{tfNow("ntf.i050", "渠道")}</TableHead>
+              <TableHead className="w-24">{tfNow("tasks.table.status", "状态")}</TableHead>
+              <TableHead className="w-16">{tfNow("ntf.i051", "尝试")}</TableHead>
+              <TableHead>{tfNow("ntf.i052", "错误")}</TableHead>
               <TableHead className="w-20" />
             </TableRow>
           </TableHeader>
@@ -115,7 +116,7 @@ export function DeliveryList({ channels }: { channels: NotificationChannel[] }) 
             {rows.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={7} className="py-8 text-center text-muted-foreground">
-                  {loading ? "加载中…" : "暂无投递记录"}
+                  {loading ? tfNow("common.loading", "加载中…") : tfNow("ntf.i053", "暂无投递记录")}
                 </TableCell>
               </TableRow>
             ) : (
@@ -129,7 +130,7 @@ export function DeliveryList({ channels }: { channels: NotificationChannel[] }) 
                       <Badge variant="outline" className={toneClasses[statusMeta("severity", d.severity).tone]}>
                         {statusMeta("severity", d.severity).label}
                       </Badge>
-                      <span className="truncate text-sm">{d.title || "（无标题）"}</span>
+                      <span className="truncate text-sm">{d.title || tfNow("ntf.i054", "（无标题）")}</span>
                       {d.event_kind === "finding_status_changed" && (
                         <Badge variant="outline" className="shrink-0">
                           状态变更

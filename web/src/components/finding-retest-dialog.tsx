@@ -18,6 +18,7 @@ import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/lib/api";
+import { tfNow } from "@/lib/i18n/now";
 import type { FindingRetest } from "@/lib/types";
 
 interface FindingRetestDialogProps {
@@ -42,9 +43,13 @@ export function FindingRetestDialog({ findingId, findingName, onClose, onStarted
       const result = await api.startFindingRetest(findingId, notes.trim());
       onStarted?.(result.retest);
       onClose();
-      toast.success(result.created ? "复测已启动，可点击「复测中」查看会话" : "该漏洞正在复测，可查看已有会话");
+      toast.success(
+        result.created
+          ? tfNow("findings.i069", "复测已启动，可点击「复测中」查看会话")
+          : tfNow("findings.i070", "该漏洞正在复测，可查看已有会话"),
+      );
     } catch (e) {
-      toast.error(`发起复测失败：${(e as Error).message}`);
+      toast.error(tfNow("findings.i071", "发起复测失败：{message}", { message: (e as Error).message }));
     } finally {
       submitLock.current = false;
       setSubmitting(false);
@@ -64,7 +69,7 @@ export function FindingRetestDialog({ findingId, findingName, onClose, onStarted
         </DialogHeader>
         <FieldGroup>
           <Field data-disabled={submitting}>
-            <FieldLabel htmlFor={notesId}>补充说明（可选）</FieldLabel>
+            <FieldLabel htmlFor={notesId}>{tfNow("findings.i072", "补充说明（可选）")}</FieldLabel>
             <Textarea
               id={notesId}
               value={notes}
@@ -72,9 +77,9 @@ export function FindingRetestDialog({ findingId, findingName, onClose, onStarted
               rows={4}
               disabled={submitting}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="例如：使用原测试账号验证原接口；修复版本为 v2。"
+              placeholder={tfNow("findings.i073", "例如：使用原测试账号验证原接口；修复版本为 v2。")}
             />
-            <FieldDescription>可补充修复版本、测试条件或本次限制。</FieldDescription>
+            <FieldDescription>{tfNow("findings.i074", "可补充修复版本、测试条件或本次限制。")}</FieldDescription>
           </Field>
         </FieldGroup>
         <DialogFooter>
@@ -83,7 +88,7 @@ export function FindingRetestDialog({ findingId, findingName, onClose, onStarted
           </Button>
           <Button disabled={submitting} onClick={() => void start()}>
             {submitting ? <Spinner data-icon="inline-start" /> : <RotateCcwIcon data-icon="inline-start" />}
-            {submitting ? "正在创建…" : "开始复测"}
+            {submitting ? tfNow("findings.i075", "正在创建…") : tfNow("findings.i076", "开始复测")}
           </Button>
         </DialogFooter>
       </DialogContent>

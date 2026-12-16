@@ -17,6 +17,7 @@ import {
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { api } from "@/lib/api";
+import { tfNow } from "@/lib/i18n/now";
 import type { Finding, FindingsPage } from "@/lib/types";
 
 export function LinkTrafficDialog({
@@ -66,7 +67,12 @@ export function LinkTrafficDialog({
         selected.finding_id,
         trafficIds.map((traffic_id) => ({ traffic_id })),
       );
-      toast.success(`已关联 ${trafficIds.length} 条流量到漏洞 #${selected.finding_id}`);
+      toast.success(
+        tfNow("traffic.i026", "已关联 {length} 条流量到漏洞 #{findingId}", {
+          length: trafficIds.length,
+          findingId: selected.finding_id,
+        }),
+      );
       onBound();
       onClose();
     } catch (e) {
@@ -84,15 +90,15 @@ export function LinkTrafficDialog({
     >
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>关联到漏洞</DialogTitle>
+          <DialogTitle>{tfNow("traffic.linkFinding", "关联到漏洞")}</DialogTitle>
           <DialogDescription>将所选 {trafficIds.length} 条流量保存为已有漏洞的证据。</DialogDescription>
         </DialogHeader>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="link-finding-query">查找漏洞</FieldLabel>
+            <FieldLabel htmlFor="link-finding-query">{tfNow("traffic.i027", "查找漏洞")}</FieldLabel>
             <Input
               id="link-finding-query"
-              placeholder="名称 / 摘要 / 漏洞类别"
+              placeholder={tfNow("traffic.i028", "名称 / 摘要 / 漏洞类别")}
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -126,7 +132,7 @@ export function LinkTrafficDialog({
           ))}
           {!data?.items.length ? (
             <p className="py-6 text-center text-muted-foreground text-sm">
-              {loading ? "加载中…" : "没有匹配的漏洞，请先登记漏洞"}
+              {loading ? tfNow("common.loading", "加载中…") : tfNow("traffic.i029", "没有匹配的漏洞，请先登记漏洞")}
             </p>
           ) : null}
         </div>
@@ -147,14 +153,19 @@ export function LinkTrafficDialog({
           </Button>
         </div>
         <p className="text-sm">
-          {selected ? `已选漏洞：#${selected.finding_id} ${selected.name || selected.vulnclass}` : "请选择一个漏洞"}
+          {selected
+            ? tfNow("traffic.i030", "已选漏洞：#{findingId} {vulnclass}", {
+                findingId: selected.finding_id,
+                vulnclass: selected.name || selected.vulnclass,
+              })
+            : tfNow("traffic.i031", "请选择一个漏洞")}
         </p>
         <DialogFooter>
           <Button variant="outline" disabled={busy} onClick={onClose}>
             取消
           </Button>
           <Button disabled={busy || !selected} onClick={() => void save()}>
-            {busy ? "保存中…" : "确认关联"}
+            {busy ? tfNow("common.saving", "保存中…") : tfNow("traffic.i032", "确认关联")}
           </Button>
         </DialogFooter>
       </DialogContent>

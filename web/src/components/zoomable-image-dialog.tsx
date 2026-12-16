@@ -9,13 +9,8 @@ import * as React from "react";
 import { Maximize2Icon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { tfNow } from "@/lib/i18n/now";
 
 interface ZoomState {
   scale: number;
@@ -128,7 +123,7 @@ export function ZoomableImageDialog({
             </Button>
             {downloadUrl ? (
               <Button size="sm" variant="outline" asChild>
-                <a href={downloadUrl}>下载原件</a>
+                <a href={downloadUrl}>{tfNow("shell.i148", "下载原件")}</a>
               </Button>
             ) : null}
           </div>

@@ -24,14 +24,15 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { api } from "@/lib/api";
 import { useT } from "@/lib/i18n/i18n-provider";
+import { tfNow } from "@/lib/i18n/now";
 import type { VulnIntelStatus } from "@/lib/types";
 
 const SOURCE_LABEL: Record<string, string> = {
-  nvd: "NVD(CVE 全量/增量)",
-  kev: "CISA KEV(在野利用)",
-  poc: "GitHub PoC 聚合",
-  epss: "FIRST EPSS(利用概率评分)",
-  ghsa: "GitHub Advisory(版本区间补充)",
+  nvd: tfNow("vi.i001", "NVD(CVE 全量/增量)"),
+  kev: tfNow("vi.i002", "CISA KEV(在野利用)"),
+  poc: tfNow("vi.i003", "GitHub PoC 聚合"),
+  epss: tfNow("vi.i004", "FIRST EPSS(利用概率评分)"),
+  ghsa: tfNow("vi.i005", "GitHub Advisory(版本区间补充)"),
 };
 
 type ProbeRow = {
@@ -111,10 +112,10 @@ export default function VulnintelPage() {
         backfill_days: backfillDays,
         max_runtime_minutes: maxRuntimeMin,
       });
-      toast.success("配置已保存，下一轮同步生效");
+      toast.success(tfNow("vi.i006", "配置已保存，下一轮同步生效"));
       load();
     } catch (e) {
-      toast.error("保存失败: " + e);
+      toast.error(tfNow("prox.i104", "保存失败: ") + e);
     } finally {
       setSaving(false);
     }
@@ -124,9 +125,9 @@ export default function VulnintelPage() {
     setSyncing(true);
     try {
       await api.vulnintelSyncNow();
-      toast.success("已触发同步，稍后刷新查看水位");
+      toast.success(tfNow("vi.i007", "已触发同步，稍后刷新查看水位"));
     } catch (e) {
-      toast.error("触发失败: " + e);
+      toast.error(tfNow("vi.i008", "触发失败: ") + e);
     } finally {
       setSyncing(false);
     }
@@ -137,9 +138,9 @@ export default function VulnintelPage() {
     setCancelling(true);
     try {
       await api.vulnintelSyncCancel();
-      toast.success("已发出中断请求，正在收尾");
+      toast.success(tfNow("vi.i009", "已发出中断请求，正在收尾"));
     } catch (e) {
-      toast.error("中断失败: " + e);
+      toast.error(tfNow("vi.i010", "中断失败: ") + e);
     } finally {
       setCancelling(false);
     }
@@ -151,10 +152,10 @@ export default function VulnintelPage() {
       const res = await api.vulnintelProbe();
       setProbeRows(res.results ?? []);
       const bad = (res.results ?? []).filter((r) => !r.ok).length;
-      if (bad === 0) toast.success("所有数据源连通正常");
-      else toast.warning(`${bad} 个数据源不可用，展开看修复建议`);
+      if (bad === 0) toast.success(tfNow("vi.i011", "所有数据源连通正常"));
+      else toast.warning(tfNow("vi.i012", "{bad} 个数据源不可用，展开看修复建议", { bad: bad }));
     } catch (e) {
-      toast.error("检测失败: " + e);
+      toast.error(tfNow("vi.i013", "检测失败: ") + e);
     } finally {
       setProbing(false);
     }
@@ -163,10 +164,10 @@ export default function VulnintelPage() {
   const toggleEnabled = async (on: boolean) => {
     try {
       await api.vulnintelSaveConfig({ enabled: on });
-      toast.success(on ? "已开启同步" : "已关闭同步");
+      toast.success(on ? tfNow("vi.i014", "已开启同步") : tfNow("vi.i015", "已关闭同步"));
       load();
     } catch (e) {
-      toast.error("设置失败: " + e);
+      toast.error(tfNow("vi.i016", "设置失败: ") + e);
     }
   };
 
@@ -186,9 +187,7 @@ export default function VulnintelPage() {
           {status?.sync_running && (
             <Badge variant="outline" className="max-w-md">
               <Loader2Icon className="mr-1 size-3 shrink-0 animate-spin" />
-              <span className="truncate">
-                同步进行中{status.sync_phase ? ` · ${status.sync_phase}` : ""}
-              </span>
+              <span className="truncate">同步进行中{status.sync_phase ? ` · ${status.sync_phase}` : ""}</span>
             </Badge>
           )}
         </div>
@@ -198,13 +197,7 @@ export default function VulnintelPage() {
             {t("vi.testConn")}
           </Button>
           {status?.sync_running && (
-            <Button
-              variant="outline"
-              size="sm"
-              className="text-destructive"
-              onClick={cancelSync}
-              disabled={cancelling}
-            >
+            <Button variant="outline" size="sm" className="text-destructive" onClick={cancelSync} disabled={cancelling}>
               <SquareIcon className="mr-1 size-4" />
               {cancelling ? t("vi.stopping") : t("vi.stopSync")}
             </Button>
@@ -285,26 +278,27 @@ export default function VulnintelPage() {
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="grid gap-1.5">
                   <Label htmlFor="vi-nvd" className="text-xs">
-                    NVD API Key{cfg?.nvd_key_set ? "（已配置）" : "（未配置）"}
+                    NVD API Key{cfg?.nvd_key_set ? tfNow("vi.i017", "（已配置）") : tfNow("vi.i018", "（未配置）")}
                   </Label>
                   <Input
                     id="vi-nvd"
                     type="password"
                     value={nvdKey}
                     onChange={(e) => setNvdKey(e.target.value)}
-                    placeholder={cfg?.nvd_key_set ? "••••••••" : "留空 = 匿名（5 次/30 秒）"}
+                    placeholder={cfg?.nvd_key_set ? "••••••••" : tfNow("vi.i019", "留空 = 匿名（5 次/30 秒）")}
                   />
                 </div>
                 <div className="grid gap-1.5">
                   <Label htmlFor="vi-gh" className="text-xs">
-                    GitHub Token{cfg?.github_token_set ? "（已配置）" : "（未配置）"}
+                    GitHub Token
+                    {cfg?.github_token_set ? tfNow("vi.i017", "（已配置）") : tfNow("vi.i018", "（未配置）")}
                   </Label>
                   <Input
                     id="vi-gh"
                     type="password"
                     value={ghToken}
                     onChange={(e) => setGhToken(e.target.value)}
-                    placeholder={cfg?.github_token_set ? "••••••••" : "留空 = 匿名（PoC 聚合会限速）"}
+                    placeholder={cfg?.github_token_set ? "••••••••" : tfNow("vi.i020", "留空 = 匿名（PoC 聚合会限速）")}
                   />
                 </div>
                 <div className="grid gap-1.5">
@@ -318,9 +312,7 @@ export default function VulnintelPage() {
                     placeholder={cfg?.maintenance_proxy || "http://proxy.example:3128"}
                   />
                   {cfg?.maintenance_proxy && (
-                    <span className="text-muted-foreground text-xs">
-                      当前维护代理：{cfg.maintenance_proxy}
-                    </span>
+                    <span className="text-muted-foreground text-xs">当前维护代理：{cfg.maintenance_proxy}</span>
                   )}
                 </div>
                 <div className="grid gap-1.5">
@@ -439,13 +431,13 @@ export default function VulnintelPage() {
             </CardHeader>
             <CardContent className="space-y-2">
               <p className="text-muted-foreground text-xs">
-                目录：{status.nuclei?.dir || status.nuclei_templates_dir || "未配置"}
+                目录：{status.nuclei?.dir || status.nuclei_templates_dir || tfNow("dashboard.notConfigured", "未配置")}
               </p>
               {status.nuclei && (
                 <>
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="secondary">{status.nuclei.templates} 个模板</Badge>
-                    {status.nuclei.is_git && <Badge variant="outline">git 仓库</Badge>}
+                    {status.nuclei.is_git && <Badge variant="outline">{tfNow("vi.i021", "git 仓库")}</Badge>}
                     {status.nuclei.updated_at && (
                       <span className="text-muted-foreground text-xs">
                         最近更新 {fmtTime(status.nuclei.updated_at)}
@@ -471,9 +463,9 @@ export default function VulnintelPage() {
                     <thead>
                       <tr className="border-b text-left text-muted-foreground">
                         <th className="py-2 pr-4 font-medium">{t("vi.source")}</th>
-                        <th className="py-2 pr-4 font-medium">结果</th>
-                        <th className="py-2 pr-4 font-medium">耗时</th>
-                        <th className="py-2 pr-4 font-medium">说明</th>
+                        <th className="py-2 pr-4 font-medium">{tfNow("prox.i163", "结果")}</th>
+                        <th className="py-2 pr-4 font-medium">{tfNow("prox.i164", "耗时")}</th>
+                        <th className="py-2 pr-4 font-medium">{tfNow("vi.i022", "说明")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -484,7 +476,9 @@ export default function VulnintelPage() {
                             {r.ok ? (
                               <Badge variant="default">通 {r.status}</Badge>
                             ) : (
-                              <Badge variant="destructive">{r.status ? `HTTP ${r.status}` : "失败"}</Badge>
+                              <Badge variant="destructive">
+                                {r.status ? `HTTP ${r.status}` : tfNow("tasks.failed", "失败")}
+                              </Badge>
                             )}
                           </td>
                           <td className="py-2 pr-4 tabular-nums">{r.latency_ms} ms</td>

@@ -4,9 +4,10 @@ import * as React from "react";
 
 import { RefreshCwIcon } from "lucide-react";
 
-import { BUILD_POLL_INTERVAL_MS, normalizeBuildId, readEmbeddedBuildId, shouldAutoReload } from "@/lib/build-policy";
 import { withBase } from "@/lib/base-path";
+import { BUILD_POLL_INTERVAL_MS, normalizeBuildId, readEmbeddedBuildId, shouldAutoReload } from "@/lib/build-policy";
 import { isAppDirty } from "@/lib/dirty-state";
+import { tfNow } from "@/lib/i18n/now";
 import { reloadNow, reloadOnce } from "@/lib/reload-guard";
 
 /**
@@ -91,8 +92,8 @@ export function BuildGuard() {
   if (!stale) return null;
 
   let notice = "";
-  if (isAppDirty()) notice = "检测到未保存的修改，未自动刷新。";
-  else if (autoReloadFailed) notice = "自动刷新未执行。";
+  if (isAppDirty()) notice = tfNow("shell.i099", "检测到未保存的修改，未自动刷新。");
+  else if (autoReloadFailed) notice = tfNow("shell.i100", "自动刷新未执行。");
 
   return (
     <div

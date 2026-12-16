@@ -5,6 +5,7 @@ import * as React from "react";
 import { AlertCircleIcon, CheckCircle2Icon, DownloadIcon, PlugZapIcon, RefreshCwIcon, SearchIcon } from "lucide-react";
 import { toast } from "sonner";
 
+import { PageHeader } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,8 +14,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { PageHeader } from "@/components/page-header";
 import { api } from "@/lib/api";
+import { tfNow } from "@/lib/i18n/now";
 import type { SSProject, SSTask } from "@/lib/types";
 
 type SSStatus = {
@@ -29,8 +30,8 @@ type SSStatus = {
 type Dimension = "project" | "task";
 
 const ASSET_TYPES: { key: string; label: string }[] = [
-  { key: "subdomain", label: "子域名" },
-  { key: "service", label: "服务" },
+  { key: "subdomain", label: tfNow("dashboard.asset.subdomain", "子域名") },
+  { key: "service", label: tfNow("dashboard.asset.service", "服务") },
   { key: "app", label: "App" },
 ];
 
@@ -39,8 +40,8 @@ export default function AssetSyncPage() {
     <div className="flex flex-col gap-4">
       <PageHeader
         eyebrow="TARGETS / SYNC"
-        title="ScopeSentry 同步"
-        description="从 ScopeSentry 项目/任务导入资产入库"
+        title={tfNow("sync.i001", "ScopeSentry 同步")}
+        description={tfNow("sync.i002", "从 ScopeSentry 项目/任务导入资产入库")}
       />
       <Tabs defaultValue="scopesentry">
         <TabsList>
@@ -63,7 +64,7 @@ function ScopeSentryPanel() {
     api
       .ssStatus()
       .then(setStatus)
-      .catch((e) => toast.error(`读取数据源状态失败：${e.message}`))
+      .catch((e) => toast.error(tfNow("sync.i003", "读取数据源状态失败：{message}", { message: e.message })))
       .finally(() => setLoadingStatus(false));
   }, []);
 
@@ -112,25 +113,27 @@ function DataSourceCard({
     setBusy(true);
     try {
       await api.ssDatasource({});
-      toast.success("已创建 ScopeSentry 数据源，请填写地址与密钥");
+      toast.success(tfNow("sync.i004", "已创建 ScopeSentry 数据源，请填写地址与密钥"));
       onChanged();
     } catch (e) {
-      toast.error(`创建失败：${(e as Error).message}`);
+      toast.error(tfNow("sync.i005", "创建失败：{message}", { message: (e as Error).message }));
     } finally {
       setBusy(false);
     }
   };
 
   const save = async () => {
-    if (!url.trim()) return toast.error("请填写 MCP 地址");
+    if (!url.trim()) return toast.error(tfNow("sync.i006", "请填写 MCP 地址"));
     setBusy(true);
     try {
       const r = await api.ssDatasource({ url: url.trim(), api_key: apiKey.trim() });
-      toast.success(r.enabled ? "已保存并启用数据源" : "已保存（尚未满足启用条件）");
+      toast.success(
+        r.enabled ? tfNow("sync.i007", "已保存并启用数据源") : tfNow("sync.i008", "已保存（尚未满足启用条件）"),
+      );
       setApiKey("");
       onChanged();
     } catch (e) {
-      toast.error(`保存失败：${(e as Error).message}`);
+      toast.error(tfNow("findings.i050", "保存失败：{message}", { message: (e as Error).message }));
     } finally {
       setBusy(false);
     }
@@ -161,19 +164,23 @@ function DataSourceCard({
           <>
             {!status.configured && (
               <p className="text-warning text-sm">
-                数据源已创建但未配置，请填写 MCP 地址与 API Key 后启用。
+                {tfNow("sync.i031", "数据源已创建但未配置，请填写 MCP 地址与 API Key 后启用。")}
               </p>
             )}
             {status.configured && !status.enabled && (
-              <p className="text-warning text-sm">数据源已配置但未启用，保存后将自动启用。</p>
+              <p className="text-warning text-sm">{tfNow("sync.i009", "数据源已配置但未启用，保存后将自动启用。")}</p>
             )}
             <div className="grid gap-3 md:grid-cols-2">
               <div className="space-y-1.5">
-                <Label>MCP 地址</Label>
-                <Input placeholder="http://<主机>:8082/mcp" value={url} onChange={(e) => setUrl(e.target.value)} />
+                <Label>{tfNow("sync.i010", "MCP 地址")}</Label>
+                <Input
+                  placeholder={tfNow("sync.i011", "http://<主机>:8082/mcp")}
+                  value={url}
+                  onChange={(e) => setUrl(e.target.value)}
+                />
               </div>
               <div className="space-y-1.5">
-                <Label>API Key（X-API-Key，留空保留原值）</Label>
+                <Label>{tfNow("sync.i012", "API Key（X-API-Key，留空保留原值）")}</Label>
                 <Input
                   type="password"
                   placeholder="ssk_..."
@@ -198,10 +205,10 @@ function DataSourceCard({
 }
 
 function StatusBadge({ status, loading }: { status: SSStatus | null; loading: boolean }) {
-  if (loading || !status) return <Badge variant="secondary">检测中…</Badge>;
-  if (!status.exists) return <Badge variant="destructive">未创建</Badge>;
-  if (!status.configured) return <Badge variant="outline">未配置</Badge>;
-  if (!status.enabled) return <Badge variant="outline">未启用</Badge>;
+  if (loading || !status) return <Badge variant="secondary">{tfNow("sync.i013", "检测中…")}</Badge>;
+  if (!status.exists) return <Badge variant="destructive">{tfNow("sync.i014", "未创建")}</Badge>;
+  if (!status.configured) return <Badge variant="outline">{tfNow("dashboard.notConfigured", "未配置")}</Badge>;
+  if (!status.enabled) return <Badge variant="outline">{tfNow("sync.i015", "未启用")}</Badge>;
   if (status.reachable)
     return (
       <Badge className="bg-success hover:bg-success">
@@ -243,7 +250,9 @@ function SyncWorkbench() {
       dimension === "project"
         ? api.ssProjects(page, 50, search).then((r) => setProjects(r.projects))
         : api.ssTasks(page, 50, search).then(setTasks);
-    fn.catch((e) => toast.error(`加载列表失败：${e.message}`)).finally(() => setLoading(false));
+    fn.catch((e) => toast.error(tfNow("sync.i016", "加载列表失败：{message}", { message: e.message }))).finally(() =>
+      setLoading(false),
+    );
   }, [dimension, page, search]);
 
   React.useEffect(() => {
@@ -268,8 +277,13 @@ function SyncWorkbench() {
   const chosenTypes = ASSET_TYPES.filter((t) => assetTypes[t.key]).map((t) => t.key);
 
   const runSync = async () => {
-    if (selected.size === 0) return toast.error(`请至少选择一个${dimension === "project" ? "项目" : "任务"}`);
-    if (chosenTypes.length === 0) return toast.error("请至少选择一种资产类型");
+    if (selected.size === 0)
+      return toast.error(
+        tfNow("sync.i017", "请至少选择一个{project}", {
+          project: dimension === "project" ? tfNow("sync.i018", "项目") : tfNow("tasks.title", "任务"),
+        }),
+      );
+    if (chosenTypes.length === 0) return toast.error(tfNow("sync.i019", "请至少选择一种资产类型"));
     setSyncing(true);
     setResult(null);
     try {
@@ -281,9 +295,9 @@ function SyncWorkbench() {
       });
       setResult(r);
       const total = Object.values(r.synced ?? {}).reduce((a, b) => a + b, 0);
-      toast.success(`同步完成，共入库 ${total} 条资产`);
+      toast.success(tfNow("sync.i020", "同步完成，共入库 {total} 条资产", { total: total }));
     } catch (e) {
-      toast.error(`同步失败：${(e as Error).message}`);
+      toast.error(tfNow("sync.i021", "同步失败：{message}", { message: (e as Error).message }));
     } finally {
       setSyncing(false);
     }
@@ -339,7 +353,7 @@ function SyncWorkbench() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">选择数据同步</CardTitle>
+        <CardTitle className="text-base">{tfNow("sync.i022", "选择数据同步")}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {/* 维度切换 */}
@@ -351,14 +365,14 @@ function SyncWorkbench() {
           }}
         >
           <TabsList>
-            <TabsTrigger value="project">项目维度</TabsTrigger>
-            <TabsTrigger value="task">任务维度</TabsTrigger>
+            <TabsTrigger value="project">{tfNow("sync.i023", "项目维度")}</TabsTrigger>
+            <TabsTrigger value="task">{tfNow("sync.i024", "任务维度")}</TabsTrigger>
           </TabsList>
         </Tabs>
 
         {/* 资产类型 + 选项 */}
         <div className="flex flex-wrap items-center gap-4">
-          <span className="font-medium text-sm">同步资产：</span>
+          <span className="font-medium text-sm">{tfNow("sync.i025", "同步资产：")}</span>
           {ASSET_TYPES.map((t) => (
             <label key={t.key} htmlFor={`at-${t.key}`} className="flex items-center gap-1.5 text-sm">
               <Checkbox
@@ -383,7 +397,9 @@ function SyncWorkbench() {
             <SearchIcon className="absolute top-1/2 left-2 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               className="pl-8"
-              placeholder={dimension === "project" ? "搜索项目名" : "搜索任务名"}
+              placeholder={
+                dimension === "project" ? tfNow("sync.i026", "搜索项目名") : tfNow("sync.i027", "搜索任务名")
+              }
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               onKeyDown={(e) => {
@@ -412,16 +428,18 @@ function SyncWorkbench() {
                 <TableHead className="w-10">
                   <Checkbox checked={rows.length > 0 && selected.size === rows.length} onCheckedChange={toggleAll} />
                 </TableHead>
-                <TableHead>{dimension === "project" ? "项目名" : "任务名"}</TableHead>
+                <TableHead>
+                  {dimension === "project" ? tfNow("sync.i028", "项目名") : tfNow("sync.i029", "任务名")}
+                </TableHead>
                 {dimension === "project" ? (
                   <>
-                    <TableHead>标签</TableHead>
-                    <TableHead className="text-right">资产数</TableHead>
+                    <TableHead>{tfNow("sync.i030", "标签")}</TableHead>
+                    <TableHead className="text-right">{tfNow("assets.col.assetCount", "资产数")}</TableHead>
                   </>
                 ) : (
                   <>
-                    <TableHead>状态</TableHead>
-                    <TableHead>时间</TableHead>
+                    <TableHead>{tfNow("tasks.table.status", "状态")}</TableHead>
+                    <TableHead>{tfNow("findings.col.time", "时间")}</TableHead>
                   </>
                 )}
               </TableRow>
@@ -455,7 +473,12 @@ function SyncWorkbench() {
 
 function SyncResult({ result }: { result: Awaited<ReturnType<typeof api.ssSync>> }) {
   const synced = result.synced ?? {};
-  const labels: Record<string, string> = { subdomain: "子域名", service: "服务", app: "App", ip: "IP" };
+  const labels: Record<string, string> = {
+    subdomain: tfNow("dashboard.asset.subdomain", "子域名"),
+    service: tfNow("dashboard.asset.service", "服务"),
+    app: "App",
+    ip: "IP",
+  };
   return (
     <div className="space-y-2 rounded-md border bg-muted/40 p-3 text-sm">
       <div className="flex flex-wrap gap-3">

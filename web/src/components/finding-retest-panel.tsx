@@ -16,16 +16,21 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/u
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { api } from "@/lib/api";
+import { tfNow } from "@/lib/i18n/now";
 import type { FindingRetest } from "@/lib/types";
 
 const statusLabels = {
-  pending: "等待启动",
-  running: "复测中",
-  completed: "已完成",
-  failed: "复测失败",
-  stopped: "已停止",
+  pending: tfNow("findings.i077", "等待启动"),
+  running: tfNow("findings.retesting", "复测中"),
+  completed: tfNow("tasks.done", "已完成"),
+  failed: tfNow("findings.i078", "复测失败"),
+  stopped: tfNow("status.intent.stopped", "已停止"),
 };
-const verdictLabels = { reproduced: "仍可复现", fixed: "已修复", inconclusive: "无法确认" };
+const verdictLabels = {
+  reproduced: tfNow("findings.i079", "仍可复现"),
+  fixed: tfNow("status.finding.fixed", "已修复"),
+  inconclusive: tfNow("tasks.i248", "无法确认"),
+};
 
 function active(r: FindingRetest) {
   return r.status === "pending" || r.status === "running";
@@ -84,12 +89,17 @@ export function FindingRetestPanel({
     <Card>
       <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1.5">
-          <CardTitle>漏洞复测</CardTitle>
-          <CardDescription>在独立会话中验证当前状态，保留每次复测的结论与证据。</CardDescription>
+          <CardTitle>{tfNow("findings.i080", "漏洞复测")}</CardTitle>
+          <CardDescription>
+            {tfNow("findings.i081", "在独立会话中验证当前状态，保留每次复测的结论与证据。")}
+          </CardDescription>
         </div>
         {running?.conversation_id != null ? (
           <Button asChild variant="outline" size="sm">
-            <Link href={`/chat?c=${running.conversation_id}`} title="查看正在进行的复测会话">
+            <Link
+              href={`/chat?c=${running.conversation_id}`}
+              title={tfNow("findings.retestingTitle", "查看正在进行的复测会话")}
+            >
               <Spinner data-icon="inline-start" aria-hidden="true" />
               复测中
             </Link>
@@ -117,8 +127,10 @@ export function FindingRetestPanel({
         {!error && items?.length === 0 ? (
           <Empty>
             <EmptyHeader>
-              <EmptyTitle>暂无复测记录</EmptyTitle>
-              <EmptyDescription>修复部署完成后，可发起复测并比较新旧证据。</EmptyDescription>
+              <EmptyTitle>{tfNow("findings.i082", "暂无复测记录")}</EmptyTitle>
+              <EmptyDescription>
+                {tfNow("findings.i083", "修复部署完成后，可发起复测并比较新旧证据。")}
+              </EmptyDescription>
             </EmptyHeader>
           </Empty>
         ) : null}
@@ -138,10 +150,10 @@ export function FindingRetestPanel({
                   </span>
                   {item.conversation_id != null ? (
                     <Button asChild variant="ghost" size="sm" className="ml-auto">
-                      <Link href={`/chat?c=${item.conversation_id}`}>查看会话</Link>
+                      <Link href={`/chat?c=${item.conversation_id}`}>{tfNow("c2.viewSessions", "查看会话")}</Link>
                     </Button>
                   ) : (
-                    <span className="text-muted-foreground text-xs">会话已删除</span>
+                    <span className="text-muted-foreground text-xs">{tfNow("findings.i084", "会话已删除")}</span>
                   )}
                 </div>
                 {item.status === "completed" && item.summary ? (
@@ -157,7 +169,7 @@ export function FindingRetestPanel({
                 ) : null}
                 {item.status === "completed" && item.evidence ? (
                   <details className="min-w-0">
-                    <summary className="cursor-pointer text-sm">复测证据</summary>
+                    <summary className="cursor-pointer text-sm">{tfNow("findings.i085", "复测证据")}</summary>
                     <div className="mt-3 overflow-x-auto">
                       <Markdown text={item.evidence} />
                     </div>

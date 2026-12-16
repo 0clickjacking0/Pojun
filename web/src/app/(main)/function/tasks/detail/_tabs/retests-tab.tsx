@@ -16,27 +16,28 @@ import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api";
 import { findingDetailHref } from "@/lib/finding-navigation";
+import { tfNow } from "@/lib/i18n/now";
 import type { Finding, FindingsPage, RetestState } from "@/lib/types";
 
 const PAGE_SIZE = 20;
 
 function findingLabel(finding: Finding) {
-  return finding.name?.trim() || finding.vulnclass.trim() || "未分类";
+  return finding.name?.trim() || finding.vulnclass.trim() || tfNow("tasks.uncategorized", "未分类");
 }
 
 // 最新复测状态徽标文案（v0.4.27 批量复测配套）。
 function retestBadge(state: RetestState | undefined): { text: string; className: string } | null {
   if (!state) return null;
   if (state.status === "pending" || state.status === "running") {
-    return { text: "复测中", className: "bg-info/15 text-info" };
+    return { text: tfNow("findings.retesting", "复测中"), className: "bg-info/15 text-info" };
   }
   switch (state.verdict) {
     case "fixed":
-      return { text: "已修复", className: "bg-success/15 text-success" };
+      return { text: tfNow("status.finding.fixed", "已修复"), className: "bg-success/15 text-success" };
     case "reproduced":
-      return { text: "已复现", className: "bg-destructive/15 text-destructive" };
+      return { text: tfNow("tasks.i247", "已复现"), className: "bg-destructive/15 text-destructive" };
     case "inconclusive":
-      return { text: "无法确认", className: "bg-warning/15 text-warning" };
+      return { text: tfNow("tasks.i248", "无法确认"), className: "bg-warning/15 text-warning" };
     default:
       return null;
   }
@@ -162,7 +163,8 @@ export function RetestsTab({ taskId }: { taskId: string }) {
               </span>
             ) : (
               <span className="text-muted-foreground">
-                待复测（critical/high 且无进行中复测）：<span className="text-foreground font-medium">{candidates}</span> 条
+                待复测（critical/high 且无进行中复测）：
+                <span className="text-foreground font-medium">{candidates}</span> 条
               </span>
             )}
           </div>
@@ -185,7 +187,7 @@ export function RetestsTab({ taskId }: { taskId: string }) {
         <Card className="min-w-0">
           <CardHeader>
             <CardTitle>选择漏洞{data ? ` · ${data.total}` : ""}</CardTitle>
-            <CardDescription>查看本任务漏洞的复测记录，或发起新的复测。</CardDescription>
+            <CardDescription>{tfNow("tasks.i249", "查看本任务漏洞的复测记录，或发起新的复测。")}</CardDescription>
           </CardHeader>
           <CardContent className="flex max-h-[32rem] flex-col overflow-y-auto">
             {!loaded && !error ? <Skeleton className="h-24 w-full" /> : null}
@@ -195,7 +197,7 @@ export function RetestsTab({ taskId }: { taskId: string }) {
                 <Button
                   variant={finding.id === selectedId ? "secondary" : "ghost"}
                   className="h-auto w-full shrink-0 flex-col items-start gap-2 whitespace-normal py-3 text-left"
-                  aria-label={`选择漏洞：${findingLabel(finding)}`}
+                  aria-label={tfNow("tasks.i250", "选择漏洞：{finding}", { finding: findingLabel(finding) })}
                   aria-pressed={finding.id === selectedId}
                   onClick={() => setSelectedId(finding.id)}
                 >
@@ -219,8 +221,8 @@ export function RetestsTab({ taskId }: { taskId: string }) {
             {loaded && findings.length === 0 ? (
               <Empty>
                 <EmptyHeader>
-                  <EmptyTitle>暂无可复测漏洞</EmptyTitle>
-                  <EmptyDescription>本任务发现漏洞后，可在这里手动发起复测。</EmptyDescription>
+                  <EmptyTitle>{tfNow("tasks.i251", "暂无可复测漏洞")}</EmptyTitle>
+                  <EmptyDescription>{tfNow("tasks.i252", "本任务发现漏洞后，可在这里手动发起复测。")}</EmptyDescription>
                 </EmptyHeader>
               </Empty>
             ) : null}
@@ -230,7 +232,7 @@ export function RetestsTab({ taskId }: { taskId: string }) {
               <Button
                 variant="outline"
                 size="icon-sm"
-                aria-label="上一页漏洞"
+                aria-label={tfNow("tasks.i253", "上一页漏洞")}
                 disabled={page === 1}
                 onClick={() => setPage(page - 1)}
               >
@@ -242,7 +244,7 @@ export function RetestsTab({ taskId }: { taskId: string }) {
               <Button
                 variant="outline"
                 size="icon-sm"
-                aria-label="下一页漏洞"
+                aria-label={tfNow("tasks.i254", "下一页漏洞")}
                 disabled={page * PAGE_SIZE >= data.total}
                 onClick={() => setPage(page + 1)}
               >
