@@ -2,6 +2,20 @@
 
 本项目的重要变更记录在此文件中，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [Unreleased]
+
+### 新增：LLM 历史 thinking 剥离（省 token 专项第一步，R6 配套）
+
+- `llm_profiles` 新增 `strip_history_thinking` 开关（仅 anthropic 格式生效）：请求
+  发出前把对话历史里回传的 thinking 块剥掉、thinking-only 轮次折叠——Anthropic
+  官方 API 要求工具循环里重放 thinking，但 DeepSeek / OpenCode Zen 等第三方
+  兼容网关既不要求也不使用它们，DVWA 对照实验实测重放的 thinking 占长会话
+  输入 token 的 40%+（`docs/能力对照实验-DVWA-2026-12-16.md`）。
+- `opencode-go` 预设（Zen Go anthropic 入口）默认开启；配置抽屉新增开关与
+  说明，Anthropic 官方 API 用户保持默认关闭（官方协议语义不变）。
+- 剥离在 transport 层实现：SDK 重试路径经 GetBody 重建的请求同样剥离；
+  未命中 thinking 的请求保持原 body 字节不变。
+
 ## [0.4.141] - 2026-12-16
 
 ### 新增：FOFA MCP 图形化配置与测试（内部版 v0.12.53–54 下放）
@@ -1144,7 +1158,6 @@ S2a=469ce3de），适配公开版底座：跨任务出口闸（`scope_egress_gat
   归档置空/恢复不回填、Handler 401/404/200(built=false/built=true) 与
   schema 不兼容降级、`taskCols` 不含回执列、UA 常量一致性。
 
-## [Unreleased]
 ### 变更：全链路页重构为清单与关系图两种读法
 
 - 装配链页重写：一个模型（`web/src/lib/chain-model.ts`）两种读法（清单 / 关系图）加常驻
