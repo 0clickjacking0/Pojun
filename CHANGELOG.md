@@ -16,6 +16,11 @@
 - 剥离在 transport 层实现：SDK 重试路径经 GetBody 重建的请求同样剥离；
   未命中 thinking 的请求保持原 body 字节不变。
 
+### 优化：图谱元工具返回体裁剪（省 token 专项第二步，R7 配套）
+
+- `node_detail`：payload 内单串超 6KB 的（整页响应原文塞进证据的极端情况）rune 安全截断并标记完整原文字节数；未超限保持原字节不变。对照实验实测 worker 输入 token 的 45% 来自工具结果、大块全部是图谱元工具的全量 payload。
+- `list_findings` 分页化：默认最新 20 条 + `limit`(≤200)/`before` 翻页参数，返回 `has_more`/`next_before`——此前一次全量返回至多 500 条紧凑条目。
+
 ## [0.4.141] - 2026-12-16
 
 ### 新增：FOFA MCP 图形化配置与测试（内部版 v0.12.53–54 下放）
