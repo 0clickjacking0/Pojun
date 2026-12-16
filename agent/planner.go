@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/Autumn-27/norma/agentcore"
 	"github.com/Autumn-27/norma/llm"
@@ -551,6 +552,14 @@ func (p *Planner) Plan(ctx context.Context, taskID int64, as *db.AssetStore, ts 
 			words = AutoFinishWrapup("planner", tc.FinalReason)
 		}
 		situational += "\n\n【任务终局收尾（本轮特殊指令，覆盖上面的常规规划流程）】：" + words
+	} else if tc.DeadlineUnix > 0 {
+		// 临期扫尾（预算耗尽型失败的直接治理）：DVWA 对照实验 4 轮全部烧满预算、
+		// Blind SQLi 独立模块 4 轮缺 3——「URL/参数已知的低悬果实」需要显式指令
+		// 才会在临期被拾起，否则轮次永远花在已开出的长链上。剩余 ≤5 分钟且未到
+		// 终局轮时注入，让 planner 把余量花在快验上而不是新长链。
+		if rem := time.Until(time.Unix(tc.DeadlineUnix, 0)); rem > 0 && rem <= 5*time.Minute {
+			situational += fmt.Sprintf("\n\n【临期扫尾（任务剩余约 %d 秒）】：时间即将耗尽——本轮只做三件事：① 对照任务目标列举的漏洞类别与已有 findings，找出【还没覆盖的类别或已知页面】；② 用 add_intent 派 1–3 条快验意图（summary 写明「只验证 X，看到 Y 即成」，锚定已知 URL/参数，短平快，不派长链）；③ 不开任何新方向、不接续旧链。优先拾起「URL/参数已知却还没测」的低悬果实——它们正是临期最容易漏掉的部分。", int(rem.Seconds()))
+		}
 	}
 	// 本任务的工作目录 <workDir>/tasks/<taskID>，先建好。
 	taskDir := ensureRunDir(p.workDir, taskID, 0)
