@@ -1547,6 +1547,7 @@ export interface LLMPreset {
   session_header_key?: string;
   user_agent?: string;
   strip_history_thinking?: boolean;
+  context_window_k?: number;
   max_tokens_field?: string;
   max_tokens?: number;
   thinking_type?: string;

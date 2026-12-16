@@ -21,6 +21,10 @@
 - `node_detail`：payload 内单串超 6KB 的（整页响应原文塞进证据的极端情况）rune 安全截断并标记完整原文字节数；未超限保持原字节不变。对照实验实测 worker 输入 token 的 45% 来自工具结果、大块全部是图谱元工具的全量 payload。
 - `list_findings` 分页化：默认最新 20 条 + `limit`(≤200)/`before` 翻页参数，返回 `has_more`/`next_before`——此前一次全量返回至多 500 条紧凑条目。
 
+### 优化：opencode-go 预设压缩窗口定标 96K（省 token 专项第三步）
+
+- 预设预填 `context_window_k=96` + 选卡自动带入：DVWA 叠加轮实测（strip+裁剪+96K）总 token -26%、单请求中位 -18%、11 findings 全模块命中不变——256K 下 AutoCompact ~23 万 token 才介入，median 58–62k 的单请求主体就是历史窗口本身（`docs/能力对照实验-DVWA-2026-12-16.md` §5b）。已有配置不变，仅新选预设时带入。
+
 ## [0.4.141] - 2026-12-16
 
 ### 新增：FOFA MCP 图形化配置与测试（内部版 v0.12.53–54 下放）

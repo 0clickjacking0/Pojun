@@ -676,6 +676,7 @@ export function ProfileSheet({
     setMaxTokens(p.max_tokens ? String(p.max_tokens) : "");
     setMaxTokensTouched(false);
     setThinkingType(fromStore(p.thinking_type));
+    if (p.context_window_k) setCw(String(p.context_window_k)); // 压缩窗口预填（实测更优档位随预设带入）
     setEffort(fromStore(p.reasoning_effort));
     // 名称自动带出（当前没起名或起的正是某预设名时才覆盖）
     if (!name.trim() || presets.some((x) => x.name === name.trim())) setName(p.name);
