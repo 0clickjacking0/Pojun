@@ -76,14 +76,14 @@ export function BatchCreateDialog({ onCreated }: { onCreated: () => void }) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button size="sm" variant="outline">
-          <ListPlusIcon className="size-4" /> 批量建任务
+          <ListPlusIcon className="size-4" /> {tfNow("tasks.i005", "批量建任务")}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{tfNow("tasks.i005", "批量建任务")}</DialogTitle>
           <DialogDescription>
-            每行一个目标，格式「描述 | 目标」；只写描述时使用下方共享目标。逐条创建，失败行会单独提示。
+            {tfNow("tasks.i748", "每行一个目标，格式「描述 | 目标」；只写描述时使用下方共享目标。逐条创建，失败行会单独提示。")}
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-3">
@@ -109,7 +109,7 @@ export function BatchCreateDialog({ onCreated }: { onCreated: () => void }) {
           </div>
           <label className="flex items-center gap-2 text-xs text-muted-foreground">
             <input type="checkbox" checked={autopilot} onChange={(e) => setAutopilot(e.target.checked)} />
-            新建任务立即开启自主推进
+            {tfNow("tasks.i749", "新建任务立即开启自主推进")}
           </label>
         </div>
         <DialogFooter>

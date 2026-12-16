@@ -228,19 +228,18 @@ export default function AssetInterceptPage() {
         <div>
           <h1 className="font-semibold text-lg leading-tight">{tfNow("nav.assetIntercept", "资产拦截")}</h1>
           <p className="mt-0.5 text-muted-foreground text-sm">
-            全局资产黑名单：命中的域名 / IP / URL / 网段将被拦截，不对其执行任何操作
+            {tfNow("icept.i232", "全局资产黑名单：命中的域名 / IP / URL / 网段将被拦截，不对其执行任何操作")}
           </p>
         </div>
       </div>
 
       <div className="flex items-center justify-between gap-3">
         <p className="text-muted-foreground text-xs">
-          支持全等与模糊匹配的域名 / IP / URL，以及 CIDR 网段；默认内置模糊拦截政府（.gov / .gov.cn）与教育（.edu /
-          .edu.cn）网站
+          {tfNow("icept.i233", "支持全等与模糊匹配的域名 / IP / URL，以及 CIDR 网段；默认内置模糊拦截政府（.gov / .gov.cn）与教育（.edu /.edu.cn）网站")}
         </p>
         <Button onClick={openNew} size="sm" className="shrink-0">
           <PlusIcon className="h-4 w-4" />
-          新建规则
+          {tfNow("icept.i094", "新建规则")}
         </Button>
       </div>
 
@@ -254,7 +253,7 @@ export default function AssetInterceptPage() {
               <p className="text-muted-foreground text-sm">{tfNow("icept.i017", "暂无资产拦截规则")}</p>
               <Button size="sm" variant="outline" onClick={openNew}>
                 <PlusIcon className="h-4 w-4" />
-                新建第一条规则
+                {tfNow("icept.i234", "新建第一条规则")}
               </Button>
             </div>
           ) : (
@@ -283,7 +282,7 @@ export default function AssetInterceptPage() {
                       <div className="flex items-center gap-1.5">
                         {rule.builtin && (
                           <Badge variant="secondary" className="shrink-0 px-1 py-0 text-[10px]">
-                            内置
+                            {tfNow("ag.builtin", "内置")}
                           </Badge>
                         )}
                         <span className="truncate">{rule.note}</span>
@@ -382,14 +381,14 @@ export default function AssetInterceptPage() {
             <div className="flex items-center gap-3">
               <Switch id="asset-rule-enabled" checked={form.enabled} onCheckedChange={(v) => set({ enabled: v })} />
               <Label htmlFor="asset-rule-enabled" className="cursor-pointer">
-                启用此规则
+                {tfNow("icept.i120", "启用此规则")}
               </Label>
             </div>
           </div>
 
           <SheetFooter className="flex-row justify-end gap-2 border-t px-6 py-4">
             <Button variant="outline" onClick={() => setOpen(false)}>
-              取消
+              {tfNow("common.cancel", "取消")}
             </Button>
             <Button onClick={handleSave} disabled={saving}>
               {saving ? tfNow("common.saving", "保存中…") : tfNow("common.save", "保存")}

@@ -228,7 +228,7 @@ function TaskLLMControl({ task, profiles, onUpdated }: { task: Task; profiles: L
 
         <div className="flex justify-end gap-2">
           <Button type="button" variant="outline" size="sm" onClick={() => setOpen(false)}>
-            关闭
+            {tfNow("common.close", "关闭")}
           </Button>
           <Button type="button" size="sm" onClick={save} disabled={saving}>
             {saving && <Spinner data-icon="inline-start" />}
@@ -440,7 +440,7 @@ function TaskDetailInner() {
         {loaded && (
           <Button asChild variant="outline">
             <Link href="/function/tasks">
-              <ArrowLeftIcon /> 返回任务列表
+              <ArrowLeftIcon /> {tfNow("tasks.i601", "返回任务列表")}
             </Link>
           </Button>
         )}
@@ -588,17 +588,16 @@ function TaskDetailInner() {
               </AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
-                  <AlertDialogTitle>重新启动超时任务 #{task.id}？</AlertDialogTitle>
+                  <AlertDialogTitle>{tfNow("tasks.i602", "重新启动超时任务 #")}{task.id}？</AlertDialogTitle>
                   <AlertDialogDescription className="[overflow-wrap:anywhere]">
-                    任务将从超时状态复位为运行中并重新开始探索：超时预算重新计时，残留的进行中意图会被重置为待领。
-                    探索图谱、事实、漏洞与资产全部保留，重启原因与旧的超时预算会记入任务描述。
+                    {tfNow("tasks.i603", "任务将从超时状态复位为运行中并重新开始探索：超时预算重新计时，残留的进行中意图会被重置为待领。探索图谱、事实、漏洞与资产全部保留，重启原因与旧的超时预算会记入任务描述。")}
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel disabled={restarting}>{tfNow("common.cancel", "取消")}</AlertDialogCancel>
                   <AlertDialogAction disabled={restarting} onClick={() => void restartTask()}>
                     {restarting && <Spinner data-icon="inline-start" />}
-                    确认重启
+                    {tfNow("tasks.i604", "确认重启")}
                   </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>

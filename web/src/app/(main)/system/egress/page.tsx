@@ -151,11 +151,10 @@ export default function EgressPage() {
         <CardHeader className="flex flex-row items-center justify-between gap-3">
           <div>
             <CardTitle className="flex items-center gap-2">
-              <CableIcon className="size-5" /> SSH 跳板
+              <CableIcon className="size-5" /> {tfNow("nav.egress", "SSH 跳板")}
             </CardTitle>
             <p className="mt-1 text-sm text-muted-foreground">
-              用已授权主机做 SOCKS5 出口：启动后把 <code>socks5://127.0.0.1:port</code> 加进代理池即可。
-              私钥/密码加密存保险库，接口只返回 credential_id。
+              {tfNow("egress.i022", "用已授权主机做 SOCKS5 出口：启动后把")} <code>socks5://127.0.0.1:port</code> {tfNow("egress.i023", "加进代理池即可。私钥/密码加密存保险库，接口只返回 credential_id。")}
             </p>
           </div>
           <div className="flex gap-2">
@@ -163,7 +162,7 @@ export default function EgressPage() {
               <RefreshCwIcon className={loading ? "size-4 animate-spin" : "size-4"} />
             </Button>
             <Button onClick={() => setAddOpen(true)}>
-              <PlusIcon className="size-4" /> 登记跳板
+              <PlusIcon className="size-4" /> {tfNow("egress.i024", "登记跳板")}
             </Button>
           </div>
         </CardHeader>
@@ -324,7 +323,7 @@ export default function EgressPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setAddOpen(false)}>
-              取消
+              {tfNow("common.cancel", "取消")}
             </Button>
             <Button onClick={() => void add()} disabled={saving}>
               {saving ? tfNow("common.saving", "保存中…") : tfNow("common.save", "保存")}

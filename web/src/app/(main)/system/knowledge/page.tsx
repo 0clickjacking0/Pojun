@@ -161,19 +161,19 @@ function statusBadge(status: string) {
     case "approved":
       return (
         <Badge variant="outline" className="border-success/40 text-success">
-          已采纳
+          {tfNow("tasks.i044", "已采纳")}
         </Badge>
       );
     case "deprecated":
       return (
         <Badge variant="outline" className="text-muted-foreground">
-          已弃用
+          {tfNow("kb.i007", "已弃用")}
         </Badge>
       );
     default:
       return (
         <Badge variant="outline" className="border-warning/40 text-warning">
-          草稿
+          {tfNow("kb.i006", "草稿")}
         </Badge>
       );
   }
@@ -374,7 +374,7 @@ export default function KnowledgePage() {
             {statChip(tfNow("kb.i007", "已弃用"), "deprecated", "text-muted-foreground")}
             <Button size="sm" onClick={openCreate}>
               <PlusIcon className="size-4" />
-              新建
+              {tfNow("llm.new", "新建")}
             </Button>
           </div>
         </div>
@@ -383,7 +383,7 @@ export default function KnowledgePage() {
       {retrieval ? (
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-md border px-3 py-2">
-            <div className="text-muted-foreground text-xs">近 {retrieval.days} 天检索</div>
+            <div className="text-muted-foreground text-xs">{tfNow("kb.i051", "近")} {retrieval.days} {tfNow("kb.i052", "天检索")}</div>
             <div className="font-semibold text-lg tabular-nums">{retrieval.total}</div>
           </div>
           <div className="rounded-md border px-3 py-2">
@@ -508,7 +508,7 @@ export default function KnowledgePage() {
           <SelectContent>
             {PAGE_SIZES.map((n) => (
               <SelectItem key={n} value={String(n)}>
-                {n} / 页
+                {n} {tfNow("traffic.perPage", "/ 页")}
               </SelectItem>
             ))}
           </SelectContent>
@@ -707,7 +707,7 @@ export default function KnowledgePage() {
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="kb-cmds">可复现命令（一行一条，用 {"{{TARGET}}"} 表示目标）</Label>
+              <Label htmlFor="kb-cmds">{tfNow("kb.i053", "可复现命令（一行一条，用")} {"{{TARGET}}"} {tfNow("kb.i054", "表示目标）")}</Label>
               <Textarea
                 id="kb-cmds"
                 value={form.commandsText}
@@ -838,11 +838,11 @@ export default function KnowledgePage() {
 
           <SheetFooter className="flex-row justify-end gap-2">
             <Button variant="outline" onClick={() => setSheetOpen(false)}>
-              取消
+              {tfNow("common.cancel", "取消")}
             </Button>
             <Button onClick={save} disabled={saving}>
               {saving && <Loader2Icon className="size-4 animate-spin" />}
-              保存
+              {tfNow("common.save", "保存")}
             </Button>
           </SheetFooter>
         </SheetContent>
@@ -853,7 +853,7 @@ export default function KnowledgePage() {
           <AlertDialogHeader>
             <AlertDialogTitle>{tfNow("kb.i050", "删除知识条目")}</AlertDialogTitle>
             <AlertDialogDescription>
-              将删除「{pendingDelete?.title}」。删除后不可恢复；如果只是不想让它被检索，建议改为「已弃用」。
+              {tfNow("kb.i055", "将删除「")}{pendingDelete?.title}{tfNow("kb.i056", "」。删除后不可恢复；如果只是不想让它被检索，建议改为「已弃用」。")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

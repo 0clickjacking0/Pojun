@@ -216,7 +216,7 @@ function AssetList({ assets, dense = false }: { assets: FindingAsset[]; dense?: 
   if (assets.length === 0) return null;
   return (
     <div>
-      <div className="mb-1.5 font-medium text-muted-foreground text-xs">涉及资产 · {assets.length}</div>
+      <div className="mb-1.5 font-medium text-muted-foreground text-xs">{tfNow("tasks.i617", "涉及资产 ·")} {assets.length}</div>
       <ul className="flex flex-wrap gap-1.5">
         {assets.map((a) => {
           // 运行时 a.type 可能是标签表未覆盖的类型,退回原始字符串。转一层类型让回退不被判成多余。
@@ -259,8 +259,8 @@ function RelatedNodeCard({ node, assets }: { node: TaskNode; assets: FindingAsse
         )}
       </div>
       <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-muted-foreground text-xs">
-        <span>类型 {meta.label}</span>
-        <span>来源 {node.origin || "system"}</span>
+        <span>{tfNow("tasks.i071", "类型")} {meta.label}</span>
+        <span>{tfNow("shell.egress.sourcePrefix", "来源")} {node.origin || "system"}</span>
         <span>{Number.isNaN(ts) ? node.ts : new Date(ts).toLocaleString("zh-CN")}</span>
       </div>
       <p className="line-clamp-4 break-words text-xs">{summary || tfNow("fd.noSummary", "（无摘要）")}</p>
@@ -314,7 +314,7 @@ function RelatedList({
                   </HoverCardContent>
                 </HoverCard>
               ) : (
-                <span className="text-muted-foreground">节点 #{row.id}</span>
+                <span className="text-muted-foreground">{tfNow("tasks.i618", "节点 #")}{row.id}</span>
               )}
             </li>
           );
@@ -389,7 +389,7 @@ function BroadcastRow({
               )}
               {fresh && (
                 <span className="rounded bg-primary px-1.5 py-0.5 font-semibold text-[10px] text-primary-foreground">
-                  新
+                  {tfNow("tasks.i619", "新")}
                 </span>
               )}
               <span className="ml-auto shrink-0 text-muted-foreground text-xs">{node.origin || "system"}</span>
@@ -404,10 +404,10 @@ function BroadcastRow({
           <div className="mt-2 ml-5 flex flex-col gap-3 rounded-md border bg-muted/30 p-3">
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground text-xs">
               <span>
-                节点 <code className="font-mono">#{node.id}</code>
+                {tfNow("prox.i070", "节点")} <code className="font-mono">#{node.id}</code>
               </span>
-              <span>类型 {meta.label}</span>
-              <span>来源 {node.origin || "system"}</span>
+              <span>{tfNow("tasks.i071", "类型")} {meta.label}</span>
+              <span>{tfNow("shell.egress.sourcePrefix", "来源")} {node.origin || "system"}</span>
               <span>{Number.isNaN(ts) ? node.ts : new Date(ts).toLocaleString("zh-CN")}</span>
             </div>
             {node.state === "deleted" && node.delete_reason && (
@@ -622,7 +622,7 @@ export function BroadcastTab({ taskId }: { taskId: string }) {
                 setPage(1);
               }}
             >
-              清除
+              {tfNow("tasks.i620", "清除")}
             </Button>
           )}
         </div>
@@ -665,7 +665,7 @@ export function BroadcastTab({ taskId }: { taskId: string }) {
           className="flex w-full items-center justify-center gap-1.5 border-b bg-primary/10 py-1.5 font-medium text-primary text-xs hover:bg-primary/15"
         >
           <ArrowUpToLineIcon className="size-3.5" />
-          {pending > 99 ? "99+" : pending} 条新播报 · 回到最新
+          {pending > 99 ? "99+" : pending} {tfNow("tasks.i621", "条新播报 · 回到最新")}
         </button>
       )}
 
@@ -717,7 +717,7 @@ export function BroadcastTab({ taskId }: { taskId: string }) {
             <SelectGroup>
               {PAGE_SIZES.map((n) => (
                 <SelectItem key={n} value={String(n)}>
-                  {n} / 页
+                  {n} {tfNow("traffic.perPage", "/ 页")}
                 </SelectItem>
               ))}
             </SelectGroup>

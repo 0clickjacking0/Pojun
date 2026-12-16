@@ -68,7 +68,7 @@ export function TablePagination({
         <span>{tfNow("shell.i124", "条/页")}</span>
         {total > 0 ? (
           <span className="tabular-nums">
-            {from}–{to} / 共 {total} 条
+            {from}–{to} {tfNow("shell.i272", "/ 共")} {total} {tfNow("traffic.totalUnit", "条")}
           </span>
         ) : (
           <span>{tfNow("shell.i125", "共 0 条")}</span>

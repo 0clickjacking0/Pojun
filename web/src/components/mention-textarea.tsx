@@ -276,17 +276,17 @@ export function MentionTextarea({ value, onValueChange, onKeyDown, className, in
             {!categories.length && loading && (
               <div role="status" className="flex items-center gap-2 p-3 text-muted-foreground text-sm">
                 <Loader2Icon className="size-4 animate-spin" />
-                搜索中…
+                {tfNow("assets.i078", "搜索中…")}
               </div>
             )}
             {!categories.length && !loading && error && (
               <div role="alert" className="p-3 text-destructive text-sm">
-                搜索失败：{error}。请重新输入重试。
+                {tfNow("shell.i261", "搜索失败：")}{error}{tfNow("shell.i262", "。请重新输入重试。")}
               </div>
             )}
             {!categories.length && !loading && !error && !items.length && (
               <div role="status" className="p-3 text-muted-foreground text-sm">
-                没有匹配记录，请更换名称、地址或 ID
+                {tfNow("shell.i263", "没有匹配记录，请更换名称、地址或 ID")}
               </div>
             )}
             {items.map((item, index) => (

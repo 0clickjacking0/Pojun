@@ -80,11 +80,11 @@ export function HostAllowlistCard() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <ShieldCheckIcon className="size-4" />
-          Host 白名单
+          {tfNow("settings.i424", "Host 白名单")}
         </CardTitle>
         <CardDescription>
-          只接受列出的域名 / IP / CIDR，拒绝 DNS rebinding 与直接使用 IP 访问。默认关闭。 可信反代可通过{" "}
-          <code className="text-xs">X-Forwarded-Host</code> 传递原始 Host （仅当来源命中{" "}
+          {tfNow("settings.i425", "只接受列出的域名 / IP / CIDR，拒绝 DNS rebinding 与直接使用 IP 访问。默认关闭。 可信反代可通过")}{" "}
+          <code className="text-xs">X-Forwarded-Host</code> {tfNow("settings.i426", "传递原始 Host （仅当来源命中")}{" "}
           <code className="text-xs">trusted_proxies</code>）。
         </CardDescription>
       </CardHeader>
@@ -92,13 +92,13 @@ export function HostAllowlistCard() {
         {loading ? (
           <div className="flex items-center gap-2 text-muted-foreground text-sm">
             <Loader2Icon className="size-4 animate-spin" />
-            正在读取配置…
+            {tfNow("settings.i427", "正在读取配置…")}
           </div>
         ) : loadError ? (
           <div className="space-y-2">
             <p className="text-destructive text-sm">{loadError}</p>
             <Button variant="outline" size="sm" onClick={() => void load()}>
-              重试
+              {tfNow("common.retry", "重试")}
             </Button>
           </div>
         ) : (
@@ -139,9 +139,9 @@ export function HostAllowlistCard() {
             </div>
 
             <div className="rounded-md border border-border/60 bg-muted/30 p-3 text-xs">
-              当前访问 Host：
+              {tfNow("settings.i428", "当前访问 Host：")}
               <code className="font-mono">{info?.current_host || tfNow("settings.i006", "无法解析")}</code>
-              。保存时若它不在新列表内，后端会拒绝，防止把自己锁在门外。
+              {tfNow("settings.i429", "。保存时若它不在新列表内，后端会拒绝，防止把自己锁在门外。")}
             </div>
 
             <div className="flex items-start gap-2">
@@ -153,7 +153,7 @@ export function HostAllowlistCard() {
                 className="mt-0.5"
               />
               <Label htmlFor="confirm-exclude-host" className="font-normal text-xs leading-relaxed">
-                我确认当前 Host 不在列表内也继续保存（仅用于“只允许另一个入口”的迁移场景，保存后当前地址将无法访问）
+                {tfNow("settings.i430", "我确认当前 Host 不在列表内也继续保存（仅用于“只允许另一个入口”的迁移场景，保存后当前地址将无法访问）")}
               </Label>
             </div>
 
@@ -172,7 +172,7 @@ export function HostAllowlistCard() {
               </div>
               <Button onClick={() => void save()} disabled={saving || !password.trim()}>
                 {saving ? <Loader2Icon className="mr-1 size-4 animate-spin" /> : <SaveIcon className="mr-1 size-4" />}
-                保存
+                {tfNow("common.save", "保存")}
               </Button>
             </div>
           </>

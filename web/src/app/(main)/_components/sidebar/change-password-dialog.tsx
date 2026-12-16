@@ -67,7 +67,7 @@ export function ChangePasswordDialog({
           <DialogHeader>
             <DialogTitle>{tfNow("shell.changePassword", "修改密码")}</DialogTitle>
             <DialogDescription>
-              用户名固定为 <b>POJUN</b>。需先输入当前密码验证；修改后已签发的登录 token 仍有效直至过期。
+              {tfNow("shell.i169", "用户名固定为")} <b>POJUN</b>{tfNow("shell.i170", "。需先输入当前密码验证；修改后已签发的登录 token 仍有效直至过期。")}
             </DialogDescription>
           </DialogHeader>
           <div className="flex flex-col gap-3 py-4">
@@ -107,7 +107,7 @@ export function ChangePasswordDialog({
           </div>
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={saving}>
-              取消
+              {tfNow("common.cancel", "取消")}
             </Button>
             <Button type="submit" disabled={saving}>
               {saving ? tfNow("shell.i011", "修改中…") : tfNow("shell.i012", "确认修改")}

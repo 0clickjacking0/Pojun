@@ -86,7 +86,7 @@ export function AssetFailureGuard() {
         className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-primary px-2.5 py-1.5 font-medium text-primary-foreground text-xs hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring"
       >
         <RefreshCwIcon className="size-3.5" aria-hidden="true" />
-        重新加载
+        {tfNow("assets.i099", "重新加载")}
       </button>
     </div>
   );

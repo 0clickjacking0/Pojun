@@ -245,7 +245,7 @@ function SkillsOverview({
                   />
                 </span>
                 <span className="w-16 shrink-0 text-right text-muted-foreground text-xs tabular-nums">
-                  {s.calls} 次
+                  {s.calls} {tfNow("llm.i314", "次")}
                 </span>
               </button>
             ))}
@@ -850,7 +850,7 @@ export default function SkillsPage() {
                     <code className="min-w-0 flex-1 truncate font-mono text-xs" title={m.skill}>
                       {m.skill}
                     </code>
-                    <span className="shrink-0 text-muted-foreground text-xs tabular-nums">{m.calls} 次</span>
+                    <span className="shrink-0 text-muted-foreground text-xs tabular-nums">{m.calls} {tfNow("llm.i314", "次")}</span>
                     <span className="shrink-0 text-muted-foreground text-xs">{fmtTime(m.last_used)}</span>
                   </div>
                 ))}
@@ -1077,7 +1077,7 @@ export default function SkillsPage() {
                   ) : usageCalls.length > 0 ? (
                     <div className="rounded-md border">
                       <div className="border-b px-2 py-1 text-muted-foreground text-xs">
-                        最近 {usageCalls.length} 次调用
+                        {tfNow("sk.i047", "最近")} {usageCalls.length} {tfNow("shell.i155", "次调用")}
                       </div>
                       <div className="max-h-56 overflow-y-auto">
                         {usageCalls.map((c, i) => (
@@ -1109,7 +1109,7 @@ export default function SkillsPage() {
                 <div className="space-y-5 lg:min-w-0 lg:flex-1">
                   <div className="space-y-2">
                     <Label className="text-muted-foreground text-xs">
-                      关联 MCP
+                      {tfNow("sk.i048", "关联 MCP")}
                       <span className="ml-1 font-normal">{tfNow("sk.i032", "（加载 Skill 时才披露/解锁其工具）")}</span>
                     </Label>
                     {mcpOptions.length === 0 ? (
@@ -1231,7 +1231,7 @@ export default function SkillsPage() {
             <TabsList className="mx-4 mt-3 shrink-0 justify-start">
               <TabsTrigger value="basic">{tfNow("sk.i039", "基本信息")}</TabsTrigger>
               <TabsTrigger value="mcp">
-                关联 MCP
+                {tfNow("sk.i048", "关联 MCP")}
                 {newMcps.length > 0 && (
                   <span className="ml-1.5 rounded-full bg-primary px-1.5 py-0.5 text-[10px] text-primary-foreground leading-none">
                     {newMcps.length}
@@ -1239,7 +1239,7 @@ export default function SkillsPage() {
                 )}
               </TabsTrigger>
               <TabsTrigger value="visibility">
-                可见性
+                {tfNow("sk.i049", "可见性")}
                 {newVisibility.length > 0 && (
                   <span className="ml-1.5 rounded-full bg-primary px-1.5 py-0.5 text-[10px] text-primary-foreground leading-none">
                     {newVisibility.length}

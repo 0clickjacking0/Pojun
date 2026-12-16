@@ -216,7 +216,7 @@ function TaskTemplateManager({
             <div className="flex min-h-0 flex-col border-b p-3 lg:border-r lg:border-b-0">
               <Button type="button" variant="outline" className="w-full" onClick={startNew}>
                 <PlusIcon data-icon="inline-start" />
-                新建模板
+                {tfNow("shell.i276", "新建模板")}
               </Button>
               <ScrollArea className="mt-2 max-h-44 lg:max-h-none lg:flex-1">
                 <div className="flex flex-col gap-1 pr-2">
@@ -302,7 +302,7 @@ function TaskTemplateManager({
                     onChange={(rules) => patchDraft({ interceptRules: rules })}
                   />
                   <FieldDescription>
-                    应用模板时预填这些任务级规则（拦截/允许，仅对新任务生效，不进全局）。
+                    {tfNow("shell.i277", "应用模板时预填这些任务级规则（拦截/允许，仅对新任务生效，不进全局）。")}
                   </FieldDescription>
                 </Field>
               </FieldGroup>
@@ -312,11 +312,11 @@ function TaskTemplateManager({
             {selectedID != null && (
               <Button type="button" variant="destructive" className="sm:mr-auto" onClick={() => setDeleteOpen(true)}>
                 <Trash2Icon data-icon="inline-start" />
-                删除模板
+                {tfNow("shell.i278", "删除模板")}
               </Button>
             )}
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-              关闭
+              {tfNow("common.close", "关闭")}
             </Button>
             <Button type="button" disabled={saving} onClick={() => void save()}>
               {saving ? <Spinner data-icon="inline-start" /> : <SaveIcon data-icon="inline-start" />}
@@ -328,7 +328,7 @@ function TaskTemplateManager({
       <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>删除模板「{draft.name || tfNow("tasks.i591", "未命名模板")}」？</AlertDialogTitle>
+            <AlertDialogTitle>{tfNow("shell.i279", "删除模板「")}{draft.name || tfNow("tasks.i591", "未命名模板")}」？</AlertDialogTitle>
             <AlertDialogDescription>{tfNow("tasks.i592", "已由该模板创建的任务不会受到影响。")}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -451,7 +451,7 @@ export function TaskTemplateControls({
           <div className="flex flex-wrap gap-2">
             <Button type="button" variant="ghost" size="sm" onClick={() => openManager(null)}>
               <Settings2Icon data-icon="inline-start" />
-              管理模板
+              {tfNow("shell.i280", "管理模板")}
             </Button>
             <Button
               type="button"
@@ -468,7 +468,7 @@ export function TaskTemplateControls({
               }
             >
               <SaveIcon data-icon="inline-start" />
-              另存为模板
+              {tfNow("shell.i281", "另存为模板")}
             </Button>
           </div>
         </div>
@@ -523,7 +523,7 @@ export function TaskTemplateControls({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>使用模板「{pendingTemplate?.name}」？</AlertDialogTitle>
+            <AlertDialogTitle>{tfNow("shell.i282", "使用模板「")}{pendingTemplate?.name}」？</AlertDialogTitle>
             <AlertDialogDescription>
               {tfNow("tasks.i600", "当前已填写的描述和目标将被模板内容覆盖。")}
             </AlertDialogDescription>
@@ -531,7 +531,7 @@ export function TaskTemplateControls({
           <AlertDialogFooter>
             <AlertDialogCancel>{tfNow("common.cancel", "取消")}</AlertDialogCancel>
             <AlertDialogAction onClick={() => pendingTemplate && applyTemplate(pendingTemplate)}>
-              覆盖并使用
+              {tfNow("shell.i283", "覆盖并使用")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

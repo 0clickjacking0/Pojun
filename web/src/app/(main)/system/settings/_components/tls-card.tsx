@@ -344,7 +344,7 @@ export function TLSCard() {
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center gap-2 text-base">
           <LockIcon className="size-4" />
-          HTTPS 与证书
+          {tfNow("settings.i488", "HTTPS 与证书")}
           {st && (
             <Badge variant={active ? "default" : "secondary"} className="ml-1">
               {active ? tfNow("settings.i094", "HTTPS 已启用") : tfNow("settings.i095", "当前为 HTTP")}
@@ -352,20 +352,18 @@ export function TLSCard() {
           )}
           {needsRestart && (
             <Badge variant="outline" className="border-warning/60 text-warning">
-              待重启生效
+              {tfNow("settings.i489", "待重启生效")}
             </Badge>
           )}
         </CardTitle>
         <CardDescription>
-          默认<b>{tfNow("settings.i096", "不启用 HTTPS")}</b>（纯 HTTP，下方可显式开启）。启用后 HTTPS 与 HTTP
-          共用同一端口（默认 8787）：远程 http:// 访问会被 301 到 https://，本机回环明文直通，不占用 80 端口。公网 IP
-          可申请 Let&apos;s Encrypt 免费 IP 证书；内网用自签；域名可导入现有证书或走 ACME。
+          {tfNow("dashboard.defaultBadge", "默认")}<b>{tfNow("settings.i096", "不启用 HTTPS")}</b>{tfNow("settings.i490", "（纯 HTTP，下方可显式开启）。启用后 HTTPS 与 HTTP共用同一端口（默认 8787）：远程 http:// 访问会被 301 到 https://，本机回环明文直通，不占用 80 端口。公网 IP可申请 Let&apos;s Encrypt 免费 IP 证书；内网用自签；域名可导入现有证书或走 ACME。")}
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         {loading && (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Loader2Icon className="size-4 animate-spin" /> 读取中…
+            <Loader2Icon className="size-4 animate-spin" /> {tfNow("llm.i195", "读取中…")}
           </div>
         )}
 
@@ -374,7 +372,7 @@ export function TLSCard() {
             <TriangleAlertIcon className="size-4 shrink-0 text-destructive" />
             <span className="min-w-0 flex-1 break-all">{loadError}</span>
             <Button variant="outline" size="sm" onClick={() => void load()}>
-              重试
+              {tfNow("common.retry", "重试")}
             </Button>
           </div>
         )}
@@ -397,8 +395,7 @@ export function TLSCard() {
                   <div className="min-w-0 flex-1">
                     <div className="text-sm font-medium">{tfNow("settings.i097", "当前为明文 HTTP（默认）")}</div>
                     <div className="text-xs text-muted-foreground">
-                      HTTPS 需要显式启用：自签会立即生成证书并写入设置，重启服务后生效。内网/测试用自签；
-                      公网域名可导入现有证书或走 Let&apos;s Encrypt。
+                      {tfNow("settings.i491", "HTTPS 需要显式启用：自签会立即生成证书并写入设置，重启服务后生效。内网/测试用自签；公网域名可导入现有证书或走 Let&apos;s Encrypt。")}
                     </div>
                   </div>
                 </div>
@@ -409,7 +406,7 @@ export function TLSCard() {
                     ) : (
                       <LockIcon className="mr-1 size-4" />
                     )}
-                    启用 HTTPS（自签）
+                    {tfNow("settings.i492", "启用 HTTPS（自签）")}
                   </Button>
                   <Button
                     variant="outline"
@@ -417,7 +414,7 @@ export function TLSCard() {
                     onClick={() => setMode("import")}
                     disabled={busy !== null || st.acme.running}
                   >
-                    导入已有证书
+                    {tfNow("settings.i493", "导入已有证书")}
                   </Button>
                   <Button
                     variant="outline"
@@ -450,9 +447,9 @@ export function TLSCard() {
                         </Badge>
                       )}
                     </div>
-                    <div className="break-all">颁发者：{cert.issuer}</div>
+                    <div className="break-all">{tfNow("settings.i494", "颁发者：")}{cert.issuer}</div>
                     <div className="break-all">SAN：{cert.sans.join(", ") || "—"}</div>
-                    <div>到期：{fmtDate(cert.not_after)}</div>
+                    <div>{tfNow("settings.i495", "到期：")}{fmtDate(cert.not_after)}</div>
                   </div>
                 ) : (
                   <div className="text-muted-foreground">
@@ -467,7 +464,7 @@ export function TLSCard() {
                     disabled={busy !== null}
                     onClick={() => void run("ca", () => api.downloadTLSCA())}
                   >
-                    <DownloadIcon className="mr-1 size-4" /> 下载本地 CA（供客户端信任）
+                    <DownloadIcon className="mr-1 size-4" /> {tfNow("settings.i496", "下载本地 CA（供客户端信任）")}
                   </Button>
                 )}
               </div>
@@ -483,12 +480,12 @@ export function TLSCard() {
                   {(!info?.urls || info.urls.length === 0) && <div>—</div>}
                   {activeAddr && (
                     <div className="pt-1 text-xs">
-                      当前监听：<span className="font-mono">{activeAddr}</span>
+                      {tfNow("settings.i497", "当前监听：")}<span className="font-mono">{activeAddr}</span>
                     </div>
                   )}
                 </div>
                 <div className="mt-2 text-xs text-muted-foreground">
-                  防火墙：
+                  {tfNow("settings.i498", "防火墙：")}
                   {info?.firewall?.available
                     ? tfNow("settings.i104", "{backend}{active}", {
                         backend: info.firewall.backend,
@@ -543,7 +540,7 @@ export function TLSCard() {
                       disabled={busy !== null || st.acme.running}
                     >
                       {busy === "reset-addr" ? <Loader2Icon className="mr-1 size-4 animate-spin" /> : null}
-                      恢复默认
+                      {tfNow("ag.i080", "恢复默认")}
                     </Button>
                   ) : null}
                 </div>
@@ -554,7 +551,7 @@ export function TLSCard() {
                 </p>
                 {info?.containerized ? (
                   <p className="text-xs text-amber-600 dark:text-amber-400">
-                    容器部署：修改监听端口后需同步 compose 的 ports 映射，否则宿主机无法访问。
+                    {tfNow("settings.i499", "容器部署：修改监听端口后需同步 compose 的 ports 映射，否则宿主机无法访问。")}
                   </p>
                 ) : null}
               </div>
@@ -565,7 +562,7 @@ export function TLSCard() {
                 <div>
                   <div className="text-sm font-medium">HSTS</div>
                   <div className="text-xs text-muted-foreground">
-                    强制浏览器后续只用 HTTPS。自签证书建议关闭，否则证书告警无法跳过。
+                    {tfNow("settings.i500", "强制浏览器后续只用 HTTPS。自签证书建议关闭，否则证书告警无法跳过。")}
                   </div>
                 </div>
                 <Switch
@@ -580,7 +577,7 @@ export function TLSCard() {
                 <div>
                   <div className="text-sm font-medium">{tfNow("settings.i113", "ACME 期间自动放行防火墙")}</div>
                   <div className="text-xs text-muted-foreground">
-                    仅在 80/443 原本未放行时临时添加，申请结束立即撤销；原本已放行则不动。云安全组需自行放行。
+                    {tfNow("settings.i501", "仅在 80/443 原本未放行时临时添加，申请结束立即撤销；原本已放行则不动。云安全组需自行放行。")}
                   </div>
                 </div>
                 <Switch
@@ -612,7 +609,7 @@ export function TLSCard() {
                   ) : (
                     <RefreshCwIcon className="mr-1 size-4" />
                   )}
-                  重新生成自签证书
+                  {tfNow("settings.i502", "重新生成自签证书")}
                 </Button>
               </div>
             )}
@@ -643,7 +640,7 @@ export function TLSCard() {
                   ) : (
                     <KeyRoundIcon className="mr-1 size-4" />
                   )}
-                  校验并导入
+                  {tfNow("settings.i503", "校验并导入")}
                 </Button>
               </div>
             )}
@@ -673,7 +670,7 @@ export function TLSCard() {
                       disabled={busy !== null || st.acme.running}
                     />
                     <Label htmlFor="tls-challenge" className="pt-1">
-                      验证方式
+                      {tfNow("settings.i504", "验证方式")}
                     </Label>
                     <Select value={challenge} onValueChange={setChallenge} disabled={busy !== null || st.acme.running}>
                       <SelectTrigger id="tls-challenge" className="w-full min-w-0">
@@ -711,16 +708,15 @@ export function TLSCard() {
                   </div>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  80/443 被 nginx/Apache 占用时 ACME
-                  必然失败；要么先让出端口，要么改这里的监听地址并由前置代理转发回源。
+                  {tfNow("settings.i505", "80/443 被 nginx/Apache 占用时 ACME必然失败；要么先让出端口，要么改这里的监听地址并由前置代理转发回源。")}
                 </p>
                 <div className="flex items-center justify-between gap-3">
                   <div className="text-xs text-muted-foreground">
-                    IP 证书有效期约 6 天，程序在到期前一半自动续期；同一组标识 7 天内最多 5 次，调试请用 staging。
+                    {tfNow("settings.i506", "IP 证书有效期约 6 天，程序在到期前一半自动续期；同一组标识 7 天内最多 5 次，调试请用 staging。")}
                   </div>
                   <div className="flex items-center gap-2">
                     <Label htmlFor="tls-staging" className="text-xs">
-                      使用 staging
+                      {tfNow("settings.i507", "使用 staging")}
                     </Label>
                     <Switch
                       id="tls-staging"
@@ -741,15 +737,15 @@ export function TLSCard() {
                   </Button>
                   {st.acme.running && (
                     <Button variant="outline" size="sm" onClick={cancelACME} disabled={busy !== null}>
-                      取消
+                      {tfNow("common.cancel", "取消")}
                     </Button>
                   )}
                   {st.acme.next_renew && !st.acme.next_renew.startsWith("0001-") && (
-                    <span className="text-xs text-muted-foreground">下次续期：{fmtDate(st.acme.next_renew)}</span>
+                    <span className="text-xs text-muted-foreground">{tfNow("settings.i508", "下次续期：")}{fmtDate(st.acme.next_renew)}</span>
                   )}
                 </div>
                 {st.acme.last_error && (
-                  <div className="break-all text-xs text-destructive">最近一次 ACME 错误：{st.acme.last_error}</div>
+                  <div className="break-all text-xs text-destructive">{tfNow("settings.i509", "最近一次 ACME 错误：")}{st.acme.last_error}</div>
                 )}
               </div>
             )}
@@ -761,7 +757,7 @@ export function TLSCard() {
                 ) : (
                   <CheckCircle2Icon className="mr-1 size-4" />
                 )}
-                保存设置
+                {tfNow("settings.i510", "保存设置")}
               </Button>
               {(needsRestart || (savedMode !== "off" && !active)) && (
                 <Button variant="outline" onClick={restart} disabled={busy !== null || st.acme.running}>
@@ -770,7 +766,7 @@ export function TLSCard() {
                   ) : (
                     <RefreshCwIcon className="mr-1 size-4" />
                   )}
-                  重启服务以生效
+                  {tfNow("settings.i511", "重启服务以生效")}
                 </Button>
               )}
               <span className="text-xs text-muted-foreground">

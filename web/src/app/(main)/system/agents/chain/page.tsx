@@ -303,7 +303,7 @@ function ChainPageInner() {
               {attention > 0 ? (
                 <>
                   <TriangleAlertIcon className="size-3.5" aria-hidden="true" />
-                  需注意 {attention}
+                  {tfNow("ag.i195", "需注意")} {attention}
                 </>
               ) : (
                 tfNow("vi.ok", "正常")
@@ -338,7 +338,7 @@ function ChainPageInner() {
           <DropdownMenuContent align="end">
             <DropdownMenuItem asChild>
               <Link href={`/system/agents/detail?key=${encodeURIComponent(key)}`}>
-                <SlidersHorizontalIcon /> 去 Agent 配置
+                <SlidersHorizontalIcon /> {tfNow("ag.i196", "去 Agent 配置")}
               </Link>
             </DropdownMenuItem>
           </DropdownMenuContent>

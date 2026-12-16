@@ -101,14 +101,14 @@ export function BuildGuard() {
       aria-live="polite"
       className="fixed inset-x-4 bottom-4 z-[10000] mx-auto flex max-w-xl flex-wrap items-center gap-3 rounded-lg border bg-popover px-3.5 py-2.5 text-popover-foreground text-sm shadow-lg"
     >
-      <span className="min-w-0 flex-1">页面已过期：服务端已换装，本标签页仍在运行旧前端。{notice}</span>
+      <span className="min-w-0 flex-1">{tfNow("shell.i264", "页面已过期：服务端已换装，本标签页仍在运行旧前端。")}{notice}</span>
       <button
         type="button"
         onClick={reloadNow}
         className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-primary px-2.5 py-1.5 font-medium text-primary-foreground text-xs hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring"
       >
         <RefreshCwIcon className="size-3.5" aria-hidden="true" />
-        立即重新加载
+        {tfNow("shell.i265", "立即重新加载")}
       </button>
     </div>
   );

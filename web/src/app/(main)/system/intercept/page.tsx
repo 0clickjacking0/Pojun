@@ -268,10 +268,10 @@ function JudgeCard() {
           <div>
             <p className="font-semibold text-sm leading-tight">{tfNow("icept.i053", "模型兜底审批")}</p>
             <p className="mt-0.5 text-muted-foreground text-xs">
-              在<span className="font-medium text-foreground">{tfNow("icept.i054", "拦截范围")}</span>
+              {tfNow("icept.i235", "在")}<span className="font-medium text-foreground">{tfNow("icept.i054", "拦截范围")}</span>
               {tfNow("icept.i055", "内、且")}
               <span className="font-medium text-foreground">{tfNow("icept.i056", "没有任何拦截规则命中")}</span>
-              的命令，才由模型做语义判断（放行 / 转人工 / 拦截）
+              {tfNow("icept.i236", "的命令，才由模型做语义判断（放行 / 转人工 / 拦截）")}
             </p>
           </div>
         </div>
@@ -291,11 +291,11 @@ function JudgeCard() {
               <div>
                 <p className="font-medium text-sm">{tfNow("icept.i058", "审批 Token 消耗")}</p>
                 <p className="text-muted-foreground text-xs">
-                  模型兜底审批累计用量,单独计量(worker=judge),不与各模型配置的统计混在一起
+                  {tfNow("icept.i237", "模型兜底审批累计用量,单独计量(worker=judge),不与各模型配置的统计混在一起")}
                 </p>
               </div>
               <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={loadUsage}>
-                刷新
+                {tfNow("common.refresh", "刷新")}
               </Button>
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
@@ -308,7 +308,7 @@ function JudgeCard() {
             {usage.daily.length > 0 && (
               <div className="mt-4">
                 <p className="mb-2 text-[10px] text-muted-foreground uppercase tracking-wider">
-                  近 30 天每日消耗(输入 + 输出)
+                  {tfNow("icept.i238", "近 30 天每日消耗(输入 + 输出)")}
                 </p>
                 <JudgeSparkbars daily={usage.daily} />
               </div>
@@ -330,7 +330,7 @@ function JudgeCard() {
                   </p>
                 </div>
                 <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={restorePrompt} disabled={saving}>
-                  恢复默认模板
+                  {tfNow("icept.i239", "恢复默认模板")}
                 </Button>
               </div>
               <Textarea
@@ -340,7 +340,7 @@ function JudgeCard() {
                 placeholder={tfNow("icept.i065", "留空使用内置模板")}
                 spellCheck={false}
               />
-              <p className="text-right text-[11px] text-muted-foreground">{cfg.prompt.length} 字</p>
+              <p className="text-right text-[11px] text-muted-foreground">{cfg.prompt.length} {tfNow("icept.i240", "字")}</p>
             </CardContent>
           </Card>
 
@@ -377,9 +377,7 @@ function JudgeCard() {
                     }}
                   />
                   <p className="text-muted-foreground mt-1 text-xs">
-                    思考型模型（强制 adaptive thinking 的那些）的判定耗时随命令长度而变：
-                    短命令几秒，长命令（几百上千字符的 shell 脚本）明显更久；正文为空时还会
-                    升预算重试。给短了会把「模型其实能判定」误判成超时失败——默认 180 秒。
+                    {tfNow("icept.i241", "思考型模型（强制 adaptive thinking 的那些）的判定耗时随命令长度而变：短命令几秒，长命令（几百上千字符的 shell 脚本）明显更久；正文为空时还会升预算重试。给短了会把「模型其实能判定」误判成超时失败——默认 180 秒。")}
                   </p>
                 </Field>
                 <Field label={tfNow("icept.i070", "模型失败时（出错 / 超时 / 无法解析）")}>
@@ -397,8 +395,7 @@ function JudgeCard() {
                     </SelectContent>
                   </Select>
                   <span className="text-muted-foreground text-xs">
-                    模型挂掉时「放行」等于关卡自动敞开（多半是配置问题：thinking 不兼容、额度耗尽、上游 5xx），
-                    推荐转人工——至少会留下一条待办记录。
+                    {tfNow("icept.i242", "模型挂掉时「放行」等于关卡自动敞开（多半是配置问题：thinking 不兼容、额度耗尽、上游 5xx），推荐转人工——至少会留下一条待办记录。")}
                   </span>
                 </Field>
               </div>
@@ -434,8 +431,7 @@ function JudgeCard() {
                     </SelectContent>
                   </Select>
                   <span className="text-muted-foreground text-xs">
-                    人工审批会【同步阻塞】执行它的 worker。选「拦截」时，你人不在电脑前
-                    整条渗透链就停在这一条命令上；选「放行」则继续跑，事后仍可在 「拦截审批」页看到记录并追认。
+                    {tfNow("icept.i243", "人工审批会【同步阻塞】执行它的 worker。选「拦截」时，你人不在电脑前整条渗透链就停在这一条命令上；选「放行」则继续跑，事后仍可在 「拦截审批」页看到记录并追认。")}
                   </span>
                 </Field>
               </div>
@@ -652,7 +648,7 @@ export default function InterceptPage() {
         <div>
           <h1 className="font-semibold text-lg leading-tight">{tfNow("icept.i082", "命令拦截")}</h1>
           <p className="mt-0.5 text-muted-foreground text-sm">
-            工具执行前先按拦截规则匹配；未命中的命令可交由模型兜底判定
+            {tfNow("icept.i244", "工具执行前先按拦截规则匹配；未命中的命令可交由模型兜底判定")}
           </p>
         </div>
       </div>
@@ -673,7 +669,7 @@ export default function InterceptPage() {
           ) : (
             <>
               <Badge variant="secondary" className="shrink-0">
-                {scopeTools.length} 个工具
+                {scopeTools.length} {tfNow("sync.i038", "个工具")}
               </Badge>
               <span className="truncate text-muted-foreground" title={scopeTools.join("、")}>
                 {scopeTools.join("、")}
@@ -688,7 +684,7 @@ export default function InterceptPage() {
           onClick={openScope}
         >
           <ListFilterIcon className="h-4 w-4" />
-          调整范围
+          {tfNow("icept.i245", "调整范围")}
         </Button>
       </div>
 
@@ -706,7 +702,7 @@ export default function InterceptPage() {
             </p>
             <Button onClick={openNew} size="sm" className="shrink-0">
               <PlusIcon className="h-4 w-4" />
-              新建规则
+              {tfNow("icept.i094", "新建规则")}
             </Button>
           </div>
 
@@ -720,7 +716,7 @@ export default function InterceptPage() {
                   <p className="text-muted-foreground text-sm">{tfNow("icept.i083", "暂无规则")}</p>
                   <Button size="sm" variant="outline" onClick={openNew}>
                     <PlusIcon className="h-4 w-4" />
-                    新建第一条规则
+                    {tfNow("icept.i234", "新建第一条规则")}
                   </Button>
                 </div>
               ) : (
@@ -876,8 +872,7 @@ export default function InterceptPage() {
                   placeholder={tfNow("icept.i101", "留空表示对所有工具生效；限定 shell 类可填 Bash, shell_open")}
                 />
                 <p className="text-muted-foreground text-xs">
-                  同一段文字出现在写文件工具的正文里是数据，出现在命令字段里才是命令。
-                  给命令类规则填上工具清单，可避免被报告正文误触发。
+                  {tfNow("icept.i246", "同一段文字出现在写文件工具的正文里是数据，出现在命令字段里才是命令。给命令类规则填上工具清单，可避免被报告正文误触发。")}
                 </p>
               </Field>
             )}
@@ -932,9 +927,7 @@ export default function InterceptPage() {
               <div className="rounded-md border border-blue-500/30 bg-blue-500/5 p-3 text-xs">
                 <p className="mb-1 font-medium text-blue-600 dark:text-blue-400">{tfNow("icept.i046", "Agent 研判")}</p>
                 <p className="text-muted-foreground">
-                  命中后调用「模型配置」里的裁决模型：只读/正常渗透动作放行，直接破坏真实资产的动作拦截，
-                  判不准才转人工。会多一次 LLM 调用（超时、失败策略、用量统计都走「模型配置」）。
-                  即使全局兜底审批开关关闭，本规则仍会生效。
+                  {tfNow("icept.i247", "命中后调用「模型配置」里的裁决模型：只读/正常渗透动作放行，直接破坏真实资产的动作拦截，判不准才转人工。会多一次 LLM 调用（超时、失败策略、用量统计都走「模型配置」）。即使全局兜底审批开关关闭，本规则仍会生效。")}
                 </p>
               </div>
             )}
@@ -1030,10 +1023,10 @@ export default function InterceptPage() {
           <DialogHeader className="shrink-0 border-b px-6 py-4">
             <DialogTitle className="flex items-center gap-2">
               <ListFilterIcon className="h-4 w-4" />
-              拦截范围
+              {tfNow("icept.i054", "拦截范围")}
             </DialogTitle>
             <DialogDescription className="text-xs">
-              只有启用拦截的工具才会进入规则匹配；其余工具直接放行
+              {tfNow("icept.i248", "只有启用拦截的工具才会进入规则匹配；其余工具直接放行")}
             </DialogDescription>
           </DialogHeader>
 

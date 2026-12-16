@@ -101,7 +101,7 @@ export function LLMQuotaCardLine({
         onClick={refresh}
         className="cursor-pointer text-left text-muted-foreground text-xs outline-none hover:text-foreground"
       >
-        额度查询未启用 · 点击配置
+        {tfNow("llm.i359", "额度查询未启用 · 点击配置")}
       </button>
     ) : null;
   } else if (quota.status === "error") {
@@ -112,7 +112,7 @@ export function LLMQuotaCardLine({
         title={quota.error}
         className="cursor-pointer text-left text-destructive text-xs outline-none hover:underline"
       >
-        额度未查到 · 点击重试
+        {tfNow("llm.i360", "额度未查到 · 点击重试")}
       </button>
     );
   } else if (windows.length === 0 && !balance) {
@@ -302,7 +302,7 @@ export function LLMQuotaSettings({
   if (loading) {
     return (
       <div className="flex items-center gap-2 text-muted-foreground text-sm">
-        <Loader2Icon className="size-4 animate-spin" /> 读取额度配置…
+        <Loader2Icon className="size-4 animate-spin" /> {tfNow("llm.i361", "读取额度配置…")}
       </div>
     );
   }
@@ -313,7 +313,7 @@ export function LLMQuotaSettings({
         <div>
           <div className="font-medium text-sm">{tfNow("llm.i180", "额度查询")}</div>
           <div className="text-muted-foreground text-xs">
-            像 CC Switch 一样在卡片上显示 5 小时/周剩余与重置时间；失败不影响模型调用。
+            {tfNow("llm.i362", "像 CC Switch 一样在卡片上显示 5 小时/周剩余与重置时间；失败不影响模型调用。")}
           </div>
         </div>
         <Switch checked={enabled} onCheckedChange={setEnabled} aria-label={tfNow("llm.i181", "启用额度查询")} />
@@ -328,7 +328,7 @@ export function LLMQuotaSettings({
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="__auto__">
-                自动识别{derivedLabel ? `（${derivedLabel}）` : tfNow("llm.i183", "（未识别）")}
+                {tfNow("llm.i363", "自动识别")}{derivedLabel ? `（${derivedLabel}）` : tfNow("llm.i183", "（未识别）")}
               </SelectItem>
               {templates.map((t) => (
                 <SelectItem key={t.id} value={t.id}>
@@ -380,23 +380,23 @@ export function LLMQuotaSettings({
           {view?.credential_hint && (
             <label className="flex items-center gap-2 text-muted-foreground text-xs">
               <input type="checkbox" checked={clearCredential} onChange={(e) => setClearCredential(e.target.checked)} />
-              清除已保存的令牌
+              {tfNow("llm.i364", "清除已保存的令牌")}
             </label>
           )}
         </div>
       )}
 
-      {view?.status === "error" && view.error && <div className="text-destructive text-xs">最近错误：{view.error}</div>}
+      {view?.status === "error" && view.error && <div className="text-destructive text-xs">{tfNow("llm.i365", "最近错误：")}{view.error}</div>}
       {view?.fetched_at && (
-        <div className="text-muted-foreground text-xs">最近查询：{new Date(view.fetched_at).toLocaleString()}</div>
+        <div className="text-muted-foreground text-xs">{tfNow("llm.i366", "最近查询：")}{new Date(view.fetched_at).toLocaleString()}</div>
       )}
 
       <div className="flex items-center gap-2">
         <Button size="sm" variant="outline" onClick={() => void save()} disabled={saving}>
-          {saving ? <Loader2Icon className="animate-spin" /> : null} 保存额度设置
+          {saving ? <Loader2Icon className="animate-spin" /> : null} {tfNow("llm.i367", "保存额度设置")}
         </Button>
         <Button size="sm" variant="outline" onClick={() => void refreshNow()} disabled={refreshing || !enabled}>
-          {refreshing ? <Loader2Icon className="animate-spin" /> : <RefreshCwIcon />} 立即查询
+          {refreshing ? <Loader2Icon className="animate-spin" /> : <RefreshCwIcon />} {tfNow("llm.i368", "立即查询")}
         </Button>
       </div>
     </div>
@@ -480,10 +480,10 @@ export function LLMQuotaPanel({
     <div className="grid gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-muted-foreground text-sm">
-          只读展示各供应商的套餐/余额（自动识别预设与地址，可手选模板）；查询失败只影响卡片文案，不参与模型路由。
+          {tfNow("llm.i369", "只读展示各供应商的套餐/余额（自动识别预设与地址，可手选模板）；查询失败只影响卡片文案，不参与模型路由。")}
         </p>
         <Button size="sm" variant="outline" onClick={() => void refreshAll()} disabled={refreshingAll}>
-          {refreshingAll ? <Loader2Icon className="animate-spin" /> : <RefreshCwIcon />} 全部刷新
+          {refreshingAll ? <Loader2Icon className="animate-spin" /> : <RefreshCwIcon />} {tfNow("llm.i370", "全部刷新")}
         </Button>
       </div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -498,7 +498,7 @@ export function LLMQuotaPanel({
                     <span className="truncate font-medium text-sm">{p.name}</span>
                     {!p.api_key_hint && !q?.template && (
                       <Badge variant="outline" className="px-1.5 py-0 text-[10px] text-muted-foreground">
-                        未配 Key
+                        {tfNow("llm.i371", "未配 Key")}
                       </Badge>
                     )}
                   </span>

@@ -73,7 +73,7 @@ export function InstallSources({
         {tfNow("he.i011", "安装源")}
       </h2>
       <p className="text-muted-foreground text-xs">
-        APT 和 PyPI 可分别选择镜像，保存后对新建的工具安装任务生效。装机代理可单独设置。
+        {tfNow("he.i061", "APT 和 PyPI 可分别选择镜像，保存后对新建的工具安装任务生效。装机代理可单独设置。")}
       </p>
       <div className="flex flex-wrap items-end gap-3">
         {packageManagers.map(([key, label]) => (

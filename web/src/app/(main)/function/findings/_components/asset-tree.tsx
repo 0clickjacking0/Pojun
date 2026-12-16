@@ -308,8 +308,8 @@ export function AssetTree({
 
       {truncated && (
         <p className="px-1 text-muted-foreground text-xs">
-          资产过多，已隐藏{(droppedKinds ?? []).map((k) => KIND_LABEL[k as FindingAssetKind] ?? k).join(" / ")}
-          层级（计数仍已计入上层）。用筛选或过滤框收窄可看到完整层级。
+          {tfNow("findings.i128", "资产过多，已隐藏")}{(droppedKinds ?? []).map((k) => KIND_LABEL[k as FindingAssetKind] ?? k).join(" / ")}
+          {tfNow("findings.i129", "层级（计数仍已计入上层）。用筛选或过滤框收窄可看到完整层级。")}
         </p>
       )}
     </div>

@@ -129,11 +129,11 @@ export function ApprovalExecutionFocus({
       <div className="flex gap-2">
         {error ? (
           <Button size="sm" variant="outline" onClick={focus.retry}>
-            重试定位
+            {tfNow("shell.i232", "重试定位")}
           </Button>
         ) : null}
         <Button size="sm" variant="ghost" onClick={focus.close}>
-          取消定位
+          {tfNow("shell.i233", "取消定位")}
         </Button>
       </div>
     </div>

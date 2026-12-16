@@ -36,7 +36,7 @@ export default function GlobalError({ error, reset }: ErrorProps) {
         <div style={{ maxWidth: 720, width: "100%" }}>
           <h1 style={{ fontSize: 18, margin: "0 0 8px" }}>{tfNow("shell.i061", "应用启动失败")}</h1>
           <p style={{ fontSize: 13, color: "#a3a3a3", margin: "0 0 16px" }}>
-            页面在初始化时抛了异常。以下信息可用于定位（可直接截图反馈）。
+            {tfNow("shell.i174", "页面在初始化时抛了异常。以下信息可用于定位（可直接截图反馈）。")}
           </p>
           <pre
             style={{
@@ -67,7 +67,7 @@ export default function GlobalError({ error, reset }: ErrorProps) {
               cursor: "pointer",
             }}
           >
-            重试
+            {tfNow("common.retry", "重试")}
           </button>
         </div>
       </body>

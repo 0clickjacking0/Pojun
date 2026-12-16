@@ -189,16 +189,15 @@ export default function C2Page() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <RadioTower className="size-4" /> C2 出口配置
+            <RadioTower className="size-4" /> {tfNow("c2n.i070", "C2 出口配置")}
           </CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4">
           <p className="text-muted-foreground text-sm">
-            决定反弹 shell / OOB 该连哪里：<b>direct</b>=本机可达（零配置）；
-            <b>ssh</b>=本机无公网+公网中转机，平台自动建 SSH 反向隧道（断线重连，随监听器启停）；
+            {tfNow("c2n.i071", "决定反弹 shell / OOB 该连哪里：")}<b>direct</b>{tfNow("c2n.i072", "=本机可达（零配置）；")}
+            <b>ssh</b>{tfNow("c2n.i073", "=本机无公网+公网中转机，平台自动建 SSH 反向隧道（断线重连，随监听器启停）；")}
             <b>manual</b>
-            {tfNow("c2n.i053", "=已有手工转发，只展示中转地址。agent 调")} <code>listener_start</code> 时
-            回连地址以此配置解析，无需自行判断网络形态。
+            {tfNow("c2n.i053", "=已有手工转发，只展示中转地址。agent 调")} <code>listener_start</code> {tfNow("c2n.i074", "时回连地址以此配置解析，无需自行判断网络形态。")}
           </p>
           <div className="grid gap-2 sm:max-w-sm">
             <Label>{t("c2.mode")}</Label>
@@ -230,7 +229,7 @@ export default function C2Page() {
                 <Input value={ssh} onChange={(e) => setSsh(e.target.value)} placeholder="root@1.2.3.4:22" />
               </div>
               <div className="grid gap-2 sm:max-w-sm">
-                <Label>SSH 密码{hasPass ? tfNow("c2n.i060", "（已设置，留空保持不变）") : ""}</Label>
+                <Label>{tfNow("c2n.i075", "SSH 密码")}{hasPass ? tfNow("c2n.i060", "（已设置，留空保持不变）") : ""}</Label>
                 <Input
                   type="password"
                   value={pass}
@@ -307,7 +306,7 @@ export default function C2Page() {
               <div className="flex flex-wrap items-center gap-2 p-3">
                 <Badge variant="secondary">{l.name}</Badge>
                 <span className="font-mono text-sm">:{l.port}</span>
-                <span className="text-muted-foreground text-sm">起于 {fmtTime(l.started_at)}</span>
+                <span className="text-muted-foreground text-sm">{tfNow("c2n.i076", "起于")} {fmtTime(l.started_at)}</span>
                 <Badge variant={l.sessions.some((s) => s.open) ? "default" : "outline"}>
                   {tf("c2.sessionsN", "{n} 会话", { n: l.sessions.length })}
                 </Badge>
@@ -342,10 +341,9 @@ export default function C2Page() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>停止监听器「{pendingStop?.name}」？</AlertDialogTitle>
+            <AlertDialogTitle>{tfNow("c2n.i077", "停止监听器「")}{pendingStop?.name}」？</AlertDialogTitle>
             <AlertDialogDescription>
-              端口立即关闭，{pendingStop?.sessions.length ?? 0} 条会话随停止留档（数据保留，可在停止响应中导出）。 SSH
-              中继模式下托管隧道将一并拆除。
+              {tfNow("c2n.i078", "端口立即关闭，")}{pendingStop?.sessions.length ?? 0} {tfNow("c2n.i079", "条会话随停止留档（数据保留，可在停止响应中导出）。 SSH中继模式下托管隧道将一并拆除。")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -378,7 +376,7 @@ function SessionRow({ s }: { s: ListenerSession }) {
           {s.open ? tfNow("c2n.i003", "在线") : tfNow("c2n.i067", "已断开")}
         </Badge>
         <span className="font-mono">{s.remote}</span>
-        <span className="text-muted-foreground">接入 {fmtTime(s.connected_at)}</span>
+        <span className="text-muted-foreground">{tfNow("c2n.i080", "接入")} {fmtTime(s.connected_at)}</span>
         <span className="text-muted-foreground">{fmtBytes(Number(s.bytes_in))}</span>
         <span className="text-muted-foreground grow text-right text-xs">
           {openView ? tfNow("common.collapse", "收起") : tfNow("c2n.i068", "查看捕获内容")}

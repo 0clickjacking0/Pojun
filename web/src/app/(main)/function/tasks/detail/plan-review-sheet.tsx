@@ -103,16 +103,16 @@ export function PlanReviewSheet({
       <SheetContent side="right" className="flex w-full flex-col gap-0 p-0 sm:max-w-xl">
         <SheetHeader className="border-b px-4 py-3">
           <SheetTitle className="flex items-center gap-2">
-            <BrainIcon className="size-4" /> 规划纠偏
+            <BrainIcon className="size-4" /> {tfNow("tasks.planReview", "规划纠偏")}
           </SheetTitle>
           <SheetDescription>
-            只调整现有计划：优先级 / 暂停恢复 / 纠偏终止 / 新方向提案。不会直接创建意图，规划者仍是唯一派发者。
+            {tfNow("tasks.i605", "只调整现有计划：优先级 / 暂停恢复 / 纠偏终止 / 新方向提案。不会直接创建意图，规划者仍是唯一派发者。")}
           </SheetDescription>
         </SheetHeader>
 
         {snap && (
           <div className="border-b px-4 py-3">
-            {snap.goal && <p className="mb-2 line-clamp-2 text-muted-foreground text-xs">目标：{snap.goal}</p>}
+            {snap.goal && <p className="mb-2 line-clamp-2 text-muted-foreground text-xs">{tfNow("tasks.i606", "目标：")}{snap.goal}</p>}
             <div className="flex flex-wrap gap-1.5">
               {snap.goals.map((g) => (
                 <Badge key={g.id} variant={g.state === "met" ? "default" : "secondary"} className="max-w-full truncate">
@@ -158,7 +158,7 @@ export function PlanReviewSheet({
           <div className="flex flex-col gap-2 px-4 py-3">
             {loading && (
               <div className="flex items-center gap-2 text-muted-foreground text-xs">
-                <Spinner /> 正在加载规划态势…
+                <Spinner /> {tfNow("tasks.i607", "正在加载规划态势…")}
               </div>
             )}
             {items.map((it) => (
@@ -182,7 +182,7 @@ export function PlanReviewSheet({
             ))}
             {running && (
               <div className="flex items-center gap-2 text-muted-foreground text-xs">
-                <Loader2Icon className="size-3 animate-spin" /> 规划助手正在研判…
+                <Loader2Icon className="size-3 animate-spin" /> {tfNow("tasks.i608", "规划助手正在研判…")}
               </div>
             )}
           </div>
@@ -211,7 +211,7 @@ export function PlanReviewSheet({
             </span>
             <Button size="sm" onClick={() => void send()} disabled={!text.trim() || sending || !convId}>
               {sending ? <Spinner data-icon="inline-start" /> : <SendIcon className="size-4" />}
-              发送
+              {tfNow("tasks.i609", "发送")}
             </Button>
           </div>
         </div>

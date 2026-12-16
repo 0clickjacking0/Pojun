@@ -190,7 +190,7 @@ export default function PayloadLabPage() {
                 {buildRow && (
                   <Button size="sm" variant="outline" asChild>
                     <a href={api.payloadDownloadUrl(buildRow.id)}>
-                      <DownloadIcon className="size-4" /> 下载
+                      <DownloadIcon className="size-4" /> {tfNow("findings.i040", "下载")}
                     </a>
                   </Button>
                 )}

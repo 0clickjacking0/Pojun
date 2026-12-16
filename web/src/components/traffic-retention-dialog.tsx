@@ -143,24 +143,23 @@ export function TrafficRetentionDialog({
         <DialogContent className="sm:max-w-[560px]">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <TimerResetIcon className="size-4 text-primary" /> 流量保留策略
+              <TimerResetIcon className="size-4 text-primary" /> {tfNow("traffic.i089", "流量保留策略")}
               <Badge variant={enabled ? "secondary" : "outline"}>
                 {enabled ? tfNow("llm.poolOn", "已开启") : tfNow("common.off", "关闭")}
               </Badge>
             </DialogTitle>
             <DialogDescription>
-              只清理超过保留期限、且未被漏洞证据 / 回归 spec / 探索图引用的流量；受保护流量永不删除。
+              {tfNow("traffic.i090", "只清理超过保留期限、且未被漏洞证据 / 回归 spec / 探索图引用的流量；受保护流量永不删除。")}
             </DialogDescription>
           </DialogHeader>
 
           <div className="flex flex-col gap-4 text-sm">
             <div className="rounded-lg border bg-muted/30 p-3 text-xs text-muted-foreground">
               <div className="flex items-center gap-2 font-medium text-foreground">
-                <ShieldCheckIcon className="size-3.5 text-emerald-500" /> 保护集 fail-closed
+                <ShieldCheckIcon className="size-3.5 text-emerald-500" /> {tfNow("traffic.i091", "保护集 fail-closed")}
               </div>
               <p className="mt-1.5">
-                清理前从 PostgreSQL 读取 evidence snapshot、finding regression、finding 时间线和探索图引用；
-                读取失败会直接中止本轮，不会在保护集为空时误删。
+                {tfNow("traffic.i092", "清理前从 PostgreSQL 读取 evidence snapshot、finding regression、finding 时间线和探索图引用；读取失败会直接中止本轮，不会在保护集为空时误删。")}
               </p>
             </div>
 
@@ -180,7 +179,7 @@ export function TrafficRetentionDialog({
                 />
               </label>
               <Button variant="outline" onClick={() => void saveDays()} disabled={loading || saving}>
-                {saving ? <Loader2Icon className="animate-spin" /> : null} 保存策略
+                {saving ? <Loader2Icon className="animate-spin" /> : null} {tfNow("traffic.i093", "保存策略")}
               </Button>
             </div>
 
@@ -199,18 +198,17 @@ export function TrafficRetentionDialog({
             </div>
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground text-xs">
-              <span>截止时间：{cutoffText(result?.cutoff || status?.cutoff || 0)}</span>
+              <span>{tfNow("traffic.i094", "截止时间：")}{cutoffText(result?.cutoff || status?.cutoff || 0)}</span>
               {result?.dry_run ? <Badge variant="outline">{tfNow("traffic.i060", "dry-run 预览")}</Badge> : null}
-              {result?.deleted != null ? <span>本次删除 {fmt(result.deleted)} 条</span> : null}
-              {result?.legacy_dirs ? <span>清理旧目录 {fmt(result.legacy_dirs)} 个</span> : null}
+              {result?.deleted != null ? <span>{tfNow("traffic.i095", "本次删除")} {fmt(result.deleted)} {tfNow("traffic.totalUnit", "条")}</span> : null}
+              {result?.legacy_dirs ? <span>{tfNow("traffic.i096", "清理旧目录")} {fmt(result.legacy_dirs)} {tfNow("tasks.i716", "个")}</span> : null}
             </div>
 
             {enabled && deletable > 0 ? (
               <div className="flex items-start gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-xs">
                 <AlertTriangleIcon className="mt-0.5 size-3.5 shrink-0 text-amber-600" />
                 <span>
-                  执行后会删除 SQLite 索引行、正文、FTS 与可回收 blob，并释放磁盘。该动作不可撤销；
-                  建议先点「预览」核对候选数与保护数。
+                  {tfNow("traffic.i097", "执行后会删除 SQLite 索引行、正文、FTS 与可回收 blob，并释放磁盘。该动作不可撤销；建议先点「预览」核对候选数与保护数。")}
                 </span>
               </div>
             ) : null}
@@ -218,14 +216,14 @@ export function TrafficRetentionDialog({
 
           <DialogFooter className="gap-2">
             <Button variant="outline" onClick={() => void preview()} disabled={loading || previewing || saving}>
-              {previewing ? <Loader2Icon className="animate-spin" /> : null} 预览
+              {previewing ? <Loader2Icon className="animate-spin" /> : null} {tfNow("traffic.i087", "预览")}
             </Button>
             <Button
               variant="destructive"
               onClick={() => setConfirmOpen(true)}
               disabled={loading || running || saving || !enabled || deletable <= 0}
             >
-              {running ? <Loader2Icon className="animate-spin" /> : null} 执行清理
+              {running ? <Loader2Icon className="animate-spin" /> : null} {tfNow("traffic.i098", "执行清理")}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -236,8 +234,7 @@ export function TrafficRetentionDialog({
           <AlertDialogHeader>
             <AlertDialogTitle>{tfNow("traffic.i061", "执行不可逆的流量清理？")}</AlertDialogTitle>
             <AlertDialogDescription>
-              将删除 {fmt(deletable)} 条超过 {days} 天且未被引用的流量。受保护的 {fmt(protectedCount)} 条不会删除。
-              删除后无法恢复，但已绑定到漏洞的证据快照会保留。
+              {tfNow("traffic.i099", "将删除")} {fmt(deletable)} {tfNow("traffic.i100", "条超过")} {days} {tfNow("traffic.i101", "天且未被引用的流量。受保护的")} {fmt(protectedCount)} {tfNow("traffic.i102", "条不会删除。删除后无法恢复，但已绑定到漏洞的证据快照会保留。")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

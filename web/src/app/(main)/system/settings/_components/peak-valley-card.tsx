@@ -75,7 +75,7 @@ export function PeakValleyCard({ className }: { className?: string }) {
     <Card className={className}>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <ClockIcon className="size-4" /> 峰谷价调度与自动恢复
+          <ClockIcon className="size-4" /> {tfNow("settings.i456", "峰谷价调度与自动恢复")}
           {!loading && (
             <Badge variant={enabled ? "secondary" : "outline"} className="ml-auto px-1.5 py-0 text-[10px]">
               {summary}
@@ -83,7 +83,7 @@ export function PeakValleyCard({ className }: { className?: string }) {
           )}
         </CardTitle>
         <CardDescription className="text-xs">
-          高峰期自动暂停所有运行中任务（不改用户暂停），低谷期自动恢复。 重启后自动恢复之前运行中的任务。
+          {tfNow("settings.i457", "高峰期自动暂停所有运行中任务（不改用户暂停），低谷期自动恢复。 重启后自动恢复之前运行中的任务。")}
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
@@ -94,7 +94,7 @@ export function PeakValleyCard({ className }: { className?: string }) {
               {tfNow("settings.i037", "启用峰谷价调度")}
             </Label>
             <p className="text-muted-foreground text-xs">
-              开启后，高峰期自动暂停任务、低谷期自动恢复。不影响手动暂停。
+              {tfNow("settings.i458", "开启后，高峰期自动暂停任务、低谷期自动恢复。不影响手动暂停。")}
             </p>
           </div>
           <Switch
@@ -110,7 +110,7 @@ export function PeakValleyCard({ className }: { className?: string }) {
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="grid gap-1.5">
               <Label htmlFor="pv-start" className="flex items-center gap-1.5 text-xs">
-                <SunIcon className="size-3 text-amber-500" /> 高峰开始
+                <SunIcon className="size-3 text-amber-500" /> {tfNow("settings.i459", "高峰开始")}
               </Label>
               <Input
                 id="pv-start"
@@ -123,7 +123,7 @@ export function PeakValleyCard({ className }: { className?: string }) {
             </div>
             <div className="grid gap-1.5">
               <Label htmlFor="pv-end" className="flex items-center gap-1.5 text-xs">
-                <MoonIcon className="size-3 text-sky-500" /> 高峰结束
+                <MoonIcon className="size-3 text-sky-500" /> {tfNow("settings.i460", "高峰结束")}
               </Label>
               <Input
                 id="pv-end"
@@ -155,7 +155,7 @@ export function PeakValleyCard({ className }: { className?: string }) {
             disabled={loading || saving || !enabled}
             onClick={() => void save({ peak_start: peakStart, peak_end: peakEnd, peak_timezone: peakTimezone })}
           >
-            {saving ? <Loader2Icon className="animate-spin" /> : null} 保存时间设置
+            {saving ? <Loader2Icon className="animate-spin" /> : null} {tfNow("settings.i461", "保存时间设置")}
           </Button>
         </div>
 

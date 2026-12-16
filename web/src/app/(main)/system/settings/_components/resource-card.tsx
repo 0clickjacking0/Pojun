@@ -150,7 +150,7 @@ export function ResourceCard({ className }: { className?: string }) {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <ServerIcon className="size-4" />
-          资源自适应
+          {tfNow("settings.i462", "资源自适应")}
           {plan ? (
             <span className="ml-1 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-normal text-muted-foreground text-xs">
               <ActivityIcon className="size-3" />
@@ -159,18 +159,16 @@ export function ResourceCard({ className }: { className?: string }) {
           ) : null}
         </CardTitle>
         <CardDescription>
-          启动时探测宿主与容器配额（容器内以 cgroup 限额为准），据此推导 worker 数、后台作业并发、扫描速率、 破解负载与
-          Go 堆上限。<b>{tfNow("tasks.i399", "默认关闭")}</b>：不开启时 worker 仍为现有设置/默认
-          3，不限制作业、不缩放扫描。 已有显式 workers 配置永远优先于计划。
+          {tfNow("settings.i463", "启动时探测宿主与容器配额（容器内以 cgroup 限额为准），据此推导 worker 数、后台作业并发、扫描速率、 破解负载与Go 堆上限。")}<b>{tfNow("tasks.i399", "默认关闭")}</b>{tfNow("settings.i464", "：不开启时 worker 仍为现有设置/默认3，不限制作业、不缩放扫描。 已有显式 workers 配置永远优先于计划。")}
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col gap-4">
         {loadError && !plan ? (
           <div className="flex items-center gap-2 text-destructive text-sm">
             <TriangleAlertIcon className="size-4" />
-            读取资源状态失败：{loadError}
+            {tfNow("settings.i465", "读取资源状态失败：")}{loadError}
             <Button variant="outline" size="sm" onClick={load}>
-              重试
+              {tfNow("common.retry", "重试")}
             </Button>
           </div>
         ) : null}
@@ -179,20 +177,20 @@ export function ResourceCard({ className }: { className?: string }) {
           <>
             <div className="rounded-lg border bg-muted/30 p-3 text-sm">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                <span className="font-medium">CPU {capacity.cpu_cores} 核</span>
-                <span className="text-muted-foreground">内存 {formatResourceBytes(capacity.mem_total)}</span>
-                <span className="text-muted-foreground">可用 {formatResourceBytes(capacity.mem_available)}</span>
+                <span className="font-medium">CPU {capacity.cpu_cores} {tfNow("settings.i466", "核")}</span>
+                <span className="text-muted-foreground">{tfNow("shell.status.mem", "内存")} {formatResourceBytes(capacity.mem_total)}</span>
+                <span className="text-muted-foreground">{tfNow("he.available", "可用")} {formatResourceBytes(capacity.mem_available)}</span>
                 <span className="text-muted-foreground">
-                  磁盘剩余 {formatResourceBytes(capacity.disk_free)} / {formatResourceBytes(capacity.disk_total)}
+                  {tfNow("settings.i467", "磁盘剩余")} {formatResourceBytes(capacity.disk_free)} / {formatResourceBytes(capacity.disk_total)}
                 </span>
-                <span className="text-muted-foreground">负载 {capacity.load1.toFixed(2)}</span>
+                <span className="text-muted-foreground">{tfNow("settings.i468", "负载")} {capacity.load1.toFixed(2)}</span>
                 <span className="text-muted-foreground">
                   {capacity.cgroup_v2 ? "cgroup v2" : tfNow("settings.i046", "cgroup v1/无")}
                   {capacity.in_container ? tfNow("settings.i047", " · 容器内") : ""}
                 </span>
               </div>
               <p className="mt-1 text-muted-foreground text-xs">
-                依据：
+                {tfNow("settings.i469", "依据：")}
                 {capacity.mem_from_cgroup
                   ? tfNow("settings.i048", "内存取 cgroup 限额")
                   : tfNow("settings.i049", "内存取宿主 /proc/meminfo")}
@@ -207,14 +205,14 @@ export function ResourceCard({ className }: { className?: string }) {
 
             <div className="grid gap-x-4 gap-y-1 text-sm sm:grid-cols-2 lg:grid-cols-3">
               <span>
-                worker 并发 推荐 <b className="font-mono">{plan.workers}</b> / 生效{" "}
+                {tfNow("settings.i470", "worker 并发 推荐")} <b className="font-mono">{plan.workers}</b> {tfNow("settings.i471", "/ 生效")}{" "}
                 <b className="font-mono">{effectiveWorkersLabel(plan, effective?.workers)}</b>
               </span>
               <span>
-                任务并发建议 <b className="font-mono">{plan.task_concurrency}</b>
+                {tfNow("settings.i472", "任务并发建议")} <b className="font-mono">{plan.task_concurrency}</b>
               </span>
               <span>
-                后台作业上限{" "}
+                {tfNow("settings.i473", "后台作业上限")}{" "}
                 <b className="font-mono">
                   {plan.max_jobs > 0
                     ? tfNow("settings.i052", "{maxJobs}（每任务 {jobMaxPerTask}）", {
@@ -225,16 +223,16 @@ export function ResourceCard({ className }: { className?: string }) {
                 </b>
               </span>
               <span>
-                单作业内存建议 <b className="font-mono">{plan.job_memory_mb}MB</b>
+                {tfNow("settings.i474", "单作业内存建议")} <b className="font-mono">{plan.job_memory_mb}MB</b>
               </span>
               <span>
-                单作业 CPU 建议 <b className="font-mono">{plan.job_cpu_percent}%</b>
+                {tfNow("settings.i475", "单作业 CPU 建议")} <b className="font-mono">{plan.job_cpu_percent}%</b>
               </span>
               <span>
-                作业最长运行 <b className="font-mono">{Math.round(plan.job_runtime_s / 60)} 分钟</b>
+                {tfNow("settings.i476", "作业最长运行")} <b className="font-mono">{Math.round(plan.job_runtime_s / 60)} {tfNow("settings.i477", "分钟")}</b>
               </span>
               <span>
-                扫描速率缩放 <b className="font-mono">{plan.scanner_scale.toFixed(2)}×</b>
+                {tfNow("settings.i478", "扫描速率缩放")} <b className="font-mono">{plan.scanner_scale.toFixed(2)}×</b>
               </span>
               <span>
                 GOMEMLIMIT{" "}
@@ -247,7 +245,7 @@ export function ResourceCard({ className }: { className?: string }) {
                 <b className="font-mono">{plan.gomaxprocs > 0 ? plan.gomaxprocs : tfNow("tasks.i144", "运行时默认")}</b>
               </span>
               <span>
-                破解负载{" "}
+                {tfNow("settings.i479", "破解负载")}{" "}
                 <b className="font-mono">
                   {plan.cracker_workload > 0
                     ? tfNow("settings.i055", "-w {crackerWorkload} / {crackerRuntimeS} 分钟", {
@@ -259,14 +257,14 @@ export function ResourceCard({ className }: { className?: string }) {
               </span>
             </div>
             {plan.reasons?.length ? (
-              <p className="text-muted-foreground text-xs">推导依据：{plan.reasons.join("；")}</p>
+              <p className="text-muted-foreground text-xs">{tfNow("settings.i480", "推导依据：")}{plan.reasons.join("；")}</p>
             ) : null}
 
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex items-center gap-2">
                 <Switch id="resource-auto" checked={autoTune} disabled={disabled} onCheckedChange={setAutoTune} />
                 <Label htmlFor="resource-auto" className="text-sm">
-                  启用自动调优
+                  {tfNow("settings.i481", "启用自动调优")}
                 </Label>
               </div>
               <Select
@@ -290,7 +288,7 @@ export function ResourceCard({ className }: { className?: string }) {
                   onCheckedChange={setAutoPause}
                 />
                 <Label htmlFor="resource-autopause" className="text-sm">
-                  临界时暂停扫描/破解（预留，当前仅保存）
+                  {tfNow("settings.i482", "临界时暂停扫描/破解（预留，当前仅保存）")}
                 </Label>
               </div>
             </div>
@@ -385,8 +383,7 @@ export function ResourceCard({ className }: { className?: string }) {
                   </label>
                 </div>
                 <p className="text-muted-foreground text-xs">
-                  手动填写 worker 会同时写入「工作并发」设置（显式配置优先于计划）；其他覆盖只影响计划。
-                  阈值与「临界暂停」当前仅保存，不会主动暂停作业。
+                  {tfNow("settings.i483", "手动填写 worker 会同时写入「工作并发」设置（显式配置优先于计划）；其他覆盖只影响计划。阈值与「临界暂停」当前仅保存，不会主动暂停作业。")}
                 </p>
               </div>
             </div>
@@ -394,7 +391,7 @@ export function ResourceCard({ className }: { className?: string }) {
             <div className="flex flex-wrap items-center gap-2">
               <Button onClick={save} disabled={disabled}>
                 {busy === "save" ? <Loader2Icon className="size-4 animate-spin" /> : null}
-                保存并应用
+                {tfNow("settings.i484", "保存并应用")}
               </Button>
               <Button variant="outline" onClick={retune} disabled={disabled}>
                 {busy === "retune" ? (
@@ -402,13 +399,13 @@ export function ResourceCard({ className }: { className?: string }) {
                 ) : (
                   <RefreshCwIcon className="size-4" />
                 )}
-                重新探测
+                {tfNow("settings.i485", "重新探测")}
               </Button>
               <Button variant="outline" onClick={applyTaskConcurrency} disabled={disabled || !plan.task_concurrency}>
-                应用推荐任务并发（{plan.task_concurrency}）
+                {tfNow("settings.i486", "应用推荐任务并发（")}{plan.task_concurrency}）
               </Button>
               <span className="text-muted-foreground text-xs">
-                worker/任务并发对之后启动的任务生效；运行中的作业不受影响，计划每小时自动重算一次。
+                {tfNow("settings.i487", "worker/任务并发对之后启动的任务生效；运行中的作业不受影响，计划每小时自动重算一次。")}
               </span>
             </div>
           </>

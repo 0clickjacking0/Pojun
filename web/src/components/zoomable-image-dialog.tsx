@@ -114,12 +114,12 @@ export function ZoomableImageDialog({
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 text-muted-foreground text-xs">
           <span className="flex items-center gap-1">
-            滚轮缩放 · 拖拽平移 · 双击还原/放大
+            {tfNow("shell.i286", "滚轮缩放 · 拖拽平移 · 双击还原/放大")}
             {zoom.scale > 1 ? ` · ${Math.round(zoom.scale * 100)}%` : ""}
           </span>
           <div className="flex items-center gap-1">
             <Button size="sm" variant="ghost" onClick={() => setZoom({ scale: 1, x: 0, y: 0 })}>
-              <Maximize2Icon className="size-3.5" /> 还原
+              <Maximize2Icon className="size-3.5" /> {tfNow("tasks.i717", "还原")}
             </Button>
             {downloadUrl ? (
               <Button size="sm" variant="outline" asChild>

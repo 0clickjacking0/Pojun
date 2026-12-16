@@ -75,7 +75,7 @@ function Row({
               </span>
               {f.inherited && f.source_task_id && (
                 <Badge variant="outline" className="shrink-0">
-                  来源 #{f.source_task_id} · 只读
+                  {tfNow("tasks.i622", "来源 #")}{f.source_task_id} {tfNow("findings.i105", "· 只读")}
                 </Badge>
               )}
             </div>
@@ -83,7 +83,7 @@ function Row({
           </div>
         </button>
         <div className="flex flex-wrap items-center gap-2 pl-7 sm:pl-0">
-          <Badge variant="outline">流量证据 {f.traffic_count ?? 0} 条</Badge>
+          <Badge variant="outline">{tfNow("findings.trafficEvidence", "流量证据")} {f.traffic_count ?? 0} {tfNow("traffic.totalUnit", "条")}</Badge>
           {f.assets && f.assets.length > 0 && (
             <div className="hidden shrink-0 flex-wrap justify-end gap-1 sm:flex">
               {f.assets.slice(0, 2).map((a) => (
@@ -125,7 +125,7 @@ function Row({
               className="inline-flex shrink-0 items-center gap-0.5 text-muted-foreground text-xs hover:text-primary"
               title={tfNow("tasks.i083", "查看漏洞详情")}
             >
-              详情
+              {tfNow("tasks.i625", "详情")}
               <ArrowUpRightIcon className="size-3" />
             </Link>
           )}
@@ -155,7 +155,7 @@ function Row({
               </div>
               <details className="group">
                 <summary className="cursor-pointer font-medium text-muted-foreground text-xs select-none group-open:mb-1">
-                  原始证据 / PoC
+                  {tfNow("tasks.i626", "原始证据 / PoC")}
                   <span className="ml-1 font-normal text-muted-foreground/70 group-open:hidden">
                     {tfNow("tasks.i084", "（展开）")}
                   </span>
@@ -280,7 +280,7 @@ export function FindingsTab({ taskId }: { taskId: string }) {
             onValueChange={(value) => value && setSeverityFilter(value as "all" | Severity)}
           >
             <ToggleGroupItem value="all" aria-label={tfNow("tasks.i087", "按全部等级筛选")}>
-              全部
+              {tfNow("common.all", "全部")}
             </ToggleGroupItem>
             {(
               [
@@ -300,7 +300,7 @@ export function FindingsTab({ taskId }: { taskId: string }) {
             ))}
           </ToggleGroup>
           {severityFilter !== "all" && (
-            <span className="text-muted-foreground">本任务命中 {ownItems.length} 条（继承分组同样生效）</span>
+            <span className="text-muted-foreground">{tfNow("tasks.i627", "本任务命中")} {ownItems.length} {tfNow("tasks.i628", "条（继承分组同样生效）")}</span>
           )}
         </div>
         <div className="flex items-center border-b px-4 py-2 text-muted-foreground text-xs">
@@ -347,7 +347,7 @@ export function FindingsTab({ taskId }: { taskId: string }) {
               >
                 <ChevronRightIcon className={cn("size-3.5 shrink-0 transition-transform", expanded && "rotate-90")} />
                 <span className="min-w-0 flex-1 truncate">
-                  来自任务 #{group.sourceTaskId} 的历史发现（{group.items.length} 条 · 只读）
+                  {tfNow("tasks.i629", "来自任务 #")}{group.sourceTaskId} {tfNow("tasks.i630", "的历史发现（")}{group.items.length} {tfNow("tasks.i631", "条 · 只读）")}
                 </span>
               </button>
               {expanded && group.items.map((f) => <Row key={f.id} f={f} contextTaskId={taskId} onStatus={onStatus} />)}

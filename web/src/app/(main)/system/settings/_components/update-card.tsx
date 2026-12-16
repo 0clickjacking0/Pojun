@@ -428,7 +428,7 @@ export function UpdateCard() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <DownloadIcon className="size-4" />
-          版本与更新
+          {tfNow("settings.i512", "版本与更新")}
         </CardTitle>
         <CardDescription>
           {tfNow("settings.i158", "从 GitHub 检查并安装新版本。更新会重启程序，正在运行的任务会被中断。")}
@@ -439,7 +439,7 @@ export function UpdateCard() {
         <div className="flex flex-col gap-2 rounded-lg border bg-muted/30 p-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Label htmlFor="update-proxy" className="text-sm">
-              更新专用代理
+              {tfNow("settings.i128", "更新专用代理")}
             </Label>
             <div className="flex items-center gap-2">
               {proxyCheck && (
@@ -475,7 +475,7 @@ export function UpdateCard() {
               disabled={!info || testingProxy || savingProxy}
             >
               {testingProxy ? <Loader2Icon className="animate-spin" /> : <PlugZapIcon />}
-              测试
+              {tfNow("llm.test", "测试")}
             </Button>
             <Button
               type="button"
@@ -484,7 +484,7 @@ export function UpdateCard() {
               onClick={saveUpdateProxy}
               disabled={!info || savingProxy || testingProxy}
             >
-              保存
+              {tfNow("common.save", "保存")}
             </Button>
           </div>
           {proxyCheck && !proxyCheck.ok && (
@@ -492,25 +492,25 @@ export function UpdateCard() {
           )}
           {proxyCheck?.ok && (
             <p className="text-muted-foreground text-xs">
-              可访问 GitHub
+              {tfNow("settings.i513", "可访问 GitHub")}
               {proxyCheck.latest ? tfNow("settings.i160", "，最新版本 {latest}", { latest: proxyCheck.latest }) : ""}
               {proxyCheck.latency_ms ? ` · ${proxyCheck.latency_ms}ms` : ""}
             </p>
           )}
           {info && (
             <p className="text-muted-foreground text-xs">
-              当前生效：
+              {tfNow("prox.i042", "当前生效：")}
               <span className="font-mono">
                 {info.update_proxy_effective || tfNow("shell.egress.source.direct", "直连")}
               </span>
-              （来源：
+              {tfNow("settings.i514", "（来源：")}
               {PROXY_SOURCE_LABEL[info.update_proxy_source || "direct"] || tfNow("shell.egress.source.direct", "直连")}
               ）
             </p>
           )}
           <p className="text-muted-foreground text-xs">
-            只作用于版本检查、整包下载与 hostd 跟随升级；不改变任务的目标流量出口。 也可用{" "}
-            <code>POJUN_UPDATE_PROXY</code> 环境变量提供。
+            {tfNow("settings.i515", "只作用于版本检查、整包下载与 hostd 跟随升级；不改变任务的目标流量出口。 也可用")}{" "}
+            <code>POJUN_UPDATE_PROXY</code> {tfNow("settings.i516", "环境变量提供。")}
           </p>
         </div>
 
@@ -518,10 +518,10 @@ export function UpdateCard() {
         <div className="flex flex-col gap-2 rounded-lg border bg-muted/30 p-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <Label htmlFor="update-mirrors" className="text-sm">
-              下载镜像候选
+              {tfNow("settings.i517", "下载镜像候选")}
             </Label>
             <span className="text-muted-foreground text-xs">
-              留空 = 内置候选自动探测；镜像内容仍须通过官方 SHA256 校验
+              {tfNow("settings.i518", "留空 = 内置候选自动探测；镜像内容仍须通过官方 SHA256 校验")}
             </span>
           </div>
           <div className="flex items-center gap-2">
@@ -541,18 +541,16 @@ export function UpdateCard() {
               onClick={saveUpdateMirrors}
               disabled={!info || savingMirrors}
             >
-              保存
+              {tfNow("common.save", "保存")}
             </Button>
           </div>
           {info && !!info.update_mirrors_effective?.length && (
             <p className="text-muted-foreground text-xs">
-              生效候选 {info.update_mirrors_effective.length} 个（下载时逐个探测，健康的优先；全部失败自动回退官方源）。
-              断点续传与重试已内置：升级中断后重新点击「立即更新」会从已下载字节继续。
+              {tfNow("settings.i519", "生效候选")} {info.update_mirrors_effective.length} {tfNow("settings.i520", "个（下载时逐个探测，健康的优先；全部失败自动回退官方源）。断点续传与重试已内置：升级中断后重新点击「立即更新」会从已下载字节继续。")}
             </p>
           )}
           <p className="text-muted-foreground text-xs">
-            公益镜像站存活期短，无法保证可用性；无论走哪个源，SHA256 校验不过都不会安装。 Docker
-            形态不走此链路（镜像升级由 compose 拉取）。
+            {tfNow("settings.i521", "公益镜像站存活期短，无法保证可用性；无论走哪个源，SHA256 校验不过都不会安装。 Docker形态不走此链路（镜像升级由 compose 拉取）。")}
           </p>
         </div>
 
@@ -584,7 +582,7 @@ export function UpdateCard() {
               rel="noreferrer"
               className="inline-flex items-center gap-1 text-muted-foreground text-xs underline-offset-4 hover:underline"
             >
-              更新日志 <ExternalLinkIcon className="size-3" />
+              {tfNow("settings.i522", "更新日志")} <ExternalLinkIcon className="size-3" />
             </a>
           )}
         </div>
@@ -599,7 +597,7 @@ export function UpdateCard() {
         {info?.error && (
           <p className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/10 p-2 text-destructive text-xs">
             <TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0" />
-            检查更新失败：{info.error}
+            {tfNow("settings.i523", "检查更新失败：")}{info.error}
           </p>
         )}
 
@@ -622,11 +620,11 @@ export function UpdateCard() {
         )}
 
         <p className="text-muted-foreground text-xs">
-          检查和下载更新优先使用「
+          {tfNow("settings.i524", "检查和下载更新优先使用「")}
           <Link href="/system/hostenv#install-proxy-settings" className="underline underline-offset-4">
-            宿主环境 → 装机代理
+            {tfNow("settings.i525", "宿主环境 → 装机代理")}
           </Link>
-          」（也可由 <code>POJUN_INSTALL_PROXY</code> 提供）。未配置装机代理时才使用全局代理，两者都未配置时直连。
+          {tfNow("settings.i526", "」（也可由")} <code>POJUN_INSTALL_PROXY</code> {tfNow("settings.i527", "提供）。未配置装机代理时才使用全局代理，两者都未配置时直连。")}
           {info?.mode === "docker" &&
             tfNow(
               "settings.i165",
@@ -639,29 +637,29 @@ export function UpdateCard() {
         {info?.has_update && info.asset_available === false && (
           <p className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/10 p-2 text-destructive text-xs">
             <TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0" />
-            {info.latest} 没有提供 {info.os}/{info.arch} 的发布包（缺少 {info.asset}），无法自动更新。
+            {info.latest} {tfNow("settings.i528", "没有提供")} {info.os}/{info.arch} {tfNow("settings.i529", "的发布包（缺少")} {info.asset}{tfNow("settings.i530", "），无法自动更新。")}
           </p>
         )}
 
         {info?.has_update && info.asset_available !== false && (
           <p className="text-muted-foreground text-xs">
-            将下载 <span className="font-mono">{info.asset}</span>
-            {info.size ? `（${humanSize(info.size)}）` : ""}，校验 SHA256 并冒烟测试后才会替换，失败自动保留当前版本。
+            {tfNow("settings.i531", "将下载")} <span className="font-mono">{info.asset}</span>
+            {info.size ? `（${humanSize(info.size)}）` : ""}{tfNow("settings.i532", "，校验 SHA256 并冒烟测试后才会替换，失败自动保留当前版本。")}
           </p>
         )}
 
         {info && !info.has_update && info.comparable && !info.error && (
           <p className="flex items-center gap-2 text-muted-foreground text-xs">
             <CheckCircle2Icon className="size-3.5 text-success" />
-            当前已是最新版本。
+            {tfNow("settings.i533", "当前已是最新版本。")}
           </p>
         )}
 
         {info?.mode === "docker" && info.has_update && (
           <p className="text-muted-foreground text-xs">
-            Docker 下的更新只替换程序本身，不更新镜像里的 playwright / nmap 等工具链，且
+            {tfNow("settings.i534", "Docker 下的更新只替换程序本身，不更新镜像里的 playwright / nmap 等工具链，且")}
             <span className="font-mono"> docker compose up -d </span>
-            重建容器后会退回镜像自带的版本。需要连镜像一起升级请执行
+            {tfNow("settings.i535", "重建容器后会退回镜像自带的版本。需要连镜像一起升级请执行")}
             <span className="font-mono"> docker compose pull pojun &amp;&amp; docker compose up -d pojun</span>。
           </p>
         )}
@@ -688,7 +686,7 @@ export function UpdateCard() {
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" size="sm" onClick={() => check(false)} disabled={checking || busy || restarting}>
             <RefreshCwIcon className={checking ? "size-4 animate-spin" : "size-4"} />
-            检查更新
+            {tfNow("settings.i536", "检查更新")}
           </Button>
           <Button
             size="sm"
@@ -703,14 +701,14 @@ export function UpdateCard() {
           {info?.has_backup && (
             <Button variant="ghost" size="sm" onClick={doRollback} disabled={busy || restarting}>
               <RotateCcwIcon className="size-4" />
-              回滚到上一版本
+              {tfNow("settings.i537", "回滚到上一版本")}
             </Button>
           )}
         </div>
 
         <p className="text-muted-foreground text-xs">
-          一键更新依赖守护脚本重启程序。请通过 <span className="font-mono">start.sh</span>（Windows 为
-          <span className="font-mono"> start.bat</span>）启动 POJUN；直接运行 pojun 本体时，程序退出后不会被自动拉起。
+          {tfNow("settings.i538", "一键更新依赖守护脚本重启程序。请通过")} <span className="font-mono">start.sh</span>{tfNow("settings.i539", "（Windows 为")}
+          <span className="font-mono"> start.bat</span>{tfNow("settings.i540", "）启动 POJUN；直接运行 pojun 本体时，程序退出后不会被自动拉起。")}
         </p>
       </CardContent>
     </Card>

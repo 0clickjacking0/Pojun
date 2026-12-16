@@ -124,7 +124,7 @@ function MatchCell({ row, showReason = true }: { row: InterceptApprovalRow; show
       {source(row) === "model" ? (
         <Badge variant="outline">
           <BotIcon />
-          模型判定
+          {tfNow("icept.i217", "模型判定")}
         </Badge>
       ) : (
         <span className="truncate">{row.rule_name || tfNow("icept.i134", "规则未记录或已删除")}</span>
@@ -200,7 +200,7 @@ function ModelReviewContext({ input }: { input: InterceptReviewInput }) {
       <div className="flex flex-col gap-2">
         <h3 className="font-medium text-sm">{tfNow("icept.i150", "模型审查上下文")}</h3>
         <p className="text-muted-foreground text-xs">
-          以下为本次实际发送给审查模型的输入快照。背景仅用于理解当前动作，裁决依据为审查策略。
+          {tfNow("shell.i234", "以下为本次实际发送给审查模型的输入快照。背景仅用于理解当前动作，裁决依据为审查策略。")}
           {input.version < 4 ? tfNow("icept.i151", "此记录使用旧版输入，保留当时实际发送的内容。") : null}
         </p>
       </div>
@@ -311,7 +311,7 @@ function ModelReviewContext({ input }: { input: InterceptReviewInput }) {
         <CollapsibleTrigger asChild>
           <Button variant="outline" size="sm" className="self-start">
             <ChevronDownIcon data-icon="inline-start" />
-            查看完整模型审查输入 JSON
+            {tfNow("shell.i235", "查看完整模型审查输入 JSON")}
           </Button>
         </CollapsibleTrigger>
         <CollapsibleContent className="pt-3">
@@ -330,11 +330,11 @@ function DecisionActions({ row, busy, decide }: { row: InterceptApprovalRow; bus
     <div className="flex flex-wrap gap-2">
       <Button size="sm" disabled={busy} onClick={() => void decide(row.id, "allowed")}>
         <CheckIcon data-icon="inline-start" />
-        允许
+        {tfNow("tasks.i106", "允许")}
       </Button>
       <Button size="sm" variant="destructive" disabled={busy} onClick={() => void decide(row.id, "denied")}>
         <XIcon data-icon="inline-start" />
-        拒绝
+        {tfNow("assets.reject", "拒绝")}
       </Button>
     </div>
   );
@@ -412,7 +412,7 @@ export function ApprovalDetail({
               <CollapsibleTrigger asChild>
                 <Button variant="ghost" size="sm">
                   <ChevronDownIcon data-icon="inline-start" />
-                  查看命令内容
+                  {tfNow("shell.i236", "查看命令内容")}
                 </Button>
               </CollapsibleTrigger>
               <CollapsibleContent className="pt-2">
@@ -421,7 +421,7 @@ export function ApprovalDetail({
             </Collapsible>
           ) : null}
           <p className="text-muted-foreground text-xs">
-            执行结果：<span className="text-foreground">{detail ? execution : tfNow("common.loading", "加载中…")}</span>
+            {tfNow("shell.i237", "执行结果：")}<span className="text-foreground">{detail ? execution : tfNow("common.loading", "加载中…")}</span>
           </p>
         </div>
         <div className="flex min-w-0 flex-col gap-4 lg:border-l lg:pl-5">
@@ -436,7 +436,7 @@ export function ApprovalDetail({
             {current.reason?.replace(/^\[模型\]\s*/, "") || tfNow("icept.i182", "未记录审批理由")}
           </p>
           {audit?.decision_reason ? <p className="text-sm">{audit.decision_reason}</p> : null}
-          {audit?.effective_action ? <p className="text-sm">最终动作：{actionLabels[audit.effective_action]}</p> : null}
+          {audit?.effective_action ? <p className="text-sm">{tfNow("shell.i238", "最终动作：")}{actionLabels[audit.effective_action]}</p> : null}
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-xs">
             <dt className="text-muted-foreground">{tfNow("shell.egress.sourcePrefix", "来源")}</dt>
             <dd className="break-words">
@@ -466,9 +466,9 @@ export function ApprovalDetail({
         <Alert variant="destructive">
           <AlertDescription>
             <div className="flex flex-wrap items-center gap-2">
-              <span>详情加载失败：{error}</span>
+              <span>{tfNow("shell.i239", "详情加载失败：")}{error}</span>
               <Button variant="outline" size="sm" onClick={() => setRetry((v) => v + 1)}>
-                重试详情
+                {tfNow("shell.i138", "重试详情")}
               </Button>
             </div>
           </AlertDescription>
@@ -533,7 +533,7 @@ export function ApprovalDetail({
                           {tfNow("icept.i195", "可见会话上下文")}
                         </h3>
                         <p className="text-muted-foreground text-xs">
-                          保存于 {fmtTime(audit.captured_at)} 的会话记录片段。模型实际使用的内容以“模型审查输入”为准。
+                          {tfNow("shell.i240", "保存于")} {fmtTime(audit.captured_at)} {tfNow("shell.i241", "的会话记录片段。模型实际使用的内容以“模型审查输入”为准。")}
                         </p>
                         {audit.context_truncated ? (
                           <p className="text-muted-foreground text-xs">
@@ -588,11 +588,11 @@ export function ApprovalDetail({
                 </Alert>
               ) : null}
               <dl className="grid gap-2 text-muted-foreground text-xs [overflow-wrap:anywhere]">
-                <div>工具调用 ID：{audit.tool_use_id || tfNow("ag.i189", "未记录")}</div>
-                <div>参数摘要 SHA-256：{audit.input_digest}</div>
-                <div>审查配置指纹 SHA-256：{audit.config_digest || tfNow("ag.i189", "未记录")}</div>
-                {audit.model_input_digest ? <div>模型审查输入 SHA-256：{audit.model_input_digest}</div> : null}
-                {audit.execution_ended_at ? <div>结果记录时间：{fmtTime(audit.execution_ended_at)}</div> : null}
+                <div>{tfNow("shell.i242", "工具调用 ID：")}{audit.tool_use_id || tfNow("ag.i189", "未记录")}</div>
+                <div>{tfNow("shell.i243", "参数摘要 SHA-256：")}{audit.input_digest}</div>
+                <div>{tfNow("shell.i244", "审查配置指纹 SHA-256：")}{audit.config_digest || tfNow("ag.i189", "未记录")}</div>
+                {audit.model_input_digest ? <div>{tfNow("shell.i245", "模型审查输入 SHA-256：")}{audit.model_input_digest}</div> : null}
+                {audit.execution_ended_at ? <div>{tfNow("shell.i246", "结果记录时间：")}{fmtTime(audit.execution_ended_at)}</div> : null}
               </dl>
             </div>
           </CollapsibleContent>
@@ -876,11 +876,11 @@ export function ApprovalRecords({ taskId }: { taskId?: string }) {
         <div className="flex items-center gap-2">
           <ClipboardListIcon className="size-5 text-muted-foreground" />
           <h1 className="font-semibold text-xl">{title}</h1>
-          {pending.length ? <Badge variant="secondary">{pending.length} 待审批</Badge> : null}
+          {pending.length ? <Badge variant="secondary">{pending.length} {tfNow("c2n.i002", "待审批")}</Badge> : null}
         </div>
         <Button variant="outline" size="sm" onClick={() => void load(true)} disabled={loading || refreshing}>
           <RefreshCwIcon data-icon="inline-start" className={cn(refreshing && "animate-spin")} />
-          刷新
+          {tfNow("common.refresh", "刷新")}
         </Button>
       </div>
       <p className="text-muted-foreground text-sm">
@@ -938,25 +938,25 @@ export function ApprovalRecords({ taskId }: { taskId?: string }) {
         </Field>
         {filtered ? (
           <Button variant="ghost" size="sm" onClick={() => changeFilter({})}>
-            清除筛选
+            {tfNow("traffic.clearFilters", "清除筛选")}
           </Button>
         ) : null}
       </FieldGroup>
       {error ? (
         <Alert variant="destructive">
-          <AlertDescription>记录加载失败：{error}。请点击刷新重试。</AlertDescription>
+          <AlertDescription>{tfNow("shell.i247", "记录加载失败：")}{error}{tfNow("shell.i248", "。请点击刷新重试。")}</AlertDescription>
         </Alert>
       ) : null}
       {pendingError ? (
         <Alert variant="destructive">
-          <AlertDescription>待审批加载失败：{pendingError}。请点击刷新重试。</AlertDescription>
+          <AlertDescription>{tfNow("shell.i249", "待审批加载失败：")}{pendingError}{tfNow("shell.i248", "。请点击刷新重试。")}</AlertDescription>
         </Alert>
       ) : null}
       {pending.length ? (
         <section className="overflow-hidden rounded-xl border">
           <div className="flex items-center gap-2 border-b bg-muted/40 px-4 py-3 font-medium text-sm">
             <ShieldAlertIcon className="size-4" />
-            待处理（{pending.length}）
+            {tfNow("shell.i250", "待处理（")}{pending.length}）
             <span className="text-muted-foreground text-xs">{tfNow("icept.i220", "展开后允许或拒绝")}</span>
           </div>
           <ApprovalTable

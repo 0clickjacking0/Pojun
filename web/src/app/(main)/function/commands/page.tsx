@@ -138,10 +138,10 @@ export default function CommandsPage() {
         )}
         actions={
           <>
-            <Badge variant="secondary">{total} 次调用</Badge>
+            <Badge variant="secondary">{total} {tfNow("shell.i155", "次调用")}</Badge>
             <Button variant="outline" size="sm" className="h-8" onClick={() => setStatsOpen(true)}>
               <BarChart3Icon className="size-4" />
-              统计
+              {tfNow("shell.i156", "统计")}
             </Button>
           </>
         }
@@ -171,7 +171,7 @@ export default function CommandsPage() {
           <SelectContent>
             {PAGE_SIZES.map((n) => (
               <SelectItem key={n} value={String(n)}>
-                {n} / 页
+                {n} {tfNow("traffic.perPage", "/ 页")}
               </SelectItem>
             ))}
           </SelectContent>
@@ -179,7 +179,7 @@ export default function CommandsPage() {
 
         <Button variant="outline" size="sm" className="h-8" onClick={() => setStatsOpen(true)}>
           <BarChart3Icon className="size-4" />
-          统计
+          {tfNow("shell.i156", "统计")}
         </Button>
 
         <div className="ml-auto flex items-center gap-2 text-muted-foreground text-xs">
@@ -237,7 +237,7 @@ export default function CommandsPage() {
                 ) : commands.length === 0 ? (
                   <TableRow>
                     <TableCell colSpan={6} className="py-12 text-center text-muted-foreground text-sm">
-                      暂无工具执行记录
+                      {tfNow("shell.i157", "暂无工具执行记录")}
                     </TableCell>
                   </TableRow>
                 ) : (
@@ -274,11 +274,11 @@ export default function CommandsPage() {
                       <TableCell>
                         {cmd.is_error ? (
                           <Badge variant="destructive" className="text-xs">
-                            失败
+                            {tfNow("status.delivery.failed", "失败")}
                           </Badge>
                         ) : (
                           <Badge variant="secondary" className="text-success text-xs">
-                            成功
+                            {tfNow("icept.i166", "成功")}
                           </Badge>
                         )}
                       </TableCell>
@@ -303,8 +303,8 @@ export default function CommandsPage() {
               {stats.length > 0 && (
                 <>
                   {" · "}
-                  <span className="tabular-nums">{stats.length}</span> 个工具 ·{" "}
-                  <span className="tabular-nums">{statsTotal}</span> 次调用
+                  <span className="tabular-nums">{stats.length}</span> {tfNow("shell.i158", "个工具 ·")}{" "}
+                  <span className="tabular-nums">{statsTotal}</span> {tfNow("shell.i155", "次调用")}
                   {statsErrors > 0 && (
                     <>
                       {tfNow("shell.i028", " · 失败 ")}
@@ -330,7 +330,7 @@ export default function CommandsPage() {
                     <div className="flex items-center gap-2">
                       <span className="truncate font-medium font-mono text-xs">{s.tool}</span>
                       {s.errors > 0 && (
-                        <span className="text-[11px] text-destructive tabular-nums">失败 {s.errors}</span>
+                        <span className="text-[11px] text-destructive tabular-nums">{tfNow("status.delivery.failed", "失败")} {s.errors}</span>
                       )}
                     </div>
                     <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted">
@@ -372,11 +372,11 @@ export default function CommandsPage() {
                   </Badge>
                   {selected.is_error ? (
                     <Badge variant="destructive" className="text-xs">
-                      失败
+                      {tfNow("status.delivery.failed", "失败")}
                     </Badge>
                   ) : (
                     <Badge variant="secondary" className="text-success text-xs">
-                      成功
+                      {tfNow("icept.i166", "成功")}
                     </Badge>
                   )}
                 </div>

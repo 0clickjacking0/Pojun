@@ -1021,7 +1021,7 @@ export default function FindingsPage() {
                   className={cn("hover:text-foreground", assetScope === null && "font-medium text-foreground")}
                   onClick={() => setAssetScope(null)}
                 >
-                  全部资产
+                  {tfNow("findings.i006", "全部资产")}
                 </button>
                 {assetPath.map((node) => (
                   <React.Fragment key={node.key}>
@@ -1039,7 +1039,7 @@ export default function FindingsPage() {
                     </button>
                   </React.Fragment>
                 ))}
-                <span className="ml-auto shrink-0 text-xs tabular-nums">共 {flat.total} 条</span>
+                <span className="ml-auto shrink-0 text-xs tabular-nums">{tfNow("common.total", "共")} {flat.total} {tfNow("traffic.totalUnit", "条")}</span>
               </div>
               {flatListCard}
             </div>
@@ -1201,7 +1201,7 @@ export default function FindingsPage() {
           <DialogHeader>
             <DialogTitle>{tfNow("findings.i061", "深入利用漏洞")}</DialogTitle>
             <DialogDescription className="break-words">
-              将在原任务 #{deepenFinding?.task_id} 中创建优先级 10 的 Worker 意图，基于当前漏洞开展二次验证：
+              {tfNow("findings.i117", "将在原任务 #")}{deepenFinding?.task_id} {tfNow("findings.i118", "中创建优先级 10 的 Worker 意图，基于当前漏洞开展二次验证：")}
               {deepenFinding?.name || deepenFinding?.vulnclass || deepenFinding?.summary}
             </DialogDescription>
           </DialogHeader>
@@ -1231,11 +1231,11 @@ export default function FindingsPage() {
               }}
               disabled={deepening}
             >
-              取消
+              {tfNow("common.cancel", "取消")}
             </Button>
             <Button onClick={submitDeepen} disabled={deepening || !deepenDescription.trim()}>
               {deepening && <Spinner data-icon="inline-start" />}
-              创建深入意图
+              {tfNow("findings.i119", "创建深入意图")}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -1255,18 +1255,18 @@ export default function FindingsPage() {
               <span className="text-muted-foreground text-xs">{tfNow("findings.i067", "导出范围")}</span>
               <RadioGroup value={exportScope} onValueChange={(v) => setExportScope(v as typeof exportScope)}>
                 <label htmlFor="export-scope-filtered" className="flex items-center gap-2 text-sm">
-                  <RadioGroupItem id="export-scope-filtered" value="filtered" /> 导出当前筛选结果（共 {filteredTotal}{" "}
-                  条）
+                  <RadioGroupItem id="export-scope-filtered" value="filtered" /> {tfNow("findings.i120", "导出当前筛选结果（共")} {filteredTotal}{" "}
+                  {tfNow("findings.i121", "条）")}
                 </label>
                 <label htmlFor="export-scope-all" className="flex items-center gap-2 text-sm">
-                  <RadioGroupItem id="export-scope-all" value="all" /> 导出全部
+                  <RadioGroupItem id="export-scope-all" value="all" /> {tfNow("findings.i122", "导出全部")}
                 </label>
                 <label
                   htmlFor="export-scope-selected"
                   className={cn("flex items-center gap-2 text-sm", selectedIds.size === 0 && "text-muted-foreground")}
                 >
                   <RadioGroupItem id="export-scope-selected" value="selected" disabled={selectedIds.size === 0} />
-                  导出勾选的 {selectedIds.size} 条
+                  {tfNow("findings.i123", "导出勾选的")} {selectedIds.size} {tfNow("traffic.totalUnit", "条")}
                 </label>
               </RadioGroup>
             </div>
@@ -1275,17 +1275,16 @@ export default function FindingsPage() {
               <span className="text-muted-foreground text-xs">{tfNow("findings.i068", "导出格式")}</span>
               <RadioGroup value={exportFormat} onValueChange={(v) => setExportFormat(v as typeof exportFormat)}>
                 <label htmlFor="export-format-md-single" className="flex items-center gap-2 text-sm">
-                  <RadioGroupItem id="export-format-md-single" value="md-single" /> Markdown 汇总报告（单个 .md 文件）
+                  <RadioGroupItem id="export-format-md-single" value="md-single" /> {tfNow("findings.i124", "Markdown 汇总报告（单个 .md 文件）")}
                 </label>
                 <label htmlFor="export-format-md-zip" className="flex items-center gap-2 text-sm">
-                  <RadioGroupItem id="export-format-md-zip" value="md-zip" /> Markdown 分文件（一漏洞一 .md,打包 .zip）
+                  <RadioGroupItem id="export-format-md-zip" value="md-zip" /> {tfNow("findings.i125", "Markdown 分文件（一漏洞一 .md,打包 .zip）")}
                 </label>
                 <label htmlFor="export-format-docx-zip" className="flex items-center gap-2 text-sm">
-                  <RadioGroupItem id="export-format-docx-zip" value="docx-zip" /> Word 批量导出（一漏洞一 .docx,打包
-                  .zip）
+                  <RadioGroupItem id="export-format-docx-zip" value="docx-zip" /> {tfNow("findings.i126", "Word 批量导出（一漏洞一 .docx,打包.zip）")}
                 </label>
                 <label htmlFor="export-format-csv" className="flex items-center gap-2 text-sm">
-                  <RadioGroupItem id="export-format-csv" value="csv" /> CSV 表格（.csv）
+                  <RadioGroupItem id="export-format-csv" value="csv" /> {tfNow("findings.i127", "CSV 表格（.csv）")}
                 </label>
                 <label htmlFor="export-format-json" className="flex items-center gap-2 text-sm">
                   <RadioGroupItem id="export-format-json" value="json" /> JSON（.json）
@@ -1296,7 +1295,7 @@ export default function FindingsPage() {
 
           <DialogFooter>
             <Button variant="outline" onClick={() => setExportOpen(false)} disabled={exporting}>
-              取消
+              {tfNow("common.cancel", "取消")}
             </Button>
             <Button onClick={doExport} disabled={exporting || (exportScope === "selected" && selectedIds.size === 0)}>
               <DownloadIcon /> {exporting ? tfNow("fd.exporting", "导出中…") : tfNow("findings.export", "导出")}

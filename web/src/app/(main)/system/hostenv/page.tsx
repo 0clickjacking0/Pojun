@@ -413,12 +413,12 @@ export default function HostEnvPage() {
                 )}
                 {proxyCheck?.ok && proxyCheck.exit_ip && (
                   <p className="text-muted-foreground text-xs">
-                    出口 IP: <span className="font-mono">{proxyCheck.exit_ip}</span>
+                    {tfNow("he.i062", "出口 IP:")} <span className="font-mono">{proxyCheck.exit_ip}</span>
                   </p>
                 )}
                 <p className="text-muted-foreground text-xs">
-                  留空时使用部署环境中的 <code>POJUN_INSTALL_PROXY</code>
-                  （如有设置）。修改后可先点「测试」检查代理通路， 保存后回到「版本与更新」重试 GitHub 连接。
+                  {tfNow("he.i063", "留空时使用部署环境中的")} <code>POJUN_INSTALL_PROXY</code>
+                  {tfNow("he.i064", "（如有设置）。修改后可先点「测试」检查代理通路， 保存后回到「版本与更新」重试 GitHub 连接。")}
                 </p>
               </div>
 
@@ -438,7 +438,7 @@ export default function HostEnvPage() {
                   {inv.deploy_mode === "docker" && (
                     <span className="text-muted-foreground">
                       {" "}
-                      容器镜像里的工具是构建时固化的，需要额外工具请基于官方镜像自建。
+                      {tfNow("he.i065", "容器镜像里的工具是构建时固化的，需要额外工具请基于官方镜像自建。")}
                     </span>
                   )}
                 </div>
@@ -446,8 +446,8 @@ export default function HostEnvPage() {
 
               {installerReady && inv?.installer.upgrade_required && (
                 <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm">
-                  助手版本较旧，不具备自我换装能力，因此无法随主程序自动升级。 在服务器上重跑一次{" "}
-                  <code className="font-mono">install.sh</code> 完成引导后， 之后每次发版助手都会自动跟随。
+                  {tfNow("he.i066", "助手版本较旧，不具备自我换装能力，因此无法随主程序自动升级。 在服务器上重跑一次")}{" "}
+                  <code className="font-mono">install.sh</code> {tfNow("he.i067", "完成引导后， 之后每次发版助手都会自动跟随。")}
                 </div>
               )}
 
@@ -482,10 +482,10 @@ export default function HostEnvPage() {
                           />
                           <span className="font-medium text-sm">{CATEGORY_LABEL[g.category]}</span>
                           <span className="text-muted-foreground text-xs">
-                            {okCount}/{g.tools.length} 可用
+                            {okCount}/{g.tools.length} {tfNow("he.available", "可用")}
                             {g.tools.length - okCount > 0 && (
                               <span className="ml-1 text-amber-600 dark:text-amber-400">
-                                缺 {g.tools.length - okCount}
+                                {tfNow("he.i068", "缺")} {g.tools.length - okCount}
                               </span>
                             )}
                           </span>
@@ -606,7 +606,7 @@ export default function HostEnvPage() {
             <div className="flex items-center gap-2">
               {selectedJob && !TERMINAL_STATES.has(selectedJob.state) && (
                 <Button size="sm" variant="outline" onClick={cancel}>
-                  <XIcon /> 取消
+                  <XIcon /> {tfNow("common.cancel", "取消")}
                 </Button>
               )}
               {selectedJob && TERMINAL_STATES.has(selectedJob.state) && (
@@ -624,7 +624,7 @@ export default function HostEnvPage() {
                     setSelectedJobTool(null);
                   }}
                 >
-                  关闭
+                  {tfNow("common.close", "关闭")}
                 </Button>
               )}
             </div>

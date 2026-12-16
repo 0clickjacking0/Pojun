@@ -82,10 +82,10 @@ export default function HelpPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <CircleHelpIcon className="size-5" /> 快速开始与帮助
+            <CircleHelpIcon className="size-5" /> {tfNow("shell.i159", "快速开始与帮助")}
           </CardTitle>
           <p className="text-muted-foreground text-sm">
-            破军 = AI 自主渗透测试平台：planner/worker 多 Agent 推进，证据与流量全程留痕。仅限书面授权的测试范围。
+            {tfNow("shell.i160", "破军 = AI 自主渗透测试平台：planner/worker 多 Agent 推进，证据与流量全程留痕。仅限书面授权的测试范围。")}
           </p>
         </CardHeader>
         <CardContent className="grid gap-3 sm:grid-cols-2">
@@ -107,15 +107,14 @@ export default function HelpPage() {
         <ShieldCheckIcon />
         <AlertTitle>{tfNow("shell.i054", "安全与授权边界")}</AlertTitle>
         <AlertDescription>
-          只对书面授权范围内的资产测试；任务范围（task_scope）是唯一授权边界。凭据进保险库、取值写审计；全部命令留痕。
-          严格出口开启后，目标流量不会从真实 IP 直连漏出。不要把平台生成物投递到未授权目标。
+          {tfNow("shell.i161", "只对书面授权范围内的资产测试；任务范围（task_scope）是唯一授权边界。凭据进保险库、取值写审计；全部命令留痕。严格出口开启后，目标流量不会从真实 IP 直连漏出。不要把平台生成物投递到未授权目标。")}
         </AlertDescription>
       </Alert>
 
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <RadarIcon className="size-4" /> 功能地图
+            <RadarIcon className="size-4" /> {tfNow("shell.i162", "功能地图")}
           </CardTitle>
         </CardHeader>
         <CardContent className="grid gap-2 sm:grid-cols-2">
@@ -131,29 +130,27 @@ export default function HelpPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <BookOpenIcon className="size-4" /> 常见问题
+            <BookOpenIcon className="size-4" /> {tfNow("shell.i163", "常见问题")}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 text-sm">
           <Faq q={tfNow("shell.i055", "页面提示“尚未配置 LLM”")}>
-            系统 → LLM 添加并激活一个配置；如果是模型报错，到「日志」看错误分类与故障转移记录。
+            {tfNow("shell.i164", "系统 → LLM 添加并激活一个配置；如果是模型报错，到「日志」看错误分类与故障转移记录。")}
           </Faq>
           <Faq q={tfNow("shell.i056", "代理池显示全部不可用")}>
-            先看「系统 → 代理池」的最近错误/熔断剩余；健康检查目标可改。保存代理池不会清掉熔断状态；
-            录制代理没起来时出口会自动回退池/全局，严格模式下无可用出口会失败而不是直连。
+            {tfNow("shell.i165", "先看「系统 → 代理池」的最近错误/熔断剩余；健康检查目标可改。保存代理池不会清掉熔断状态；录制代理没起来时出口会自动回退池/全局，严格模式下无可用出口会失败而不是直连。")}
           </Faq>
           <Faq q={tfNow("shell.i057", "想改规划方向")}>
-            任务详情 →「规划纠偏」：调优先级、暂停/恢复待领意图、纠偏/终止运行中意图；规划者仍是唯一意图写者。
+            {tfNow("shell.i166", "任务详情 →「规划纠偏」：调优先级、暂停/恢复待领意图、纠偏/终止运行中意图；规划者仍是唯一意图写者。")}
           </Faq>
           <Faq q={tfNow("shell.i058", "LLM 额度卡片查不到数字")}>
-            额度页签按预设与 base_url 自动识别模板（DeepSeek/OpenRouter/智谱/New API 等），也可手选； 需要
-            OAuth/中转站令牌的模板在「额度设置」里粘贴，令牌只存保险库。查询失败不影响模型调用。
+            {tfNow("shell.i167", "额度页签按预设与 base_url 自动识别模板（DeepSeek/OpenRouter/智谱/New API 等），也可手选； 需要OAuth/中转站令牌的模板在「额度设置」里粘贴，令牌只存保险库。查询失败不影响模型调用。")}
           </Faq>
         </CardContent>
       </Card>
 
       <p className="flex items-center gap-1 text-muted-foreground text-xs">
-        <TerminalIcon className="size-3.5" /> 更多：仓库 `docs/` 下有部署手册与使用说明。
+        <TerminalIcon className="size-3.5" /> {tfNow("shell.i168", "更多：仓库 `docs/` 下有部署手册与使用说明。")}
       </p>
     </div>
   );

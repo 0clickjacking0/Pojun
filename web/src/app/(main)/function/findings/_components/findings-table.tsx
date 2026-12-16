@@ -327,7 +327,7 @@ export function FindingsTable({
                               <span className="break-all">
                                 {f.name || f.vulnclass || f.summary || `#${f.finding_id}`}
                               </span>
-                              」将被永久删除， 同时从发现列表、任务发现 Tab 与探索图中移除，此操作不可撤销。
+                              {tfNow("findings.i130", "」将被永久删除， 同时从发现列表、任务发现 Tab 与探索图中移除，此操作不可撤销。")}
                             </AlertDialogDescription>
                           </AlertDialogHeader>
                           <AlertDialogFooter>
@@ -405,17 +405,17 @@ export function FindingsTable({
                       )}
                       <div className="flex flex-wrap items-center gap-2 text-muted-foreground text-xs">
                         <ShieldAlertIcon className="size-3.5" />
-                        证据
+                        {tfNow("kb.i005", "证据")}
                         {f.vulnclass && (
                           <span>
-                            · 类型：
+                            {tfNow("findings.i131", "· 类型：")}
                             <code className="rounded bg-muted px-1.5 py-0.5 font-mono">{f.vulnclass}</code>
                           </span>
                         )}
                         {f.param_id && <code className="rounded bg-muted px-1.5 py-0.5 font-mono">{f.param_id}</code>}
                         {f.assets && f.assets.length > 0 && (
                           <span className="flex flex-wrap items-center gap-1">
-                            · 资产：
+                            {tfNow("findings.i132", "· 资产：")}
                             {f.assets.map((a) => (
                               <code key={a.id} className="rounded bg-muted px-1.5 py-0.5 font-mono" title={a.type}>
                                 {a.label}
@@ -434,7 +434,7 @@ export function FindingsTable({
                           <div className="flex items-center justify-between gap-2 text-muted-foreground text-xs">
                             <span className="flex items-center gap-2">
                               <FileTextIcon className="size-3.5" />
-                              详细报告
+                              {tfNow("fd.report", "详细报告")}
                             </span>
                             {reports[rowKey]?.status === "done" && reports[rowKey]?.text.trim() && (
                               <CopyButton
@@ -484,7 +484,7 @@ export function FindingsTable({
         {items.length === 0 && (
           <TableRow>
             <TableCell colSpan={COLUMN_COUNT} className="py-12 text-center text-muted-foreground text-sm">
-              没有匹配的发现。
+              {tfNow("findings.i060", "没有匹配的发现。")}
             </TableCell>
           </TableRow>
         )}

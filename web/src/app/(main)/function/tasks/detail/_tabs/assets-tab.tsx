@@ -150,7 +150,7 @@ function SourceCell({ asset }: { asset: Asset }) {
           <span className="font-medium">{taskAssetSourceLabel(source)}</span>
           <span className="[overflow-wrap:anywhere]">{summary}</span>
           {asset.task_source_node_id ? (
-            <span className="font-mono opacity-80">来源节点 #{asset.task_source_node_id}</span>
+            <span className="font-mono opacity-80">{tfNow("tasks.i610", "来源节点 #")}{asset.task_source_node_id}</span>
           ) : null}
         </div>
       </TooltipContent>
@@ -196,7 +196,7 @@ function AssetCard({
     tableRows = (
       <TableRow>
         <TableCell colSpan={cols.length} className="py-10 text-center text-muted-foreground text-sm">
-          当前分类暂无测试资产
+          {tfNow("tasks.i611", "当前分类暂无测试资产")}
         </TableCell>
       </TableRow>
     );
@@ -231,7 +231,7 @@ function AssetCard({
               <SelectGroup>
                 {PAGE_SIZES.map((value) => (
                   <SelectItem key={value} value={String(value)}>
-                    {value} / 页
+                    {value} {tfNow("traffic.perPage", "/ 页")}
                   </SelectItem>
                 ))}
               </SelectGroup>
@@ -318,7 +318,7 @@ function AddTaskAssetsSheet({
         <SheetHeader>
           <SheetTitle>{tfNow("tasks.i015", "新增测试资产")}</SheetTitle>
           <SheetDescription>
-            直接填写测试范围。域名和 IP 会创建或复用全局资产；CIDR、ICP 和关键词作为 Agent 范围上下文。
+            {tfNow("tasks.i612", "直接填写测试范围。域名和 IP 会创建或复用全局资产；CIDR、ICP 和关键词作为 Agent 范围上下文。")}
           </SheetDescription>
         </SheetHeader>
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4">
@@ -333,14 +333,14 @@ function AddTaskAssetsSheet({
         </div>
         <SheetFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)} disabled={saving}>
-            取消
+            {tfNow("common.cancel", "取消")}
           </Button>
           <Button
             onClick={() => void attach()}
             disabled={saving || parsedScope.rules.length === 0 || parsedScope.errors.length > 0}
           >
             {saving ? <Spinner data-icon="inline-start" /> : <PlusIcon data-icon="inline-start" />}
-            登记 {parsedScope.rules.length > 0 ? parsedScope.rules.length : ""} 条
+            {tfNow("tasks.i613", "登记")} {parsedScope.rules.length > 0 ? parsedScope.rules.length : ""} {tfNow("traffic.totalUnit", "条")}
           </Button>
         </SheetFooter>
       </SheetContent>
@@ -489,11 +489,11 @@ export function AssetsTab({ taskId }: { taskId: string }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <h2 className="font-medium text-sm">{tfNow("tasks.i023", "测试资产")}</h2>
-          <p className="text-muted-foreground text-xs">当前任务共关联 {totalAll} 项资产</p>
+          <p className="text-muted-foreground text-xs">{tfNow("tasks.i614", "当前任务共关联")} {totalAll} {tfNow("tasks.i615", "项资产")}</p>
         </div>
         <Button size="sm" onClick={() => setAddOpen(true)}>
           <PlusIcon data-icon="inline-start" />
-          新增测试资产
+          {tfNow("tasks.i015", "新增测试资产")}
         </Button>
       </div>
 
@@ -757,7 +757,7 @@ export function AssetsTab({ taskId }: { taskId: string }) {
                     removetarget: assetLabel(removeTarget),
                   })
                 : ""}
-              全局资产、关联流量和历史黑板锚点会继续保留。
+              {tfNow("tasks.i616", "全局资产、关联流量和历史黑板锚点会继续保留。")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

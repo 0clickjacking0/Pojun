@@ -317,7 +317,7 @@ export default function LLMRecordsPage() {
           <SelectContent>
             {tasks.length === 0 ? (
               <SelectItem value="__none__" disabled>
-                暂无任务记录
+                {tfNow("llm.i296", "暂无任务记录")}
               </SelectItem>
             ) : (
               tasks.map((t) => (
@@ -338,7 +338,7 @@ export default function LLMRecordsPage() {
           onClick={() => setDeleteOpen(true)}
         >
           <Trash2Icon className="size-3.5" />
-          删除任务对话
+          {tfNow("llm.i297", "删除任务对话")}
         </Button>
         <Select value={String(size)} onValueChange={(v) => setSize(Number(v))}>
           <SelectTrigger size="sm" className="w-28">
@@ -347,7 +347,7 @@ export default function LLMRecordsPage() {
           <SelectContent>
             {PAGE_SIZES.map((n) => (
               <SelectItem key={n} value={String(n)}>
-                {n} / 页
+                {n} {tfNow("traffic.perPage", "/ 页")}
               </SelectItem>
             ))}
           </SelectContent>
@@ -444,7 +444,7 @@ export default function LLMRecordsPage() {
                 ) : records.length === 0 ? (
                   <TableRow>
                     <TableCell colSpan={8} className="py-12 text-center text-muted-foreground text-sm">
-                      暂无 LLM 调用记录
+                      {tfNow("llm.i298", "暂无 LLM 调用记录")}
                     </TableCell>
                   </TableRow>
                 ) : (
@@ -514,7 +514,7 @@ export default function LLMRecordsPage() {
               </Badge>
               {selected.task_id && (
                 <Badge variant="outline" className="font-mono text-xs">
-                  任务 #{selected.task_id}
+                  {tfNow("llm.i299", "任务 #")}{selected.task_id}
                 </Badge>
               )}
               <span className="text-muted-foreground text-xs">{fmtTime(selected.ts)}</span>
@@ -544,7 +544,7 @@ export default function LLMRecordsPage() {
                 }
                 onClick={() => setRawView((v) => !v)}
               >
-                原文
+                {tfNow("llm.i300", "原文")}
               </Button>
               <Button variant="ghost" size="icon" className="size-7 shrink-0" onClick={() => setSelected(null)}>
                 <XIcon />
@@ -561,7 +561,7 @@ export default function LLMRecordsPage() {
                   {detailLoading ? (
                     <div className="flex items-center gap-2 p-3 text-muted-foreground text-xs">
                       <Loader2Icon className="size-3.5 animate-spin" />
-                      加载…
+                      {tfNow("llm.i301", "加载…")}
                     </div>
                   ) : (
                     <pre className="whitespace-pre-wrap break-all p-3 font-mono text-xs">
@@ -579,7 +579,7 @@ export default function LLMRecordsPage() {
                   {detailLoading ? (
                     <div className="flex items-center gap-2 p-3 text-muted-foreground text-xs">
                       <Loader2Icon className="size-3.5 animate-spin" />
-                      加载…
+                      {tfNow("llm.i301", "加载…")}
                     </div>
                   ) : (
                     <pre
@@ -601,9 +601,9 @@ export default function LLMRecordsPage() {
       <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>删除任务「{pickedTask}」的全部 LLM 对话？</AlertDialogTitle>
+            <AlertDialogTitle>{tfNow("llm.i302", "删除任务「")}{pickedTask}{tfNow("llm.i303", "」的全部 LLM 对话？")}</AlertDialogTitle>
             <AlertDialogDescription>
-              将永久删除该任务的所有 LLM 调用记录（含请求/响应原文），此操作不可撤销。
+              {tfNow("llm.i304", "将永久删除该任务的所有 LLM 调用记录（含请求/响应原文），此操作不可撤销。")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

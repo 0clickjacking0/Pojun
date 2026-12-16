@@ -152,7 +152,7 @@ export function MFACard() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <KeyRoundIcon className="size-4" />
-          两步验证（TOTP）
+          {tfNow("settings.i431", "两步验证（TOTP）")}
           {status ? (
             <Badge variant={status.enabled ? "default" : "secondary"}>
               {status.enabled ? tfNow("icept.i057", "已启用") : tfNow("sync.i015", "未启用")}
@@ -160,40 +160,39 @@ export function MFACard() {
           ) : null}
         </CardTitle>
         <CardDescription>
-          启用后，仅凭密码无法登录：还需输入身份验证器中的 6 位验证码或一枚一次性恢复码。 种子与恢复码哈希存于服务端
-          data/mfa（0600），不会进入设置回显或诊断包。
+          {tfNow("settings.i432", "启用后，仅凭密码无法登录：还需输入身份验证器中的 6 位验证码或一枚一次性恢复码。 种子与恢复码哈希存于服务端data/mfa（0600），不会进入设置回显或诊断包。")}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {loading ? (
           <div className="flex items-center gap-2 text-muted-foreground text-sm">
             <Loader2Icon className="size-4 animate-spin" />
-            正在读取状态…
+            {tfNow("settings.i433", "正在读取状态…")}
           </div>
         ) : loadError ? (
           <div className="space-y-2">
             <p className="text-destructive text-sm">{loadError}</p>
             <Button variant="outline" size="sm" onClick={() => void load()}>
-              重试
+              {tfNow("common.retry", "重试")}
             </Button>
           </div>
         ) : (
           <>
             {status?.enabled ? (
               <div className="rounded-md border border-border/60 bg-muted/30 p-3 text-xs text-muted-foreground">
-                已启用
+                {tfNow("icept.i057", "已启用")}
                 {status.bound_at
                   ? tfNow("settings.i016", "（绑定于 {tolocalestring}）", {
                       tolocalestring: new Date(status.bound_at).toLocaleString(),
                     })
                   : ""}
-                ； 剩余恢复码 <span className="font-medium text-foreground">{status.recovery_codes_remaining}</span>{" "}
-                个。
+                {tfNow("settings.i434", "； 剩余恢复码")} <span className="font-medium text-foreground">{status.recovery_codes_remaining}</span>{" "}
+                {tfNow("settings.i435", "个。")}
                 {status.recovery_codes_remaining <= 3 ? tfNow("settings.i017", " 建议尽快重新生成。") : ""}
               </div>
             ) : (
               <div className="rounded-md border border-border/60 bg-muted/30 p-3 text-xs text-muted-foreground">
-                未启用。绑定需要当前密码 + 一次身份验证器验证码；启用后当前会话会续签，其他已登录会话立即失效。
+                {tfNow("settings.i436", "未启用。绑定需要当前密码 + 一次身份验证器验证码；启用后当前会话会续签，其他已登录会话立即失效。")}
               </div>
             )}
 
@@ -201,15 +200,15 @@ export function MFACard() {
               <div className="space-y-2 rounded-md border border-amber-500/40 bg-amber-500/5 p-3">
                 <div className="text-sm font-medium">{tfNow("settings.i018", "恢复码（只显示这一次）")}</div>
                 <p className="text-xs text-muted-foreground">
-                  每枚恢复码只能使用一次。请离线保存；丢失设备且恢复码用尽时，只能在本机运行
-                  <code className="mx-1">pojun-maint reset-admin-mfa</code>破窗。
+                  {tfNow("settings.i437", "每枚恢复码只能使用一次。请离线保存；丢失设备且恢复码用尽时，只能在本机运行")}
+                  <code className="mx-1">pojun-maint reset-admin-mfa</code>{tfNow("settings.i438", "破窗。")}
                 </p>
                 <pre className="max-h-48 overflow-auto rounded bg-background/80 p-2 font-mono text-xs">
                   {recoveryCodes.join("\n")}
                 </pre>
                 <Button variant="outline" size="sm" onClick={downloadCodes}>
                   <DownloadIcon className="mr-1 size-4" />
-                  下载 .txt
+                  {tfNow("settings.i439", "下载 .txt")}
                 </Button>
               </div>
             ) : null}
@@ -249,10 +248,10 @@ export function MFACard() {
                     <div className="flex gap-2">
                       <Button onClick={() => void enable()} disabled={busy !== null || !/^\d{6}$/.test(code.trim())}>
                         {busy === "enable" ? <Loader2Icon className="mr-1 size-4 animate-spin" /> : null}
-                        完成绑定
+                        {tfNow("settings.i440", "完成绑定")}
                       </Button>
                       <Button variant="ghost" onClick={() => setSetup(null)} disabled={busy !== null}>
-                        取消
+                        {tfNow("common.cancel", "取消")}
                       </Button>
                     </div>
                   </div>
@@ -274,7 +273,7 @@ export function MFACard() {
                         disabled={busy !== null}
                       />
                       <Label htmlFor="mfa-use-recovery" className="font-normal text-xs">
-                        使用恢复码而不是验证器验证码
+                        {tfNow("settings.i441", "使用恢复码而不是验证器验证码")}
                       </Label>
                     </div>
                     <div className="space-y-1.5">
@@ -332,7 +331,7 @@ export function MFACard() {
                         ) : (
                           <RefreshCwIcon className="mr-1 size-4" />
                         )}
-                        重新绑定
+                        {tfNow("settings.i442", "重新绑定")}
                       </Button>
                       <Button variant="outline" onClick={() => void regenerate()} disabled={busy !== null}>
                         {busy === "regenerate" ? (
@@ -340,7 +339,7 @@ export function MFACard() {
                         ) : (
                           <DownloadIcon className="mr-1 size-4" />
                         )}
-                        重新生成恢复码
+                        {tfNow("settings.i443", "重新生成恢复码")}
                       </Button>
                       <Button variant="outline" onClick={() => void disable()} disabled={busy !== null}>
                         {busy === "disable" ? (
@@ -348,7 +347,7 @@ export function MFACard() {
                         ) : (
                           <ShieldOffIcon className="mr-1 size-4" />
                         )}
-                        关闭两步验证
+                        {tfNow("settings.i444", "关闭两步验证")}
                       </Button>
                     </>
                   ) : (
@@ -358,7 +357,7 @@ export function MFACard() {
                       ) : (
                         <ShieldCheckIcon className="mr-1 size-4" />
                       )}
-                      生成绑定二维码
+                      {tfNow("settings.i445", "生成绑定二维码")}
                     </Button>
                   )}
                 </div>

@@ -94,7 +94,7 @@ function Overview({ pc, chain }: { pc: PromptChainController; chain: AgentPrompt
                 {target && (
                   <span className="inline-flex shrink-0 items-center gap-1 pt-0.5 text-amber-700 text-xs dark:text-amber-400">
                     <TriangleAlertIcon className="size-3.5" aria-hidden="true" />
-                    查看
+                    {tfNow("chain.i220", "查看")}
                   </span>
                 )}
               </button>
@@ -104,7 +104,7 @@ function Overview({ pc, chain }: { pc: PromptChainController; chain: AgentPrompt
       )}
       {model.notes.length > 0 && (
         <div>
-          <div className="mb-1.5 text-muted-foreground text-xs">说明 {model.notes.length} 条 · 不计入需注意</div>
+          <div className="mb-1.5 text-muted-foreground text-xs">{tfNow("vi.i022", "说明")} {model.notes.length} {tfNow("chain.i221", "条 · 不计入需注意")}</div>
           <div className="grid gap-1">
             {model.notes.map((t, i) => (
               <p key={i} className="px-2 text-muted-foreground text-xs leading-relaxed">
@@ -142,7 +142,7 @@ function Overview({ pc, chain }: { pc: PromptChainController; chain: AgentPrompt
         </div>
       </div>
       <p className="text-muted-foreground text-xs leading-relaxed">
-        这是只读投影：不连接 MCP，不含凭据；运行时注入点只给位置与条件，不展开正文。
+        {tfNow("chain.i222", "这是只读投影：不连接 MCP，不含凭据；运行时注入点只给位置与条件，不展开正文。")}
       </p>
     </div>
   );
@@ -177,7 +177,7 @@ function DetailView({ pc, item, chain }: { pc: PromptChainController; item: Chai
             })();
           }}
         >
-          <ArrowLeftIcon className="size-3.5" /> 总览
+          <ArrowLeftIcon className="size-3.5" /> {tfNow("nav.dashboard", "总览")}
         </button>
       </div>
       <div className="flex flex-wrap items-baseline gap-3">
@@ -196,7 +196,7 @@ function DetailView({ pc, item, chain }: { pc: PromptChainController; item: Chai
             className="text-xs focus-visible:ring-2 focus-visible:ring-foreground"
             onClick={() => pc.reveal(parent.id)}
           >
-            回到「{parent.title}」
+            {tfNow("chain.i223", "回到「")}{parent.title}」
           </Button>
         </div>
       )}

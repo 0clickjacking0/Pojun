@@ -115,7 +115,7 @@ export function TrafficPickerDialog({
           <DialogHeader>
             <DialogTitle>{tfNow("traffic.i039", "绑定流量")}</DialogTitle>
             <DialogDescription>
-              筛选并多选请求/响应，已选记录会跨页保留。绑定后可设置用途、说明和顺序。
+              {tfNow("traffic.i086", "筛选并多选请求/响应，已选记录会跨页保留。绑定后可设置用途、说明和顺序。")}
             </DialogDescription>
           </DialogHeader>
           <FieldGroup className="flex flex-col gap-3 sm:flex-row">
@@ -223,7 +223,7 @@ export function TrafficPickerDialog({
                     <TableCell>{e.status}</TableCell>
                     <TableCell>
                       <Button variant="ghost" size="sm" onClick={() => setPreview(e.id)}>
-                        预览
+                        {tfNow("traffic.i087", "预览")}
                       </Button>
                     </TableCell>
                   </TableRow>
@@ -240,7 +240,7 @@ export function TrafficPickerDialog({
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm">
-              已选 {selected.size} 条 · 共 {data?.total ?? 0} 条
+              {tfNow("findings.i108", "已选")} {selected.size} {tfNow("traffic.i088", "条 · 共")} {data?.total ?? 0} {tfNow("traffic.totalUnit", "条")}
             </span>
             <div className="flex items-center gap-2">
               <Button
@@ -249,22 +249,22 @@ export function TrafficPickerDialog({
                 disabled={loading || page === 0}
                 onClick={() => setPage((p) => p - 1)}
               >
-                上一页
+                {tfNow("shell.i023", "上一页")}
               </Button>
-              <span className="text-xs">第 {page + 1} 页</span>
+              <span className="text-xs">{tfNow("sync.i045", "第 {page} 页", { page: page + 1 })}</span>
               <Button
                 variant="outline"
                 size="sm"
                 disabled={loading || (page + 1) * 25 >= (data?.total ?? 0)}
                 onClick={() => setPage((p) => p + 1)}
               >
-                下一页
+                {tfNow("shell.i024", "下一页")}
               </Button>
             </div>
           </div>
           <DialogFooter>
             <Button variant="outline" disabled={busy} onClick={onClose}>
-              取消
+              {tfNow("common.cancel", "取消")}
             </Button>
             <Button disabled={busy || selected.size === 0} onClick={() => void save()}>
               {busy

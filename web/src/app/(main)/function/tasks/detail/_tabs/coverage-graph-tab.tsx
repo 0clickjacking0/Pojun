@@ -308,7 +308,7 @@ function RefList({ title, items }: { title: string; items: CoverageAssetRef[] })
             <span className="min-w-32 flex-1 break-words text-foreground">{r.summary || "—"}</span>
             {r.inherited && r.source_task_id && (
               <Badge variant="outline" className="shrink-0">
-                来源 #{r.source_task_id} · 只读
+                {tfNow("tasks.i622", "来源 #")}{r.source_task_id} {tfNow("findings.i105", "· 只读")}
               </Badge>
             )}
           </div>
@@ -444,7 +444,7 @@ function FoldSheet({
           <>
             <SheetHeader className="border-b p-4">
               <SheetTitle className="text-base">
-                未展示的{meta.label}（{fold.hidden.length}）
+                {tfNow("tasks.i623", "未展示的")}{meta.label}（{fold.hidden.length}）
               </SheetTitle>
               <p className="text-muted-foreground text-xs">
                 {tfNow("tasks.i081", "已测优先展示。点「展示更多」把下一批拉进图里。")}
@@ -477,7 +477,7 @@ function FoldSheet({
             </ScrollArea>
             <div className="border-t p-3">
               <Button className="w-full" variant="outline" onClick={() => onShowMore(fold.groupId)}>
-                展示更多（+{FOLD_STEP}）
+                {tfNow("tasks.i624", "展示更多（+")}{FOLD_STEP}）
               </Button>
             </div>
           </>

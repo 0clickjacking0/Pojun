@@ -260,8 +260,8 @@ export function C2NativeCard() {
             <TerminalIcon className="size-4" /> {t("c2n.title")}
           </CardTitle>
           <p className="text-muted-foreground mt-1 text-xs">
-            HTTP Beacon 监听器 + 脚本植入体（PowerShell 7 / Python）。植入体注册后
-            <b>{tfNow("c2n.i023", "必须人工审批")}</b>才会上线；拒绝为终态。base_url 需目标可达，公网端口自行放行。
+            {tfNow("c2n.i081", "HTTP Beacon 监听器 + 脚本植入体（PowerShell 7 / Python）。植入体注册后")}
+            <b>{tfNow("c2n.i023", "必须人工审批")}</b>{tfNow("c2n.i082", "才会上线；拒绝为终态。base_url 需目标可达，公网端口自行放行。")}
           </p>
         </div>
         <div className="flex gap-2">
@@ -309,7 +309,7 @@ export function C2NativeCard() {
                       {l.name}
                     </button>
                     <div className="text-[10px] text-muted-foreground">
-                      #{l.id} · 任务 {l.task_id}
+                      #{l.id} {tfNow("c2n.i083", "· 任务")} {l.task_id}
                     </div>
                   </TableCell>
                   <TableCell className="font-mono text-xs">
@@ -461,7 +461,7 @@ export function C2NativeCard() {
                     </Badge>
                     {t.approval_status !== "approved" && (
                       <Badge variant={t.approval_status === "rejected" ? "destructive" : "outline"}>
-                        审批：{c2Label(t.approval_status)}
+                        {tfNow("c2n.i084", "审批：")}{c2Label(t.approval_status)}
                       </Badge>
                     )}
                     <code className="min-w-0 flex-1 truncate font-mono">{t.command}</code>
@@ -474,7 +474,7 @@ export function C2NativeCard() {
                             void api.c2NativeApprove(t.id, true).then(() => loadTasks(selectedSession!.id))
                           }
                         >
-                          批准
+                          {tfNow("assets.approve", "批准")}
                         </Button>
                         <Button
                           size="sm"
@@ -484,7 +484,7 @@ export function C2NativeCard() {
                             void api.c2NativeApprove(t.id, false).then(() => loadTasks(selectedSession!.id))
                           }
                         >
-                          拒绝
+                          {tfNow("assets.reject", "拒绝")}
                         </Button>
                       </>
                     )}
@@ -559,7 +559,7 @@ export function C2NativeCard() {
           <DialogHeader>
             <DialogTitle>{tfNow("c2n.i030", "新建原生 C2 监听器")}</DialogTitle>
             <DialogDescription>
-              监听器在本机端口启动；base_url 是植入体实际回连的地址（反代/TLS 终止后的地址）。植入体上线后需人工审批。
+              {tfNow("c2n.i085", "监听器在本机端口启动；base_url 是植入体实际回连的地址（反代/TLS 终止后的地址）。植入体上线后需人工审批。")}
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-3">
@@ -607,7 +607,7 @@ export function C2NativeCard() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setCreateOpen(false)}>
-              取消
+              {tfNow("common.cancel", "取消")}
             </Button>
             <Button onClick={() => void create()} disabled={creating}>
               {creating ? tfNow("tasks.i010", "创建中…") : tfNow("c2n.i035", "创建并启动")}
@@ -619,7 +619,7 @@ export function C2NativeCard() {
       <Dialog open={!!payloadFor} onOpenChange={(o) => !o && setPayloadFor(null)}>
         <DialogContent className="sm:max-w-2xl">
           <DialogHeader>
-            <DialogTitle>生成载荷 · {payloadFor?.name}</DialogTitle>
+            <DialogTitle>{tfNow("c2n.i086", "生成载荷 ·")} {payloadFor?.name}</DialogTitle>
             <DialogDescription>
               {tfNow("c2n.i036", "脚本含 bootstrap secret，只显示这一次；请立即投递或保存，不要粘贴到日志/聊天。")}
             </DialogDescription>
@@ -678,7 +678,7 @@ export function C2NativeCard() {
                       .then(() => toast.success(tfNow("common.copied", "已复制")))
                   }
                 >
-                  <CopyIcon className="size-4" /> 复制
+                  <CopyIcon className="size-4" /> {tfNow("shell.i069", "复制")}
                 </Button>
                 <Button
                   variant="outline"
@@ -691,7 +691,7 @@ export function C2NativeCard() {
                     URL.revokeObjectURL(a.href);
                   }}
                 >
-                  <DownloadIcon className="size-4" /> 下载
+                  <DownloadIcon className="size-4" /> {tfNow("findings.i040", "下载")}
                 </Button>
               </div>
             </>

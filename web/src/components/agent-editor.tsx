@@ -346,7 +346,7 @@ export function AgentEditor({ agentKey, onSaved }: { agentKey: string; onSaved?:
   }
 
   if (loaded && !detail) {
-    return <div className="p-6 text-center text-muted-foreground text-sm">未找到 Agent：{agentKey}</div>;
+    return <div className="p-6 text-center text-muted-foreground text-sm">{tfNow("shell.i175", "未找到 Agent：")}{agentKey}</div>;
   }
   // config is meaningless for the conversational main agent and the fixed-budget
   // goals decomposer; every other agent (workers, custom assistants) honors it.
@@ -391,7 +391,7 @@ export function AgentEditor({ agentKey, onSaved }: { agentKey: string; onSaved?:
         </TabsList>
         <Button asChild variant="outline" size="sm" className="ml-auto shrink-0">
           <Link href={`/system/agents/chain?key=${encodeURIComponent(agentKey)}`}>
-            <GitBranchIcon /> 全链路
+            <GitBranchIcon /> {tfNow("ag.i004", "全链路")}
           </Link>
         </Button>
       </div>
@@ -424,8 +424,7 @@ export function AgentEditor({ agentKey, onSaved }: { agentKey: string; onSaved?:
                       </SelectContent>
                     </Select>
                     <span className="max-w-md text-muted-foreground text-xs">
-                      为该 Agent 绑定固定 LLM 配置（点「保存配置」生效）。优先级：Agent 绑定 &gt; 任务/会话指定 &gt;
-                      全局激活。
+                      {tfNow("shell.i176", "为该 Agent 绑定固定 LLM 配置（点「保存配置」生效）。优先级：Agent 绑定 &gt; 任务/会话指定 &gt;全局激活。")}
                     </span>
                   </div>
                 </div>
@@ -435,8 +434,7 @@ export function AgentEditor({ agentKey, onSaved }: { agentKey: string; onSaved?:
                   <div className="flex flex-wrap items-center gap-2">
                     <Label className="text-xs">{tfNow("ag.i051", "思考强度覆盖（按 LLM 配置）")}</Label>
                     <span className="text-muted-foreground text-[11px]">
-                      只改 reasoning_effort；下一次模型调用生效，不重建运行中的 system
-                      prompt。故障转移时按目标配置重新解析。
+                      {tfNow("shell.i177", "只改 reasoning_effort；下一次模型调用生效，不重建运行中的 systemprompt。故障转移时按目标配置重新解析。")}
                     </span>
                   </div>
                   <div className="grid gap-1">
@@ -457,7 +455,7 @@ export function AgentEditor({ agentKey, onSaved }: { agentKey: string; onSaved?:
                           </Badge>
                         )}
                         <span className="text-muted-foreground text-[11px]">
-                          配置默认：{p.profile_effort || tfNow("llm.i101", "未设置")}
+                          {tfNow("shell.i178", "配置默认：")}{p.profile_effort || tfNow("llm.i101", "未设置")}
                         </span>
                         <Badge
                           variant={p.source === "override" ? "default" : "outline"}
@@ -501,7 +499,7 @@ export function AgentEditor({ agentKey, onSaved }: { agentKey: string; onSaved?:
                       className="w-fit text-xs"
                       onClick={() => setShowAllEffort(true)}
                     >
-                      展开其余 {effortHidden} 个配置
+                      {tfNow("shell.i179", "展开其余")} {effortHidden} {tfNow("shell.i180", "个配置")}
                     </Button>
                   )}
                   {showAllEffort && (
@@ -512,7 +510,7 @@ export function AgentEditor({ agentKey, onSaved }: { agentKey: string; onSaved?:
                       className="w-fit text-xs"
                       onClick={() => setShowAllEffort(false)}
                     >
-                      只看相关配置
+                      {tfNow("shell.i181", "只看相关配置")}
                     </Button>
                   )}
                 </div>
@@ -549,7 +547,7 @@ export function AgentEditor({ agentKey, onSaved }: { agentKey: string; onSaved?:
                   </>
                 )}
                 <Button size="sm" variant="outline" onClick={saveConfig}>
-                  <SaveIcon /> 保存配置
+                  <SaveIcon /> {tfNow("c2.saveConfig", "保存配置")}
                 </Button>
               </div>
               {showWebSearch && (
@@ -580,8 +578,7 @@ export function AgentEditor({ agentKey, onSaved }: { agentKey: string; onSaved?:
                       {tfNow("ag.i062", "本地命令执行")}
                     </Label>
                     <span className="text-muted-foreground text-xs">
-                      关闭后（点上方保存生效）该 Agent 不再拥有 Bash / 写文件 / 交互式 Shell，只剩只读检查与平台工具——
-                      想干实事必须用 spawn_task 派成任务。平台操作助手 Auto 默认关闭。
+                      {tfNow("shell.i182", "关闭后（点上方保存生效）该 Agent 不再拥有 Bash / 写文件 / 交互式 Shell，只剩只读检查与平台工具——想干实事必须用 spawn_task 派成任务。平台操作助手 Auto 默认关闭。")}
                     </span>
                   </div>
                 </div>
@@ -633,7 +630,7 @@ export function AgentEditor({ agentKey, onSaved }: { agentKey: string; onSaved?:
                   </TooltipTrigger>
                   <TooltipContent className="max-w-xs">
                     <p className="font-medium">{v.description}</p>
-                    <p className="mt-1 text-muted-foreground">示例：{v.example}</p>
+                    <p className="mt-1 text-muted-foreground">{tfNow("shell.i183", "示例：")}{v.example}</p>
                   </TooltipContent>
                 </Tooltip>
               ))}
@@ -655,13 +652,13 @@ export function AgentEditor({ agentKey, onSaved }: { agentKey: string; onSaved?:
             <Dialog>
               <DialogTrigger asChild>
                 <Button variant="outline" size="sm" onClick={doPreview}>
-                  <EyeIcon /> 预览渲染
+                  <EyeIcon /> {tfNow("shell.i184", "预览渲染")}
                 </Button>
               </DialogTrigger>
               <DialogContent className="sm:max-w-2xl">
                 <DialogHeader>
                   <DialogTitle>{tfNow("ag.i069", "渲染预览")}</DialogTitle>
-                  <DialogDescription>所有 {`{{.Var}}`} 已由后端用示例值替换。</DialogDescription>
+                  <DialogDescription>{tfNow("shell.i185", "所有")} {`{{.Var}}`} {tfNow("shell.i186", "已由后端用示例值替换。")}</DialogDescription>
                 </DialogHeader>
                 <div className="max-h-[60vh] overflow-auto rounded-md border bg-muted/30 p-3">
                   <Markdown text={preview} />
@@ -669,10 +666,10 @@ export function AgentEditor({ agentKey, onSaved }: { agentKey: string; onSaved?:
               </DialogContent>
             </Dialog>
             <Button size="sm" onClick={savePrompt}>
-              <SaveIcon /> 保存为新版本
+              <SaveIcon /> {tfNow("shell.i187", "保存为新版本")}
             </Button>
             <Button variant="outline" size="sm" onClick={resetPrompt}>
-              <RotateCcwIcon /> 恢复默认
+              <RotateCcwIcon /> {tfNow("ag.i080", "恢复默认")}
             </Button>
           </div>
 
@@ -761,7 +758,7 @@ export function AgentEditor({ agentKey, onSaved }: { agentKey: string; onSaved?:
                       }
                     }}
                   >
-                    <GitCompareIcon className="mr-1 size-3.5" /> 与当前版本对比
+                    <GitCompareIcon className="mr-1 size-3.5" /> {tfNow("shell.i188", "与当前版本对比")}
                   </Button>
                 )}
                 <Button
@@ -778,7 +775,7 @@ export function AgentEditor({ agentKey, onSaved }: { agentKey: string; onSaved?:
                     }
                   }}
                 >
-                  加载到编辑器
+                  {tfNow("shell.i189", "加载到编辑器")}
                 </Button>
               </div>
             </DialogContent>
@@ -794,7 +791,7 @@ export function AgentEditor({ agentKey, onSaved }: { agentKey: string; onSaved?:
             <DialogContent className="sm:max-w-3xl">
               <DialogHeader>
                 <DialogTitle>
-                  版本对比：v{diffVer?.version} → v{versions[0]?.version}（当前）
+                  {tfNow("shell.i190", "版本对比：v")}{diffVer?.version} → v{versions[0]?.version}{tfNow("shell.i191", "（当前）")}
                 </DialogTitle>
                 <DialogDescription>
                   <span className="inline-flex items-center gap-3 text-xs">
@@ -817,10 +814,9 @@ export function AgentEditor({ agentKey, onSaved }: { agentKey: string; onSaved?:
       <TabsContent value="wrapup" className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
         <div className="grid gap-3">
           <p className="text-muted-foreground text-xs leading-relaxed">
-            当此 Agent 因<b>{tfNow("tasks.timeout", "超时")}</b>
+            {tfNow("shell.i192", "当此 Agent 因")}<b>{tfNow("tasks.timeout", "超时")}</b>
             {tfNow("wsh.i026", "或")}
-            <b>{tfNow("ag.i076", "步数耗尽")}</b>被终止时，系统会注入这段「收尾提示词」跑一轮收尾：
-            先把已识别但未落库的内容写回，再输出一句总结（避免烂尾）。留空则使用内置默认。
+            <b>{tfNow("ag.i076", "步数耗尽")}</b>{tfNow("shell.i193", "被终止时，系统会注入这段「收尾提示词」跑一轮收尾：先把已识别但未落库的内容写回，再输出一句总结（避免烂尾）。留空则使用内置默认。")}
           </p>
           <div className="flex items-center gap-2">
             <Label className="text-xs">{tfNow("ag.i077", "收尾提示词正文")}</Label>
@@ -843,7 +839,7 @@ export function AgentEditor({ agentKey, onSaved }: { agentKey: string; onSaved?:
           />
           <div className="grid gap-1.5">
             <Label htmlFor="wrapup-turns" className="text-xs">
-              收尾轮数（收尾阶段自身最多跑几轮；0=用内置默认 {wrapupTurnsDefault} 轮）
+              {tfNow("shell.i194", "收尾轮数（收尾阶段自身最多跑几轮；0=用内置默认")} {wrapupTurnsDefault} {tfNow("shell.i195", "轮）")}
             </Label>
             <Input
               id="wrapup-turns"
@@ -882,8 +878,7 @@ export function AgentEditor({ agentKey, onSaved }: { agentKey: string; onSaved?:
                 {tfNow("ag.i083", "（与上面的 per-run 收尾是")}
                 <b>{tfNow("ag.i084", "两套")}</b>
                 {tfNow("ag.i085", "）：当")}
-                <b>{tfNow("ag.i086", "整个任务")}</b>到达超时上限、即将结束时注入。 与 per-run 语义常相反（如
-                planner：per-run 说“别停继续规划”，任务超时说“到点停止、做最后判定”）。留空则用内置默认。
+                <b>{tfNow("ag.i086", "整个任务")}</b>{tfNow("shell.i196", "到达超时上限、即将结束时注入。 与 per-run 语义常相反（如planner：per-run 说“别停继续规划”，任务超时说“到点停止、做最后判定”）。留空则用内置默认。")}
               </p>
               <div className="flex items-center gap-2">
                 <Label className="text-xs">{tfNow("ag.i087", "任务超时收尾提示词正文")}</Label>
@@ -906,7 +901,7 @@ export function AgentEditor({ agentKey, onSaved }: { agentKey: string; onSaved?:
               />
               <div className="grid gap-1.5">
                 <Label htmlFor="tt-turns" className="text-xs">
-                  收尾轮数（0=用内置默认 {ttTurnsDefault} 轮）
+                  {tfNow("shell.i197", "收尾轮数（0=用内置默认")} {ttTurnsDefault} {tfNow("shell.i195", "轮）")}
                 </Label>
                 <Input
                   id="tt-turns"
@@ -1280,8 +1275,7 @@ function AgentTriggersTab({ agentKey, agent }: { agentKey: string; agent?: Agent
   return (
     <div className="grid gap-4">
       <p className="text-muted-foreground text-xs">
-        触发器让这个自定义 Agent 自动运行：每次触发都<b>{tfNow("ag.i110", "新建一个会话运行")}</b>（在「对话」页可见）。
-        可多选触发条件；系统会把「本次为何触发 + 相关任务/finding/目标」自动附加到你写的基础消息后面。
+        {tfNow("shell.i198", "触发器让这个自定义 Agent 自动运行：每次触发都")}<b>{tfNow("ag.i110", "新建一个会话运行")}</b>{tfNow("shell.i199", "（在「对话」页可见）。可多选触发条件；系统会把「本次为何触发 + 相关任务/finding/目标」自动附加到你写的基础消息后面。")}
       </p>
 
       {/* 触发后处理策略 */}
@@ -1375,7 +1369,7 @@ function AgentTriggersTab({ agentKey, agent }: { agentKey: string; agent?: Agent
         {/* 定时 */}
         <div className="grid gap-1.5">
           <label className="flex items-center gap-2 text-sm">
-            <Checkbox checked={onInterval} onCheckedChange={(v) => setOnInterval(!!v)} /> 定时触发
+            <Checkbox checked={onInterval} onCheckedChange={(v) => setOnInterval(!!v)} /> {tfNow("shell.i200", "定时触发")}
           </label>
           {onInterval && (
             <div className="grid gap-1.5">
@@ -1407,7 +1401,7 @@ function AgentTriggersTab({ agentKey, agent }: { agentKey: string; agent?: Agent
         {/* finding */}
         <div className="grid gap-1.5">
           <label className="flex items-center gap-2 text-sm">
-            <Checkbox checked={onFinding} onCheckedChange={(v) => setOnFinding(!!v)} /> 发现 finding 时触发
+            <Checkbox checked={onFinding} onCheckedChange={(v) => setOnFinding(!!v)} /> {tfNow("shell.i201", "发现 finding 时触发")}
           </label>
           {onFinding && (
             <Textarea
@@ -1423,7 +1417,7 @@ function AgentTriggersTab({ agentKey, agent }: { agentKey: string; agent?: Agent
         {/* 目标达成 */}
         <div className="grid gap-1.5">
           <label className="flex items-center gap-2 text-sm">
-            <Checkbox checked={onGoalMet} onCheckedChange={(v) => setOnGoalMet(!!v)} /> 目标达成时触发
+            <Checkbox checked={onGoalMet} onCheckedChange={(v) => setOnGoalMet(!!v)} /> {tfNow("shell.i202", "目标达成时触发")}
           </label>
           {onGoalMet && (
             <Textarea
@@ -1439,7 +1433,7 @@ function AgentTriggersTab({ agentKey, agent }: { agentKey: string; agent?: Agent
         {/* 任务超时 */}
         <div className="grid gap-1.5">
           <label className="flex items-center gap-2 text-sm">
-            <Checkbox checked={onTaskTimeout} onCheckedChange={(v) => setOnTaskTimeout(!!v)} /> 任务超时时触发
+            <Checkbox checked={onTaskTimeout} onCheckedChange={(v) => setOnTaskTimeout(!!v)} /> {tfNow("shell.i203", "任务超时时触发")}
           </label>
           {onTaskTimeout && (
             <Textarea
@@ -1455,13 +1449,13 @@ function AgentTriggersTab({ agentKey, agent }: { agentKey: string; agent?: Agent
         {/* 工具调用 */}
         <div className="grid gap-1.5">
           <label className="flex items-center gap-2 text-sm">
-            <Checkbox checked={onToolCall} onCheckedChange={(v) => setOnToolCall(!!v)} /> 工具调用时触发
+            <Checkbox checked={onToolCall} onCheckedChange={(v) => setOnToolCall(!!v)} /> {tfNow("shell.i204", "工具调用时触发")}
           </label>
           {onToolCall && (
             <div className="grid gap-1.5">
               <div className="text-muted-foreground text-xs">
-                选择要监听的工具（至少一个）；任务执行中这些工具每次<b>{tfNow("ag.i132", "调用完成")}</b>都会触发。已选{" "}
-                {toolNames.length} 个。
+                {tfNow("shell.i205", "选择要监听的工具（至少一个）；任务执行中这些工具每次")}<b>{tfNow("ag.i132", "调用完成")}</b>{tfNow("shell.i206", "都会触发。已选")}{" "}
+                {toolNames.length} {tfNow("settings.i435", "个。")}
               </div>
               <div className="max-h-40 overflow-y-auto rounded-md border p-2">
                 {tools.length === 0 && (
@@ -1499,7 +1493,7 @@ function AgentTriggersTab({ agentKey, agent }: { agentKey: string; agent?: Agent
         {/* 任务创建 */}
         <div className="grid gap-1.5">
           <label className="flex items-center gap-2 text-sm">
-            <Checkbox checked={onTaskCreate} onCheckedChange={(v) => setOnTaskCreate(!!v)} /> 任务创建时触发
+            <Checkbox checked={onTaskCreate} onCheckedChange={(v) => setOnTaskCreate(!!v)} /> {tfNow("shell.i207", "任务创建时触发")}
           </label>
           {onTaskCreate && (
             <Textarea
@@ -1518,7 +1512,7 @@ function AgentTriggersTab({ agentKey, agent }: { agentKey: string; agent?: Agent
           </Button>
           {editingId != null && (
             <Button size="sm" variant="ghost" onClick={resetForm} disabled={saving}>
-              <XIcon /> 取消编辑
+              <XIcon /> {tfNow("shell.i208", "取消编辑")}
             </Button>
           )}
         </div>
@@ -1548,20 +1542,20 @@ function AgentTriggersTab({ agentKey, agent }: { agentKey: string; agent?: Agent
               </div>
               <div className="grid gap-0.5 text-muted-foreground text-xs">
                 {t.interval_sec > 0 && t.interval_message && (
-                  <div className="line-clamp-1">定时：{t.interval_message}</div>
+                  <div className="line-clamp-1">{tfNow("shell.i209", "定时：")}{t.interval_message}</div>
                 )}
                 {t.on_finding && t.finding_message && <div className="line-clamp-1">finding：{t.finding_message}</div>}
-                {t.on_goal_met && t.goal_message && <div className="line-clamp-1">目标：{t.goal_message}</div>}
+                {t.on_goal_met && t.goal_message && <div className="line-clamp-1">{tfNow("tasks.i606", "目标：")}{t.goal_message}</div>}
                 {t.on_task_timeout && t.task_timeout_message && (
-                  <div className="line-clamp-1">超时：{t.task_timeout_message}</div>
+                  <div className="line-clamp-1">{tfNow("shell.i210", "超时：")}{t.task_timeout_message}</div>
                 )}
                 {t.on_task_create && t.task_create_message && (
-                  <div className="line-clamp-1">任务创建：{t.task_create_message}</div>
+                  <div className="line-clamp-1">{tfNow("shell.i211", "任务创建：")}{t.task_create_message}</div>
                 )}
                 {t.on_tool_call && (
                   <>
-                    <div className="line-clamp-1">工具：{t.tool_names.join("、") || tfNow("ag.i139", "（未选）")}</div>
-                    {t.tool_call_message && <div className="line-clamp-1">消息：{t.tool_call_message}</div>}
+                    <div className="line-clamp-1">{tfNow("shell.i212", "工具：")}{t.tool_names.join("、") || tfNow("ag.i139", "（未选）")}</div>
+                    {t.tool_call_message && <div className="line-clamp-1">{tfNow("shell.i213", "消息：")}{t.tool_call_message}</div>}
                   </>
                 )}
               </div>

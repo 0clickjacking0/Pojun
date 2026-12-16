@@ -121,8 +121,7 @@ export function ConfigField({
   const hint = masked ? (
     <p className="flex items-center gap-1 text-muted-foreground text-xs">
       <CheckIcon className="size-3" />
-      已保存{maskedTail ? tfNow("ntf.i039", "（尾号 {maskedtail}）", { maskedtail: maskedTail }) : ""} ·
-      填入新值即覆盖，清空则删除该项
+      {tfNow("common.saved", "已保存")}{maskedTail ? tfNow("ntf.i039", "（尾号 {maskedtail}）", { maskedtail: maskedTail }) : ""} {tfNow("ntf.i115", "·填入新值即覆盖，清空则删除该项")}
     </p>
   ) : (
     def.help && <p className="text-muted-foreground text-xs">{def.help}</p>

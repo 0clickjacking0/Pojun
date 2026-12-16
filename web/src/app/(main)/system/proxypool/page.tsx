@@ -564,7 +564,7 @@ export default function ProxyPoolPage() {
                 ? tfNow("prox.i126", "空池(直连/全局代理)")
                 : tfNow("prox.i127", "{usable}/{length} 可用", { usable: usable, length: entries.length })}
           </Badge>
-          {deadURLs.size > 0 && <Badge variant="destructive">{deadURLs.size} 个不可用</Badge>}
+          {deadURLs.size > 0 && <Badge variant="destructive">{deadURLs.size} {tfNow("prox.i196", "个不可用")}</Badge>}
           {mihomo && (
             <Badge
               variant={mihomo.running ? "default" : "secondary"}
@@ -587,22 +587,21 @@ export default function ProxyPoolPage() {
           {mihomo?.running && (
             <Button variant="outline" size="sm" onClick={() => void stopMihomo()} disabled={mihomoBusy}>
               <SquareIcon className="mr-1 size-4" />
-              停止 mihomo
+              {tfNow("prox.i197", "停止 mihomo")}
             </Button>
           )}
           <Dialog open={subOpen} onOpenChange={setSubOpen}>
             <DialogTrigger asChild>
               <Button variant="outline" size="sm">
                 <RefreshCwIcon className="mr-1 size-4" />
-                订阅导入
+                {tfNow("prox.i198", "订阅导入")}
               </Button>
             </DialogTrigger>
             <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-xl">
               <DialogHeader>
                 <DialogTitle>{tfNow("prox.i130", "从订阅导入")}</DialogTitle>
                 <DialogDescription>
-                  支持 URI 列表和 Clash/mihomo YAML。YAML 里 http/socks5 节点可直接入池； vmess/ss/trojan/vless
-                  用「mihomo 启动并接入」或复用本机 Clash 端口。 订阅地址会做私网/回环校验（防 SSRF）。
+                  {tfNow("prox.i199", "支持 URI 列表和 Clash/mihomo YAML。YAML 里 http/socks5 节点可直接入池； vmess/ss/trojan/vless用「mihomo 启动并接入」或复用本机 Clash 端口。 订阅地址会做私网/回环校验（防 SSRF）。")}
                 </DialogDescription>
               </DialogHeader>
               <div className="space-y-2">
@@ -621,19 +620,19 @@ export default function ProxyPoolPage() {
                       {subResult.format === "clash" ? "Clash YAML" : tfNow("prox.i132", "URI 列表")}
                     </Badge>
                     {typeof subResult.proxies === "number" && (
-                      <Badge variant="secondary">节点 {subResult.proxies}</Badge>
+                      <Badge variant="secondary">{tfNow("prox.i070", "节点")} {subResult.proxies}</Badge>
                     )}
                     <Badge variant="secondary">
-                      可直接用 {subResult.direct_nodes ?? subResult.supported?.length ?? 0}
+                      {tfNow("prox.i200", "可直接用")} {subResult.direct_nodes ?? subResult.supported?.length ?? 0}
                     </Badge>
-                    {subResult.unsupported > 0 && <Badge variant="secondary">需内核 {subResult.unsupported}</Badge>}
-                    {subResult.invalid > 0 && <Badge variant="destructive">无效 {subResult.invalid}</Badge>}
-                    {(subResult.ignored ?? 0) > 0 && <Badge variant="outline">忽略信息 {subResult.ignored}</Badge>}
+                    {subResult.unsupported > 0 && <Badge variant="secondary">{tfNow("prox.i201", "需内核")} {subResult.unsupported}</Badge>}
+                    {subResult.invalid > 0 && <Badge variant="destructive">{tfNow("prox.i202", "无效")} {subResult.invalid}</Badge>}
+                    {(subResult.ignored ?? 0) > 0 && <Badge variant="outline">{tfNow("prox.i179", "忽略信息")} {subResult.ignored}</Badge>}
                   </div>
                   {subResult.note && <p className="break-words text-muted-foreground">{subResult.note}</p>}
                   {!!subResult.local_ports?.length && (
                     <p>
-                      YAML 自带端口：
+                      {tfNow("prox.i203", "YAML 自带端口：")}
                       <span className="ml-1 font-mono">{subResult.local_ports.join(", ")}</span>
                     </p>
                   )}
@@ -661,11 +660,11 @@ export default function ProxyPoolPage() {
                     <div className="flex flex-wrap gap-2 pt-1">
                       <Button size="sm" onClick={() => void startMihomo()} disabled={mihomoBusy}>
                         <PlayIcon className="mr-1 size-4" />
-                        mihomo 启动并接入
+                        {tfNow("prox.i204", "mihomo 启动并接入")}
                       </Button>
                       <Button size="sm" variant="outline" onClick={() => void installMihomo()} disabled={mihomoBusy}>
                         <DownloadIcon className="mr-1 size-4" />
-                        安装 mihomo
+                        {tfNow("prox.i176", "安装 mihomo")}
                       </Button>
                       <Button
                         size="sm"
@@ -674,12 +673,12 @@ export default function ProxyPoolPage() {
                         disabled={localBusy}
                       >
                         <WifiIcon className="mr-1 size-4" />
-                        用本机 Clash 端口
+                        {tfNow("prox.i205", "用本机 Clash 端口")}
                       </Button>
                       {(subResult.direct_nodes ?? 0) > 0 && (
                         <Button size="sm" variant="outline" onClick={() => void importDirectNodes()}>
                           <PlusIcon className="mr-1 size-4" />
-                          仅导入直连节点
+                          {tfNow("prox.i206", "仅导入直连节点")}
                         </Button>
                       )}
                     </div>
@@ -687,8 +686,7 @@ export default function ProxyPoolPage() {
                   {subResult.format === "clash" && (
                     <div className="space-y-2 pt-1">
                       <p className="text-[11px] text-muted-foreground">
-                        「安装 mihomo」优先走加速镜像（校验 GitHub 官方
-                        SHA-256），失败自动回退官方源；也可用下方安装源。
+                        {tfNow("prox.i207", "「安装 mihomo」优先走加速镜像（校验 GitHub 官方SHA-256），失败自动回退官方源；也可用下方安装源。")}
                       </p>
                       <Button
                         size="sm"
@@ -703,8 +701,7 @@ export default function ProxyPoolPage() {
                       {installSrcOpen && (
                         <div className="space-y-2 rounded border p-2">
                           <p className="break-words text-muted-foreground">
-                            官方 GitHub 资产在受限网络会超时。可填内网镜像地址（.gz/.zip/裸二进制），
-                            或先把安装包拷到服务器再按本地文件安装。
+                            {tfNow("prox.i208", "官方 GitHub 资产在受限网络会超时。可填内网镜像地址（.gz/.zip/裸二进制），或先把安装包拷到服务器再按本地文件安装。")}
                           </p>
                           <Input
                             value={installURL}
@@ -724,7 +721,7 @@ export default function ProxyPoolPage() {
                             onClick={() => void installMihomoFrom("url")}
                             disabled={mihomoBusy || !installURL.trim()}
                           >
-                            从 URL 安装
+                            {tfNow("prox.i209", "从 URL 安装")}
                           </Button>
                           <div className="border-t pt-2">
                             <Input
@@ -740,7 +737,7 @@ export default function ProxyPoolPage() {
                               onClick={() => void installMihomoFrom("path")}
                               disabled={mihomoBusy || !installPath.trim()}
                             >
-                              从服务器文件安装
+                              {tfNow("prox.i210", "从服务器文件安装")}
                             </Button>
                           </div>
                         </div>
@@ -763,7 +760,7 @@ export default function ProxyPoolPage() {
               )}
               <DialogFooter>
                 <Button variant="outline" onClick={() => setSubOpen(false)}>
-                  取消
+                  {tfNow("common.cancel", "取消")}
                 </Button>
                 <Button onClick={() => void importSubscription()} disabled={subLoading}>
                   {subLoading ? tfNow("prox.i045", "拉取中…") : tfNow("prox.i047", "拉取订阅")}
@@ -775,16 +772,16 @@ export default function ProxyPoolPage() {
             <DialogTrigger asChild>
               <Button variant="outline" size="sm">
                 <ClipboardPasteIcon className="mr-1 size-4" />
-                批量导入
+                {tfNow("prox.i211", "批量导入")}
               </Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-2xl">
               <DialogHeader>
                 <DialogTitle>{tfNow("prox.i140", "批量导入代理")}</DialogTitle>
                 <DialogDescription>
-                  一行一个。自动识别 <code>1.2.3.4:8080</code>、<code>http://…</code>、<code>socks5://user:pass@…</code>
-                  、<code>1.2.3.4:8080:user:pass</code>；<code>#</code> 开头是注释；
-                  <code>{tfNow("prox.i141", "名字 | 地址")}</code> 可指定名称。省略协议按 http 处理。
+                  {tfNow("prox.i212", "一行一个。自动识别")} <code>1.2.3.4:8080</code>、<code>http://…</code>、<code>socks5://user:pass@…</code>
+                  、<code>1.2.3.4:8080:user:pass</code>；<code>#</code> {tfNow("prox.i213", "开头是注释；")}
+                  <code>{tfNow("prox.i141", "名字 | 地址")}</code> {tfNow("prox.i214", "可指定名称。省略协议按 http 处理。")}
                 </DialogDescription>
               </DialogHeader>
               <Textarea
@@ -813,17 +810,17 @@ export default function ProxyPoolPage() {
                 <div className="flex items-center gap-2">
                   <Switch id="bulk-verify" checked={bulkVerify} onCheckedChange={setBulkVerify} />
                   <Label htmlFor="bulk-verify" className="text-xs font-normal">
-                    导入前验证连通（不通的不导入）
+                    {tfNow("prox.i215", "导入前验证连通（不通的不导入）")}
                   </Label>
                 </div>
               </div>
               {bulkRejected.length > 0 && (
                 <div className="max-h-40 overflow-y-auto rounded-md border p-2 text-xs">
-                  <p className="mb-1 font-medium text-destructive">以下 {bulkRejected.length} 个连不通，已丢弃：</p>
+                  <p className="mb-1 font-medium text-destructive">{tfNow("prox.i216", "以下")} {bulkRejected.length} {tfNow("prox.i217", "个连不通，已丢弃：")}</p>
                   <ul className="space-y-0.5 font-mono">
                     {bulkRejected.slice(0, 50).map((r) => (
                       <li key={`${r.line}-${r.raw}`} className="truncate text-muted-foreground">
-                        第 {r.line} 行 {r.raw} — {r.reason}
+                        {tfNow("shell.i287", "第 {n} 行", { n: r.line })} {r.raw} — {r.reason}
                       </li>
                     ))}
                   </ul>
@@ -831,10 +828,10 @@ export default function ProxyPoolPage() {
               )}
               <DialogFooter>
                 <Button variant="outline" size="sm" onClick={() => setBulkOpen(false)}>
-                  取消
+                  {tfNow("common.cancel", "取消")}
                 </Button>
                 <Button size="sm" onClick={doBulk} disabled={!bulkText.trim()}>
-                  导入
+                  {tfNow("settings.i071", "导入")}
                 </Button>
               </DialogFooter>
             </DialogContent>
@@ -842,11 +839,11 @@ export default function ProxyPoolPage() {
 
           <Button variant="outline" size="sm" onClick={load} disabled={loading}>
             <RefreshCwIcon className={"mr-1 size-4" + (loading ? " animate-spin" : "")} />
-            刷新
+            {tfNow("common.refresh", "刷新")}
           </Button>
           <Button size="sm" onClick={save} disabled={saving}>
             <SaveIcon className="mr-1 size-4" />
-            保存并热应用
+            {tfNow("prox.i219", "保存并热应用")}
           </Button>
         </div>
       </div>
@@ -893,7 +890,7 @@ export default function ProxyPoolPage() {
               ))}
             </div>
             <Button variant="ghost" size="sm" className="mt-1" onClick={() => setLocalCandidates([])}>
-              收起
+              {tfNow("common.collapse", "收起")}
             </Button>
           </AlertDescription>
         </Alert>
@@ -940,8 +937,7 @@ export default function ProxyPoolPage() {
             </SelectContent>
           </Select>
           <p className="text-xs text-muted-foreground">
-            连败 5 次自动熔断 10 分钟;池非空时优先于「全局出口代理」。 「首次随机」=
-            同一目标第一次随机选一个出口并固定，该出口挂掉后自动换。
+            {tfNow("prox.i220", "连败 5 次自动熔断 10 分钟;池非空时优先于「全局出口代理」。 「首次随机」=同一目标第一次随机选一个出口并固定，该出口挂掉后自动换。")}
           </p>
           <label className="flex w-full items-center gap-2 text-xs">
             <input
@@ -950,7 +946,7 @@ export default function ProxyPoolPage() {
               checked={strict}
               onChange={(e) => void toggleStrict(e.target.checked)}
             />
-            严格出口：代理已配置但不可用时，目标请求失败而不是回退直连（防止真实 IP 暴露）
+            {tfNow("prox.i221", "严格出口：代理已配置但不可用时，目标请求失败而不是回退直连（防止真实 IP 暴露）")}
           </label>
         </CardContent>
       </Card>
@@ -963,7 +959,7 @@ export default function ProxyPoolPage() {
           <div className="flex flex-wrap items-end gap-3">
             <div className="grid gap-1.5">
               <Label htmlFor="check-target" className="text-xs">
-                探测地址
+                {tfNow("prox.i222", "探测地址")}
               </Label>
               <Input
                 id="check-target"
@@ -975,7 +971,7 @@ export default function ProxyPoolPage() {
             </div>
             <div className="grid gap-1.5">
               <Label htmlFor="health-min" className="text-xs">
-                自动检查间隔（分钟，0=关闭）
+                {tfNow("prox.i223", "自动检查间隔（分钟，0=关闭）")}
               </Label>
               <Input
                 id="health-min"
@@ -988,19 +984,19 @@ export default function ProxyPoolPage() {
             </div>
             <Button variant="outline" size="sm" onClick={() => runCheck()} disabled={checking}>
               <FlaskConicalIcon className={"mr-1 size-4" + (checking ? " animate-pulse" : "")} />
-              验证全部
+              {tfNow("prox.i224", "验证全部")}
             </Button>
             {deadURLs.size > 0 && (
               <Button variant="outline" size="sm" onClick={removeDead}>
                 <Trash2Icon className="mr-1 size-4" />
-                移除失效条目
+                {tfNow("prox.i225", "移除失效条目")}
               </Button>
             )}
           </div>
           {lastCheck && (
             <p className="text-xs text-muted-foreground">
-              最近检查：{new Date(lastCheck.at).toLocaleString()} · {lastCheck.ok_count}/{lastCheck.count} 可用
-              {lastCheck.auto ? tfNow("prox.i162", "（自动巡检）") : ""} · 探测 {lastCheck.target}
+              {tfNow("prox.i226", "最近检查：")}{new Date(lastCheck.at).toLocaleString()} · {lastCheck.ok_count}/{lastCheck.count} {tfNow("he.available", "可用")}
+              {lastCheck.auto ? tfNow("prox.i162", "（自动巡检）") : ""} {tfNow("prox.i227", "· 探测")} {lastCheck.target}
             </p>
           )}
           {checkRows.length > 0 && (
@@ -1022,11 +1018,11 @@ export default function ProxyPoolPage() {
                       <td className="py-2 pr-4">
                         {r.ok ? (
                           <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
-                            <CheckCircle2Icon className="size-4" /> 可用
+                            <CheckCircle2Icon className="size-4" /> {tfNow("he.available", "可用")}
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1 text-destructive">
-                            <XCircleIcon className="size-4" /> 不可用
+                            <XCircleIcon className="size-4" /> {tfNow("he.i048", "不可用")}
                           </span>
                         )}
                       </td>
@@ -1049,7 +1045,7 @@ export default function ProxyPoolPage() {
             <Link href="/system/proxypool/clash">
               <Button variant="secondary" size="sm">
                 <WifiIcon className="mr-1 size-4" />
-                Clash 节点管理
+                {tfNow("prox.i037", "Clash 节点管理")}
               </Button>
             </Link>
             <Button
@@ -1058,7 +1054,7 @@ export default function ProxyPoolPage() {
               onClick={() => setEntries((p) => [...p, { url: "", name: "", enabled: true, weight: 1 }])}
             >
               <PlusIcon className="mr-1 size-4" />
-              添加
+              {tfNow("ntf.i102", "添加")}
             </Button>
           </div>
         </CardHeader>
@@ -1072,7 +1068,7 @@ export default function ProxyPoolPage() {
                 className="h-7 px-2"
                 onClick={() => setSelected(new Set(entries.map((_, i) => i)))}
               >
-                全选
+                {tfNow("common.selectAll", "全选")}
               </Button>
               <Button
                 variant="ghost"
@@ -1088,7 +1084,7 @@ export default function ProxyPoolPage() {
                   })
                 }
               >
-                反选
+                {tfNow("prox.i180", "反选")}
               </Button>
               <Button
                 variant="ghost"
@@ -1097,9 +1093,9 @@ export default function ProxyPoolPage() {
                 disabled={selected.size === 0}
                 onClick={() => setSelected(new Set())}
               >
-                清空
+                {tfNow("traffic.i001", "清空")}
               </Button>
-              <span className="tabular-nums text-muted-foreground">已选 {selected.size}</span>
+              <span className="tabular-nums text-muted-foreground">{tfNow("findings.i108", "已选")} {selected.size}</span>
               <span className="mx-1 h-4 w-px bg-border" />
               <Button
                 variant="outline"
@@ -1109,7 +1105,7 @@ export default function ProxyPoolPage() {
                 onClick={() => void runCheck(selectedURLs)}
               >
                 <FlaskConicalIcon className={"mr-1 size-3.5" + (checking ? " animate-pulse" : "")} />
-                检测选中
+                {tfNow("prox.i228", "检测选中")}
               </Button>
               <Button
                 variant="outline"
@@ -1119,7 +1115,7 @@ export default function ProxyPoolPage() {
                 onClick={removeSelected}
               >
                 <Trash2Icon className="mr-1 size-3.5" />
-                删除选中
+                {tfNow("prox.i229", "删除选中")}
               </Button>
               <Button
                 variant="outline"
@@ -1129,13 +1125,13 @@ export default function ProxyPoolPage() {
                 onClick={removeDead}
               >
                 <AlertTriangleIcon className="mr-1 size-3.5" />
-                删除失效（{new Set([...deadIndexes, ...failedIndexes]).size}）
+                {tfNow("prox.i230", "删除失效（")}{new Set([...deadIndexes, ...failedIndexes]).size}）
               </Button>
             </div>
           )}
           {entries.length === 0 && (
             <p className="py-3 text-sm text-muted-foreground">
-              暂无条目。用「批量导入」一次贴入整份代理列表，或点「添加」逐条录入 （http/https/socks5，支持 user:pass）。
+              {tfNow("prox.i231", "暂无条目。用「批量导入」一次贴入整份代理列表，或点「添加」逐条录入 （http/https/socks5，支持 user:pass）。")}
             </p>
           )}
           {entries.map((e, i) => {
@@ -1182,13 +1178,13 @@ export default function ProxyPoolPage() {
                 {dead && (
                   <Badge variant="destructive" title={live?.last_fail}>
                     <AlertTriangleIcon className="mr-1 size-3" />
-                    熔断 {live?.break_remaining}s
+                    {tfNow("ag.i153", "熔断")} {live?.break_remaining}s
                   </Badge>
                 )}
-                {!dead && live && live.failures > 0 && <Badge variant="destructive">连败 {live.failures}</Badge>}
+                {!dead && live && live.failures > 0 && <Badge variant="destructive">{tfNow("prox.i232", "连败")} {live.failures}</Badge>}
                 {!dead && live?.last_ok && (
                   <Badge variant="secondary" title={tfNow("prox.i171", "最近成功 {lastOk}", { lastOk: live.last_ok })}>
-                    可用
+                    {tfNow("he.available", "可用")}
                   </Badge>
                 )}
                 <Button

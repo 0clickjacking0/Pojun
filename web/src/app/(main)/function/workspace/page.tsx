@@ -187,10 +187,10 @@ export default function WorkspacePage() {
         </div>
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" onClick={() => setMkdirOpen(true)}>
-            <FolderPlusIcon /> 新建文件夹
+            <FolderPlusIcon /> {tfNow("ws.i020", "新建文件夹")}
           </Button>
           <Button variant="outline" size="sm" onClick={() => uploadRef.current?.click()}>
-            <UploadIcon /> 上传
+            <UploadIcon /> {tfNow("ws.i022", "上传")}
           </Button>
           <Button
             variant="ghost"
@@ -306,7 +306,7 @@ export default function WorkspacePage() {
                       : tfNow("ws.i017", "二进制文件，不支持在线预览/编辑。")}
                   </p>
                   <Button variant="outline" onClick={() => api.workspaceDownload(edit.file.path)}>
-                    <DownloadIcon /> 下载文件
+                    <DownloadIcon /> {tfNow("ws.i023", "下载文件")}
                   </Button>
                 </div>
               ) : (
@@ -325,7 +325,7 @@ export default function WorkspacePage() {
                     </span>
                     <div className="flex gap-2">
                       <Button variant="outline" onClick={() => api.workspaceDownload(edit.file.path)}>
-                        <DownloadIcon /> 下载
+                        <DownloadIcon /> {tfNow("findings.i040", "下载")}
                       </Button>
                       <Button onClick={saveFile} disabled={!edit.dirty || edit.saving}>
                         <SaveIcon /> {edit.saving ? tfNow("common.saving", "保存中…") : tfNow("common.save", "保存")}
@@ -354,10 +354,10 @@ export default function WorkspacePage() {
           />
           <DialogFooter>
             <Button variant="outline" onClick={() => setMkdirOpen(false)}>
-              取消
+              {tfNow("common.cancel", "取消")}
             </Button>
             <Button onClick={doMkdir} disabled={!mkdirName.trim()}>
-              创建
+              {tfNow("tasks.i503", "创建")}
             </Button>
           </DialogFooter>
         </DialogContent>

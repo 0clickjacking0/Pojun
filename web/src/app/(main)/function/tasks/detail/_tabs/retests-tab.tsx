@@ -145,9 +145,9 @@ export function RetestsTab({ taskId }: { taskId: string }) {
       {error ? (
         <Alert variant="destructive">
           <AlertDescription>
-            加载任务漏洞失败：{error}
+            {tfNow("tasks.i681", "加载任务漏洞失败：")}{error}
             <Button variant="outline" size="sm" onClick={refresh}>
-              重试
+              {tfNow("common.retry", "重试")}
             </Button>
           </AlertDescription>
         </Alert>
@@ -159,12 +159,12 @@ export function RetestsTab({ taskId }: { taskId: string }) {
             {batchRunning ? (
               <span className="flex items-center gap-2">
                 <Loader2Icon className="size-4 animate-spin" />
-                批量复测进行中：{batchDone}/{batchTotal}（critical/high，串行执行）
+                {tfNow("tasks.i682", "批量复测进行中：")}{batchDone}/{batchTotal}{tfNow("tasks.i683", "（critical/high，串行执行）")}
               </span>
             ) : (
               <span className="text-muted-foreground">
-                待复测（critical/high 且无进行中复测）：
-                <span className="text-foreground font-medium">{candidates}</span> 条
+                {tfNow("tasks.i684", "待复测（critical/high 且无进行中复测）：")}
+                <span className="text-foreground font-medium">{candidates}</span> {tfNow("traffic.totalUnit", "条")}
               </span>
             )}
           </div>
@@ -172,12 +172,12 @@ export function RetestsTab({ taskId }: { taskId: string }) {
             {batchRunning ? (
               <Button variant="outline" size="sm" onClick={() => (cancelBatch.current = true)}>
                 <SquareIcon data-icon="inline-start" />
-                停止排队
+                {tfNow("tasks.i685", "停止排队")}
               </Button>
             ) : (
               <Button size="sm" disabled={candidates === 0} onClick={() => void runBatch()}>
                 <PlayIcon data-icon="inline-start" />
-                批量复测
+                {tfNow("tasks.i686", "批量复测")}
               </Button>
             )}
           </div>
@@ -186,7 +186,7 @@ export function RetestsTab({ taskId }: { taskId: string }) {
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(16rem,22rem)_minmax(0,1fr)]">
         <Card className="min-w-0">
           <CardHeader>
-            <CardTitle>选择漏洞{data ? ` · ${data.total}` : ""}</CardTitle>
+            <CardTitle>{tfNow("tasks.i687", "选择漏洞")}{data ? ` · ${data.total}` : ""}</CardTitle>
             <CardDescription>{tfNow("tasks.i249", "查看本任务漏洞的复测记录，或发起新的复测。")}</CardDescription>
           </CardHeader>
           <CardContent className="flex max-h-[32rem] flex-col overflow-y-auto">
@@ -239,7 +239,7 @@ export function RetestsTab({ taskId }: { taskId: string }) {
                 <ChevronLeftIcon />
               </Button>
               <span className="text-muted-foreground text-xs">
-                第 {page} / {Math.ceil(data.total / PAGE_SIZE)} 页
+                {tfNow("sync.i049", "第 {page} / {total} 页", { page, total: Math.ceil(data.total / PAGE_SIZE) })}
               </span>
               <Button
                 variant="outline"
@@ -260,7 +260,7 @@ export function RetestsTab({ taskId }: { taskId: string }) {
                 <h2 className="min-w-0 flex-1 break-words font-medium">{findingLabel(selected)}</h2>
                 <Button asChild variant="ghost" size="sm">
                   <Link href={findingDetailHref(selected.finding_id || selected.id, taskId, "retests")}>
-                    漏洞详情 <ArrowUpRightIcon data-icon="inline-end" />
+                    {tfNow("tasks.i688", "漏洞详情")} <ArrowUpRightIcon data-icon="inline-end" />
                   </Link>
                 </Button>
               </div>

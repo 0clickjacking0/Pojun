@@ -101,14 +101,14 @@ export function FindingRetestPanel({
               title={tfNow("findings.retestingTitle", "查看正在进行的复测会话")}
             >
               <Spinner data-icon="inline-start" aria-hidden="true" />
-              复测中
+              {tfNow("findings.retesting", "复测中")}
             </Link>
           </Button>
         ) : null}
         {!running && !readOnly ? (
           <Button size="sm" onClick={() => setOpen(true)} disabled={items === null || !!error}>
             <RotateCcwIcon data-icon="inline-start" />
-            发起复测
+            {tfNow("shell.i258", "发起复测")}
           </Button>
         ) : null}
       </CardHeader>
@@ -116,9 +116,9 @@ export function FindingRetestPanel({
         {error ? (
           <Alert variant="destructive">
             <AlertDescription>
-              加载复测记录失败：{error}
+              {tfNow("shell.i259", "加载复测记录失败：")}{error}
               <Button variant="outline" size="sm" onClick={() => void load()}>
-                重试
+                {tfNow("common.retry", "重试")}
               </Button>
             </AlertDescription>
           </Alert>
@@ -164,7 +164,7 @@ export function FindingRetestPanel({
                 ) : null}
                 {item.notes ? (
                   <p className="whitespace-pre-wrap break-words text-muted-foreground text-xs">
-                    补充说明：{item.notes}
+                    {tfNow("shell.i260", "补充说明：")}{item.notes}
                   </p>
                 ) : null}
                 {item.status === "completed" && item.evidence ? (

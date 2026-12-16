@@ -743,14 +743,12 @@ export default function SystemSettingsPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
                   <RadioTowerIcon className="size-4" />
-                  流量捕获
+                  {tfNow("dashboard.trafficCapture", "流量捕获")}
                 </CardTitle>
                 <CardDescription>
-                  三段式：<b>{tfNow("settings.i218", "完全关闭")}</b>
+                  {tfNow("settings.i339", "三段式：")}<b>{tfNow("settings.i218", "完全关闭")}</b>
                   {tfNow("settings.i219", "（默认）不记录、不注入代理；")}
-                  <b>{tfNow("settings.i220", "仅证据相关")}</b>正常抓取，但只长期保留已绑定到
-                  漏洞/证据的流量，其余按短窗口自动清理；<b>{tfNow("settings.i221", "全量保存")}</b>按“系统维护 →
-                  流量保留”的天数保存。 切换后即时重建 Agent 生效。
+                  <b>{tfNow("settings.i220", "仅证据相关")}</b>{tfNow("settings.i340", "正常抓取，但只长期保留已绑定到漏洞/证据的流量，其余按短窗口自动清理；")}<b>{tfNow("settings.i221", "全量保存")}</b>{tfNow("settings.i341", "按“系统维护 →流量保留”的天数保存。 切换后即时重建 Agent 生效。")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex flex-wrap items-center justify-between gap-4">
@@ -781,14 +779,13 @@ export default function SystemSettingsPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
                   <RadioTowerIcon className="size-4" />
-                  Agent 自动绑定流量
+                  {tfNow("settings.i342", "Agent 自动绑定流量")}
                 </CardTitle>
                 <CardDescription id="agent-traffic-binding-description">
-                  默认关闭。开启后，漏洞入库时触发的报告 Agent 会核对已有 HTTP 请求/响应，关联对应流量后再编写报告。
+                  {tfNow("settings.i343", "默认关闭。开启后，漏洞入库时触发的报告 Agent 会核对已有 HTTP 请求/响应，关联对应流量后再编写报告。")}
                   <b>{tfNow("settings.i225", "查阅数据包及额外的工具调用会增加 Token 消耗。")}</b>
                   <br />
-                  TCP、未抓包或没有匹配流量时仍可正常上报。此开关不影响流量捕获、人工绑定及已保存证据的查看。 对下一轮
-                  Agent 生效；关闭后会立即拒绝新的自动绑定。
+                  {tfNow("settings.i344", "TCP、未抓包或没有匹配流量时仍可正常上报。此开关不影响流量捕获、人工绑定及已保存证据的查看。 对下一轮Agent 生效；关闭后会立即拒绝新的自动绑定。")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex items-center justify-between gap-4">
@@ -810,30 +807,26 @@ export default function SystemSettingsPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
                   <RadioTowerIcon className="size-4" />
-                  全局代理
+                  {tfNow("shell.egress.global", "全局代理")}
                 </CardTitle>
                 <CardDescription>
-                  所有 Agent 的<b>{tfNow("settings.i228", "目标流量")}</b>
+                  {tfNow("settings.i345", "所有 Agent 的")}<b>{tfNow("settings.i228", "目标流量")}</b>
                   {tfNow("settings.i229", "经此代理出网（隐藏源 IP / 走跳板）。支持")} <b>http / https / socks5</b>
-                  ，可带 <code>user:pass</code> 认证。留空=直连。
+                  {tfNow("settings.i346", "，可带")} <code>user:pass</code> {tfNow("settings.i347", "认证。留空=直连。")}
                   <br />
-                  开启<b>{tfNow("ov.capture", "流量捕获")}</b>
+                  {tfNow("common.on", "开启")}<b>{tfNow("ov.capture", "流量捕获")}</b>
                   {tfNow("settings.i230", "时，它作为记录代理的")}
-                  <b>{tfNow("settings.i231", "上游")}</b>（流量仍全量落库，再经此代理出网）；关闭捕获时，直接注入 Agent
-                  的 bash / WebFetch 出网。与网络搜索代理、LLM 代理相互独立。
-                  检查和下载程序更新优先使用宿主环境中的「装机代理」，未配置时才使用全局代理。
+                  <b>{tfNow("settings.i231", "上游")}</b>{tfNow("settings.i348", "（流量仍全量落库，再经此代理出网）；关闭捕获时，直接注入 Agent的 bash / WebFetch 出网。与网络搜索代理、LLM 代理相互独立。检查和下载程序更新优先使用宿主环境中的「装机代理」，未配置时才使用全局代理。")}
                   <br />
                   <b>{tfNow("tasks.i035", "提示")}</b>
                   {tfNow("settings.i232", "：socks5 在")}
                   <b>{tfNow("settings.i233", "关闭捕获")}</b>
-                  {tfNow("settings.i234", "时依赖各命令行工具对")} <code>ALL_PROXY</code> 的支持（curl
-                  可用，部分工具可能忽略）； 若主要用 socks5，建议开启流量捕获——此路径由 MITM
-                  亲自拨号，工具无感知、稳定生效。
+                  {tfNow("settings.i234", "时依赖各命令行工具对")} <code>ALL_PROXY</code> {tfNow("settings.i349", "的支持（curl可用，部分工具可能忽略）； 若主要用 socks5，建议开启流量捕获——此路径由 MITM亲自拨号，工具无感知、稳定生效。")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex flex-col gap-2">
                 <Label htmlFor="global-proxy" className="font-normal text-muted-foreground text-sm">
-                  代理地址
+                  {tfNow("settings.i350", "代理地址")}
                 </Label>
                 <div className="flex items-center gap-2">
                   <Input
@@ -848,7 +841,7 @@ export default function SystemSettingsPage() {
                     onChange={(e) => setGlobalProxyInput(e.target.value)}
                   />
                   <Button type="button" onClick={saveGlobalProxy} disabled={!loaded || savingGlobalProxy}>
-                    保存
+                    {tfNow("common.save", "保存")}
                   </Button>
                 </div>
                 <p className="text-muted-foreground text-xs">
@@ -857,7 +850,7 @@ export default function SystemSettingsPage() {
                     : tfNow("settings.i237", "未配置 · 目标流量直连出网")}
                   {globalProxyInput.trim() !== savedGlobalProxy.trim() && (
                     <span className="ml-2 rounded bg-amber-500/15 px-1.5 py-0.5 text-amber-600 dark:text-amber-400">
-                      有未保存的更改 · 保存后生效
+                      {tfNow("settings.i351", "有未保存的更改 · 保存后生效")}
                     </span>
                   )}
                 </p>
@@ -868,12 +861,11 @@ export default function SystemSettingsPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-base">
                     <DatabaseIcon className="size-4" />
-                    留存治理
+                    {tfNow("settings.i352", "留存治理")}
                   </CardTitle>
                   <CardDescription>
-                    证据模式只清理<b>{tfNow("settings.i238", "未绑定证据")}</b>
-                    的流量；绑定到漏洞/证据的记录始终保留。LLM 审计按天数/行数上限分批清理，
-                    0=关闭。策略由后台巡检执行（每 6 小时），保存后不会立即删除。
+                    {tfNow("settings.i353", "证据模式只清理")}<b>{tfNow("settings.i238", "未绑定证据")}</b>
+                    {tfNow("settings.i354", "的流量；绑定到漏洞/证据的记录始终保留。LLM 审计按天数/行数上限分批清理，0=关闭。策略由后台巡检执行（每 6 小时），保存后不会立即删除。")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-3">
@@ -958,13 +950,11 @@ export default function SystemSettingsPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-base">
                     <ShieldCheckIcon className="size-4" />
-                    Agent 范围申请自动审批
+                    {tfNow("settings.i355", "Agent 范围申请自动审批")}
                   </CardTitle>
                   <CardDescription>
-                    Agent 用 add_task_scope 申请扩大授权范围时的批准口径。危险范围校验始终生效：
-                    公共后缀、过宽网段（0.0.0.0/0 等）、疑似任务目标拼写变体的申请一律拒绝； Agent 可用
-                    remove_task_scope 撤回<b>{tfNow("settings.i244", "自己添加")}</b>
-                    的范围，运营者/导入/系统自动行受保护。
+                    {tfNow("settings.i356", "Agent 用 add_task_scope 申请扩大授权范围时的批准口径。危险范围校验始终生效：公共后缀、过宽网段（0.0.0.0/0 等）、疑似任务目标拼写变体的申请一律拒绝； Agent 可用remove_task_scope 撤回")}<b>{tfNow("settings.i244", "自己添加")}</b>
+                    {tfNow("settings.i357", "的范围，运营者/导入/系统自动行受保护。")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-3">
@@ -1013,13 +1003,13 @@ export default function SystemSettingsPage() {
                     ))}
                   </div>
                   <p className="text-muted-foreground text-xs">
-                    当前口径：
+                    {tfNow("settings.i358", "当前口径：")}
                     {scopeAutoApprove === "all"
                       ? tfNow("settings.i251", "Agent 自主审批")
                       : scopeAutoApprove === "covered"
                         ? tfNow("settings.i252", "命中归属才批准")
                         : tfNow("settings.i253", "人工审批")}
-                    。 策略调宽后会自动把存量 pending 按新口径收口一次。
+                    {tfNow("settings.i359", "。 策略调宽后会自动把存量 pending 按新口径收口一次。")}
                   </p>
                 </CardContent>
               </Card>
@@ -1035,11 +1025,11 @@ export default function SystemSettingsPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
                   <CpuIcon className="size-4" />
-                  工作并发 · Work Agent 数
+                  {tfNow("settings.i360", "工作并发 · Work Agent 数")}
                 </CardTitle>
                 <CardDescription>
-                  每个任务并发运行的工作 agent 数量（默认 3）。数值越大并发探测越多、消耗也越高。修改后
-                  <b>{tfNow("settings.i254", "对之后启动的任务生效")}</b>，正在运行的任务不受影响。
+                  {tfNow("settings.i361", "每个任务并发运行的工作 agent 数量（默认 3）。数值越大并发探测越多、消耗也越高。修改后")}
+                  <b>{tfNow("settings.i254", "对之后启动的任务生效")}</b>{tfNow("settings.i362", "，正在运行的任务不受影响。")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex flex-col gap-3">
@@ -1054,7 +1044,7 @@ export default function SystemSettingsPage() {
                     onChange={(e) => setWorkers(e.target.value)}
                   />
                   <Button onClick={saveWorkers} disabled={!loaded || savingWorkers}>
-                    保存
+                    {tfNow("common.save", "保存")}
                   </Button>
                 </div>
               </CardContent>
@@ -1063,16 +1053,14 @@ export default function SystemSettingsPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
                   <TimerResetIcon className="size-4" />
-                  任务自动收尾
+                  {tfNow("settings.i363", "任务自动收尾")}
                 </CardTitle>
                 <CardDescription>
-                  跑到该结束就结束：<b>{tfNow("settings.i255", "连续 N 轮无新增")}</b>
-                  （facts/findings/已测资产都无增长，且没有在跑意图）、
+                  {tfNow("settings.i364", "跑到该结束就结束：")}<b>{tfNow("settings.i255", "连续 N 轮无新增")}</b>
+                  {tfNow("settings.i365", "（facts/findings/已测资产都无增长，且没有在跑意图）、")}
                   <b>{tfNow("settings.i256", "覆盖率达标")}</b>
                   {tfNow("settings.i257", "（可关闭）、或达到")}
-                  <b>{tfNow("settings.i258", "最大规划轮数")}</b>时自动收尾。planner 判定目标达成
-                  （goal_met）且无在跑意图也会直接结束。收尾统一落 <code>done</code>，原因写入活动流；
-                  暂停/排队中的任务不判定。
+                  <b>{tfNow("settings.i258", "最大规划轮数")}</b>{tfNow("settings.i366", "时自动收尾。planner 判定目标达成（goal_met）且无在跑意图也会直接结束。收尾统一落")} <code>done</code>{tfNow("settings.i367", "，原因写入活动流；暂停/排队中的任务不判定。")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex flex-col gap-4">
@@ -1150,13 +1138,10 @@ export default function SystemSettingsPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
                   <WalletIcon className="size-4" />
-                  任务级预算（token / USD / 墙钟）
+                  {tfNow("settings.i368", "任务级预算（token / USD / 墙钟）")}
                 </CardTitle>
                 <CardDescription>
-                  与意图级预算互补：本预算覆盖整个任务（planner 轮、压缩、报告等所有模型调用）。
-                  达到预警阈值时注入一次收敛提醒；达到 100% 直接收尾（不再跑终局规划轮）， 终态记「未完成」而非
-                  done。三项均为 <b>{tfNow("ntf.i090", "0 = 不限")}</b>；修改后每一轮规划前检查。 USD
-                  按内置参考价估算，部分模型无定价时按 0 计（仅作为下限）。
+                  {tfNow("settings.i369", "与意图级预算互补：本预算覆盖整个任务（planner 轮、压缩、报告等所有模型调用）。达到预警阈值时注入一次收敛提醒；达到 100% 直接收尾（不再跑终局规划轮）， 终态记「未完成」而非done。三项均为")} <b>{tfNow("ntf.i090", "0 = 不限")}</b>{tfNow("settings.i370", "；修改后每一轮规划前检查。 USD按内置参考价估算，部分模型无定价时按 0 计（仅作为下限）。")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex flex-col gap-4">
@@ -1227,22 +1212,21 @@ export default function SystemSettingsPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-base">
                     <ShieldAlertIcon className="size-4" />
-                    操作约束注入
+                    {tfNow("settings.i371", "操作约束注入")}
                   </CardTitle>
                   <CardDescription>
-                    开启后，把每个任务的<b>{tfNow("ov.constraintsTitle", "操作约束")}</b>
-                    （在任务总览「操作约束」里维护的 allow/deny 条目）拼进对应 Agent
-                    的系统提示，用来框定探索边界（如「仅测当前端口」「禁止爆破」）。
+                    {tfNow("settings.i372", "开启后，把每个任务的")}<b>{tfNow("ov.constraintsTitle", "操作约束")}</b>
+                    {tfNow("settings.i373", "（在任务总览「操作约束」里维护的 allow/deny 条目）拼进对应 Agent的系统提示，用来框定探索边界（如「仅测当前端口」「禁止爆破」）。")}
                     <br />
-                    可分别控制注入到 <b>{tfNow("settings.i269", "规划者（planner）")}</b>
+                    {tfNow("settings.i374", "可分别控制注入到")} <b>{tfNow("settings.i269", "规划者（planner）")}</b>
                     {tfNow("settings.i032", "与")} <b>{tfNow("settings.i270", "执行者（worker）")}</b>
-                    ；默认都开。切换即时生效（下一轮读取），无需重建 Agent。关闭后该 Agent 不再看到约束。
+                    {tfNow("settings.i375", "；默认都开。切换即时生效（下一轮读取），无需重建 Agent。关闭后该 Agent 不再看到约束。")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-4">
                   <div className="flex items-center justify-between gap-4">
                     <Label htmlFor="inject-planner" className="font-normal text-muted-foreground text-sm">
-                      注入规划者（planner）
+                      {tfNow("settings.i376", "注入规划者（planner）")}
                       {injectPlanner ? tfNow("settings.i271", " · 已开启") : tfNow("settings.i272", " · 已关闭")}
                     </Label>
                     <Switch
@@ -1254,7 +1238,7 @@ export default function SystemSettingsPage() {
                   </div>
                   <div className="flex items-center justify-between gap-4">
                     <Label htmlFor="inject-worker" className="font-normal text-muted-foreground text-sm">
-                      注入执行者（worker）
+                      {tfNow("settings.i377", "注入执行者（worker）")}
                       {injectWorker ? tfNow("settings.i271", " · 已开启") : tfNow("settings.i272", " · 已关闭")}
                     </Label>
                     <Switch
@@ -1272,16 +1256,13 @@ export default function SystemSettingsPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-base">
                     <GaugeIcon className="size-4" />
-                    意图级软预算与重复调用拦截
+                    {tfNow("settings.i378", "意图级软预算与重复调用拦截")}
                   </CardTitle>
                   <CardDescription>
-                    单条意图累计 token 到预算后，系统向运行中的 worker 注入一条
-                    <b>{tfNow("settings.i273", "收尾提醒")}</b>：
-                    停止扩大探索、把已有结论写回后结束（软提醒，不杀进程；任务超时与自动收尾仍是最终兜底）。 默认 300
-                    万——任务 5 实测单意图均值 ≈300 万，超出的意图通常是空转。
+                    {tfNow("settings.i379", "单条意图累计 token 到预算后，系统向运行中的 worker 注入一条")}
+                    <b>{tfNow("settings.i273", "收尾提醒")}</b>{tfNow("settings.i380", "：停止扩大探索、把已有结论写回后结束（软提醒，不杀进程；任务超时与自动收尾仍是最终兜底）。 默认 300万——任务 5 实测单意图均值 ≈300 万，超出的意图通常是空转。")}
                     <br />
-                    重复调用拦截随此开关联动：同一工具+完全相同入参连续 3 次会被拦下并回喂纠正提示 （同一串最多拦 2
-                    次，之后放行兜底，不会卡死）。修改后<b>{tfNow("settings.i274", "对之后启动的意图生效")}</b>。
+                    {tfNow("settings.i381", "重复调用拦截随此开关联动：同一工具+完全相同入参连续 3 次会被拦下并回喂纠正提示 （同一串最多拦 2次，之后放行兜底，不会卡死）。修改后")}<b>{tfNow("settings.i274", "对之后启动的意图生效")}</b>。
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-4">
@@ -1358,26 +1339,22 @@ export default function SystemSettingsPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-base">
                     <CpuIcon className="size-4" />
-                    上下文压缩参数
+                    {tfNow("settings.i382", "上下文压缩参数")}
                   </CardTitle>
                   <CardDescription>
-                    冷节点压缩（把已完成的探索结论压成摘要）是<b>{tfNow("settings.i282", "后台")}</b>跑的，不阻塞 agent
-                    干活， 等久一点只影响摘要晚点落地。
+                    {tfNow("settings.i383", "冷节点压缩（把已完成的探索结论压成摘要）是")}<b>{tfNow("settings.i282", "后台")}</b>{tfNow("settings.i384", "跑的，不阻塞 agent干活， 等久一点只影响摘要晚点落地。")}
                     <br />
-                    <b>{tfNow("settings.i283", "输出预算")}</b>是「思考 + 正文」共用的额度：思考型模型（强制 adaptive
-                    thinking 的那些）的思考长度随这个额度线性膨胀，额度给小了它会一直想、正文一个字都吐不出来 —— 实测
-                    1500 / 2048 / 4096 / 8192 全部得到空正文。默认 65536。
+                    <b>{tfNow("settings.i283", "输出预算")}</b>{tfNow("settings.i385", "是「思考 + 正文」共用的额度：思考型模型（强制 adaptivethinking 的那些）的思考长度随这个额度线性膨胀，额度给小了它会一直想、正文一个字都吐不出来 —— 实测1500 / 2048 / 4096 / 8192 全部得到空正文。默认 65536。")}
                     <br />
-                    <b>{tfNow("settings.i284", "单块节点数上限")}</b>决定一次请求里塞多少个节点：实测 9 个节点 3
-                    块里仍有 1 块失败， 6 个节点能稳定收尾。所以超大连通块必须切分。默认 6。
+                    <b>{tfNow("settings.i284", "单块节点数上限")}</b>{tfNow("settings.i386", "决定一次请求里塞多少个节点：实测 9 个节点 3块里仍有 1 块失败， 6 个节点能稳定收尾。所以超大连通块必须切分。默认 6。")}
                     <br />
-                    两项填 0 即使用默认值。修改后<b>{tfNow("settings.i254", "对之后启动的任务生效")}</b>。
+                    {tfNow("settings.i387", "两项填 0 即使用默认值。修改后")}<b>{tfNow("settings.i254", "对之后启动的任务生效")}</b>。
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <Label htmlFor="compaction-tokens" className="w-40 shrink-0 text-sm">
-                      输出预算 (token)
+                      {tfNow("settings.i388", "输出预算 (token)")}
                     </Label>
                     <Input
                       id="compaction-tokens"
@@ -1391,7 +1368,7 @@ export default function SystemSettingsPage() {
                       onChange={(e) => setCompactionTokens(e.target.value)}
                     />
                     <Label htmlFor="compaction-timeout" className="w-40 shrink-0 text-sm">
-                      单次超时 (秒)
+                      {tfNow("settings.i389", "单次超时 (秒)")}
                     </Label>
                     <Input
                       id="compaction-timeout"
@@ -1405,7 +1382,7 @@ export default function SystemSettingsPage() {
                       onChange={(e) => setCompactionTimeout(e.target.value)}
                     />
                     <Label htmlFor="compaction-members" className="w-40 shrink-0 text-sm">
-                      单块节点数上限
+                      {tfNow("settings.i284", "单块节点数上限")}
                     </Label>
                     <Input
                       id="compaction-members"
@@ -1418,14 +1395,14 @@ export default function SystemSettingsPage() {
                       onChange={(e) => setCompactionMembers(e.target.value)}
                     />
                     <Button onClick={saveCompaction} disabled={!loaded || savingCompaction}>
-                      保存
+                      {tfNow("common.save", "保存")}
                     </Button>
                   </div>
                   {/* B10:压缩器模型。规划器跑贵模型时，把机械的冷节点压缩钉在便宜模型上省钱;
                 一次一发的设计让压缩对速度远比对话敏感，低价高速模型反而是更搭的选型。 */}
                   <div className="flex flex-wrap items-center gap-2">
                     <Label htmlFor="compactor-profile" className="w-40 text-sm">
-                      压缩器模型
+                      {tfNow("settings.i390", "压缩器模型")}
                     </Label>
                     <Select value={compactorProfile} onValueChange={saveCompactorProfile}>
                       <SelectTrigger id="compactor-profile" className="w-72">
@@ -1441,8 +1418,7 @@ export default function SystemSettingsPage() {
                       </SelectContent>
                     </Select>
                     <span className="text-muted-foreground text-xs">
-                      冷节点压缩是后台的一次性调用，适合钉在低价模型上省钱。钉住的配置被删/无 Key
-                      时自动落回跟随规划器；额度耗尽按绑定语义直接失败（换配置或改回「跟随规划器」）。
+                      {tfNow("settings.i391", "冷节点压缩是后台的一次性调用，适合钉在低价模型上省钱。钉住的配置被删/无 Key时自动落回跟随规划器；额度耗尽按绑定语义直接失败（换配置或改回「跟随规划器」）。")}
                     </span>
                   </div>
                 </CardContent>
@@ -1453,22 +1429,18 @@ export default function SystemSettingsPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-base">
                     <FlaskConicalIcon className="size-4" />
-                    实验功能
+                    {tfNow("settings.i392", "实验功能")}
                   </CardTitle>
                   <CardDescription>
-                    尚在验证中的机制，默认关闭。可能改变 Agent 行为或影响稳定性，请在了解影响后启用。
+                    {tfNow("settings.i393", "尚在验证中的机制，默认关闭。可能改变 Agent 行为或影响稳定性，请在了解影响后启用。")}
                     <br />
-                    <b>{tfNow("settings.i289", "noa 上下文压缩")}</b>：由模型主动压缩长对话历史（norma
-                    v0.4.0）。开启后平台接入的四类 Agent（
-                    <b>{tfNow("settings.i290", "规划者 / 执行者 / 主 Agent / 对话")}</b>）改用 noa
-                    接管上下文，取代内置压缩，
-                    压缩原文会归档到任务工作目录下便于回溯。切换即时生效（对之后启动的运行生效），无需重建 Agent；
-                    关闭后立即恢复内置压缩。
+                    <b>{tfNow("settings.i289", "noa 上下文压缩")}</b>{tfNow("settings.i394", "：由模型主动压缩长对话历史（normav0.4.0）。开启后平台接入的四类 Agent（")}
+                    <b>{tfNow("settings.i290", "规划者 / 执行者 / 主 Agent / 对话")}</b>{tfNow("settings.i395", "）改用 noa接管上下文，取代内置压缩，压缩原文会归档到任务工作目录下便于回溯。切换即时生效（对之后启动的运行生效），无需重建 Agent；关闭后立即恢复内置压缩。")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="flex items-center justify-between gap-4">
                   <Label htmlFor="noa-compaction" className="font-normal text-muted-foreground text-sm">
-                    noa 上下文压缩
+                    {tfNow("settings.i289", "noa 上下文压缩")}
                     {noaCompaction ? tfNow("settings.i271", " · 已开启") : tfNow("settings.i272", " · 已关闭")}
                   </Label>
                   <Switch
@@ -1563,17 +1535,15 @@ export default function SystemSettingsPage() {
                 {webSearch && backend === "deepseek" && (
                   <div className="flex flex-col gap-3 rounded-md border border-border/60 bg-muted/30 p-3">
                     <p className="text-muted-foreground text-xs leading-relaxed">
-                      走 <b>{tfNow("settings.i307", "DeepSeek 原生搜索接口")}</b>（<code>POST /v1/tools/search</code>
-                      ）：按成功请求计费 （每 1000 次 5 元），<b>{tfNow("settings.i308", "不消耗模型调用")}</b>
+                      {tfNow("settings.i396", "走")} <b>{tfNow("settings.i307", "DeepSeek 原生搜索接口")}</b>（<code>POST /v1/tools/search</code>
+                      {tfNow("settings.i397", "）：按成功请求计费 （每 1000 次 5 元），")}<b>{tfNow("settings.i308", "不消耗模型调用")}</b>
                       {tfNow("settings.i309", "；query 原样下发，")}
                       <code>site:</code>/<code>lang:</code>/<code>after:</code>{" "}
-                      等官方搜索语法全部可用；摘要为节选，正文仍由 WebFetch 抓取。 优先使用下面独立保存的凭据，未配置
-                      Key 时回退<b>{tfNow("settings.i310", "激活的 LLM 配置")}</b>（仅限官方 https 端点）。 官方域名强制
-                      https；第三方中转/内网网关允许 http（自行确认安全）。
+                      {tfNow("settings.i398", "等官方搜索语法全部可用；摘要为节选，正文仍由 WebFetch 抓取。 优先使用下面独立保存的凭据，未配置Key 时回退")}<b>{tfNow("settings.i310", "激活的 LLM 配置")}</b>{tfNow("settings.i399", "（仅限官方 https 端点）。 官方域名强制https；第三方中转/内网网关允许 http（自行确认安全）。")}
                     </p>
                     <div className="flex flex-col gap-1">
                       <Label htmlFor="ds-base-url" className="font-normal text-muted-foreground text-sm">
-                        Base URL（留空 = https://api.deepseek.com；根地址 / /v1 / 完整端点均可）
+                        {tfNow("settings.i400", "Base URL（留空 = https://api.deepseek.com；根地址 / /v1 / 完整端点均可）")}
                       </Label>
                       <Input
                         id="ds-base-url"
@@ -1584,7 +1554,7 @@ export default function SystemSettingsPage() {
                         onChange={(e) => setDsBaseUrl(e.target.value)}
                       />
                       <p className="text-muted-foreground text-xs">
-                        实际请求：<code className="font-mono">{dsEndpointPreview}</code>
+                        {tfNow("settings.i401", "实际请求：")}<code className="font-mono">{dsEndpointPreview}</code>
                       </p>
                     </div>
                     <div className="flex flex-col gap-1">
@@ -1609,11 +1579,11 @@ export default function SystemSettingsPage() {
                           onChange={(e) => setDsKeyInput(e.target.value)}
                         />
                         <Button type="button" onClick={saveDsCreds} disabled={!loaded || saving}>
-                          保存
+                          {tfNow("common.save", "保存")}
                         </Button>
                       </div>
                       <p className="text-muted-foreground text-xs">
-                        未配置 Key 且激活的 LLM 配置不是 DeepSeek 官方 https 端点时，web_search 工具不会注入。
+                        {tfNow("settings.i402", "未配置 Key 且激活的 LLM 配置不是 DeepSeek 官方 https 端点时，web_search 工具不会注入。")}
                       </p>
                     </div>
                   </div>
@@ -1646,16 +1616,16 @@ export default function SystemSettingsPage() {
                         onClick={saveBraveKey}
                         disabled={!loaded || savingKey || braveKeyInput.trim() === ""}
                       >
-                        保存
+                        {tfNow("common.save", "保存")}
                       </Button>
                     </div>
                     {braveNeedsKey && (
                       <p className="text-warning text-xs">
-                        已选择 Brave 但尚未配置 Key —— 在保存 Key 之前，搜索工具不会启用。
+                        {tfNow("settings.i403", "已选择 Brave 但尚未配置 Key —— 在保存 Key 之前，搜索工具不会启用。")}
                       </p>
                     )}
                     <p className="text-muted-foreground text-xs">
-                      免费版额度约 2,000 次/月。前往 https://brave.com/search/api/ 获取 Key。
+                      {tfNow("settings.i404", "免费版额度约 2,000 次/月。前往 https://brave.com/search/api/ 获取 Key。")}
                     </p>
                   </div>
                 )}
@@ -1687,22 +1657,22 @@ export default function SystemSettingsPage() {
                         onClick={saveTavilyKey}
                         disabled={!loaded || savingTavilyKey || tavilyKeyInput.trim() === ""}
                       >
-                        保存
+                        {tfNow("common.save", "保存")}
                       </Button>
                     </div>
                     {webSearch && backend === "tavily" && !tavilyKeySet && (
                       <p className="text-amber-500 text-xs">
-                        已选择 Tavily 但尚未配置 Key —— 在保存 Key 之前，搜索工具不会启用。
+                        {tfNow("settings.i405", "已选择 Tavily 但尚未配置 Key —— 在保存 Key 之前，搜索工具不会启用。")}
                       </p>
                     )}
-                    <p className="text-muted-foreground text-xs">前往 https://tavily.com 注册并获取 API Key。</p>
+                    <p className="text-muted-foreground text-xs">{tfNow("settings.i406", "前往 https://tavily.com 注册并获取 API Key。")}</p>
                   </div>
                 )}
 
                 {webSearch && (
                   <div className="flex flex-col gap-2">
                     <Label htmlFor="ws-proxy" className="font-normal text-muted-foreground text-sm">
-                      出口代理（可选）
+                      {tfNow("settings.i407", "出口代理（可选）")}
                     </Label>
                     <div className="flex items-center gap-2">
                       <Input
@@ -1714,12 +1684,11 @@ export default function SystemSettingsPage() {
                         onChange={(e) => setProxyInput(e.target.value)}
                       />
                       <Button type="button" onClick={saveProxy} disabled={!loaded || savingProxy}>
-                        保存
+                        {tfNow("common.save", "保存")}
                       </Button>
                     </div>
                     <p className="text-muted-foreground text-xs">
-                      独立出口代理，仅用于访问搜索端点（VPN/SOCKS 等）。与记录流量的 MITM
-                      代理无关；网络不通时经此代理访问。
+                      {tfNow("settings.i408", "独立出口代理，仅用于访问搜索端点（VPN/SOCKS 等）。与记录流量的 MITM代理无关；网络不通时经此代理访问。")}
                     </p>
                   </div>
                 )}
@@ -1727,7 +1696,7 @@ export default function SystemSettingsPage() {
                 {webSearch && (
                   <div className="flex items-center justify-between gap-4 border-t pt-4">
                     <p className="text-muted-foreground text-xs">
-                      用当前配置（来源 + 代理 + Key）实际搜索一次「test」，验证是否可用。
+                      {tfNow("settings.i409", "用当前配置（来源 + 代理 + Key）实际搜索一次「test」，验证是否可用。")}
                     </p>
                     <Button
                       type="button"
@@ -1746,18 +1715,18 @@ export default function SystemSettingsPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
                   <KeyboardIcon className="size-4" />
-                  会话输入框发送键位
+                  {tfNow("settings.i410", "会话输入框发送键位")}
                 </CardTitle>
                 <CardDescription>
-                  对话页与任务详情的主 Agent 会话输入框共用此设置，选择后立即生效、无需保存。
+                  {tfNow("settings.i411", "对话页与任务详情的主 Agent 会话输入框共用此设置，选择后立即生效、无需保存。")}
                   <br />
-                  该偏好<b>{tfNow("settings.i317", "只存在本浏览器")}</b>
-                  ，不随账号同步，换浏览器或清理站点数据后需重新设置。
+                  {tfNow("settings.i412", "该偏好")}<b>{tfNow("settings.i317", "只存在本浏览器")}</b>
+                  {tfNow("settings.i413", "，不随账号同步，换浏览器或清理站点数据后需重新设置。")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex items-center justify-between gap-4">
                 <Label htmlFor="chat-send-mode" className="font-normal text-muted-foreground text-sm">
-                  发送方式
+                  {tfNow("settings.i414", "发送方式")}
                 </Label>
                 <Select value={sendMode} onValueChange={(v) => setChatSendMode(v as ChatSendMode)}>
                   <SelectTrigger id="chat-send-mode" className="w-72">
@@ -1777,11 +1746,11 @@ export default function SystemSettingsPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
                   <DatabaseIcon className="size-4" />
-                  证据附件限额
+                  {tfNow("settings.i415", "证据附件限额")}
                 </CardTitle>
                 <CardDescription>
-                  每个任务的证据附件件数与总量上限（#45/#50）。留空/0 = 恢复默认（300 件 / 500MB）。长任务触顶后
-                  <code>save_evidence</code> 会失败，可在任务页删除旧附件释放配额，或在这里调高。
+                  {tfNow("settings.i416", "每个任务的证据附件件数与总量上限（#45/#50）。留空/0 = 恢复默认（300 件 / 500MB）。长任务触顶后")}
+                  <code>save_evidence</code> {tfNow("settings.i417", "会失败，可在任务页删除旧附件释放配额，或在这里调高。")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex flex-col gap-2">
@@ -1803,7 +1772,7 @@ export default function SystemSettingsPage() {
                     onChange={(e) => setArtMaxBytes(e.target.value.replace(/[^0-9]/g, ""))}
                   />
                   <Button type="button" onClick={saveArtifactQuota} disabled={!loaded || savingArtifactQuota}>
-                    保存
+                    {tfNow("common.save", "保存")}
                   </Button>
                 </div>
               </CardContent>
@@ -1813,11 +1782,10 @@ export default function SystemSettingsPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-base">
                     <RadioTowerIcon className="size-4" />
-                    自定义脚本 · Python 解释器
+                    {tfNow("settings.i418", "自定义脚本 · Python 解释器")}
                   </CardTitle>
                   <CardDescription>
-                    自定义 <b>script</b> 类型工具用它跑 Python。开机会自动检测（python3 优先）；此处可手填 venv /
-                    特定版本的绝对路径，留空则运行时自动检测。
+                    {tfNow("ag.custom", "自定义")} <b>script</b> {tfNow("settings.i419", "类型工具用它跑 Python。开机会自动检测（python3 优先）；此处可手填 venv /特定版本的绝对路径，留空则运行时自动检测。")}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-3">
@@ -1830,10 +1798,10 @@ export default function SystemSettingsPage() {
                       onChange={(e) => setPyInterp(e.target.value)}
                     />
                     <Button variant="outline" onClick={detectPython} disabled={!loaded || saving}>
-                      重新检测
+                      {tfNow("settings.i420", "重新检测")}
                     </Button>
                     <Button onClick={savePython} disabled={!loaded || saving}>
-                      保存
+                      {tfNow("common.save", "保存")}
                     </Button>
                   </div>
                 </CardContent>
@@ -1850,12 +1818,10 @@ export default function SystemSettingsPage() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
                   <SearchIcon className="size-4" />
-                  诊断与排障
+                  {tfNow("settings.i421", "诊断与排障")}
                 </CardTitle>
                 <CardDescription>
-                  导出诊断包：设置、运行指标、任务/目标/意图、执行轨迹、漏洞/事实、事件时间线、 分层日志（panic
-                  聚合）、流量/代理/LLM 统计与数据完整性自检，打包为一个 zip。
-                  出问题时把这份文件发给开发即可定位，无需登录服务器（不含 LLM/代理凭据、流量与证据正文）。
+                  {tfNow("settings.i422", "导出诊断包：设置、运行指标、任务/目标/意图、执行轨迹、漏洞/事实、事件时间线、 分层日志（panic聚合）、流量/代理/LLM 统计与数据完整性自检，打包为一个 zip。出问题时把这份文件发给开发即可定位，无需登录服务器（不含 LLM/代理凭据、流量与证据正文）。")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex flex-1 flex-col justify-center gap-4">
@@ -1863,7 +1829,7 @@ export default function SystemSettingsPage() {
                   <div className="min-w-0">
                     <div className="text-sm">{tfNow("settings.i321", "包含详细执行轨迹")}</div>
                     <div className="text-muted-foreground text-xs">
-                      带 worker 逐步工具轨迹（参数只保留形状摘要，不含命令/流量正文）与更大日志窗口，体积可达 50MB。
+                      {tfNow("settings.i423", "带 worker 逐步工具轨迹（参数只保留形状摘要，不含命令/流量正文）与更大日志窗口，体积可达 50MB。")}
                     </div>
                   </div>
                   <Switch checked={diagDetail} onCheckedChange={setDiagDetail} disabled={exportingDiag} />

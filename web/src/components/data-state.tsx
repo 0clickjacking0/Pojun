@@ -66,7 +66,7 @@ export function ErrorState({
       {description ? <p className="max-w-lg break-words text-muted-foreground text-xs">{description}</p> : null}
       {onRetry ? (
         <Button size="sm" variant="outline" onClick={onRetry}>
-          <RefreshCwIcon /> 重试
+          <RefreshCwIcon /> {tfNow("common.retry", "重试")}
         </Button>
       ) : null}
     </div>

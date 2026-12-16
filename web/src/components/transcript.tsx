@@ -310,7 +310,7 @@ function InterceptCard({ step, getDetail }: { step: Activity; getDetail: (seq: n
               onClick={() => decide("allowed")}
             >
               <CheckIcon className="h-3 w-3" />
-              允许
+              {tfNow("tasks.i106", "允许")}
             </Button>
             <Button
               size="sm"
@@ -320,7 +320,7 @@ function InterceptCard({ step, getDetail }: { step: Activity; getDetail: (seq: n
               onClick={() => decide("denied")}
             >
               <XIcon className="h-3 w-3" />
-              拒绝
+              {tfNow("assets.reject", "拒绝")}
             </Button>
           </div>
         )}
@@ -818,7 +818,7 @@ export function Transcript({
             <span className="size-1.5 animate-bounce rounded-full bg-blue-500 [animation-delay:-0.15s]" />
             <span className="size-1.5 animate-bounce rounded-full bg-blue-500" />
           </span>
-          实时流式中…
+          {tfNow("shell.i285", "实时流式中…")}
         </div>
       )}
     </div>

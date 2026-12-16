@@ -122,16 +122,15 @@ export function HostFixSheet({
       <SheetContent side="right" className="flex w-full flex-col gap-0 p-0 sm:max-w-xl">
         <SheetHeader className="border-b px-4 py-3">
           <SheetTitle className="flex items-center gap-2">
-            <WrenchIcon className="size-4" /> AI 环境修复
+            <WrenchIcon className="size-4" /> {tfNow("he.i056", "AI 环境修复")}
           </SheetTitle>
           <SheetDescription>
-            修复助手读取体检结果、分批安装缺失工具并确认结果；manual
-            类工具会给手工命令。安装走宿主助手（root），只装体检清单内的工具。
+            {tfNow("he.i057", "修复助手读取体检结果、分批安装缺失工具并确认结果；manual类工具会给手工命令。安装走宿主助手（root），只装体检清单内的工具。")}
           </SheetDescription>
         </SheetHeader>
 
         <div className="flex flex-wrap items-center gap-2 border-b px-4 py-2 text-xs">
-          <Badge variant="outline">缺失可自动安装 {missingCount} 项</Badge>
+          <Badge variant="outline">{tfNow("he.i058", "缺失可自动安装")} {missingCount} {tfNow("common.items", "项")}</Badge>
           {state?.busy && <Badge variant="secondary">{tfNow("he.i003", "正在处理上一条…")}</Badge>}
         </div>
 
@@ -139,7 +138,7 @@ export function HostFixSheet({
           <div className="flex flex-col gap-2 px-4 py-3">
             {loading && (
               <div className="flex items-center gap-2 text-muted-foreground text-xs">
-                <Spinner /> 正在打开修复会话…
+                <Spinner /> {tfNow("he.i059", "正在打开修复会话…")}
               </div>
             )}
             {items.map((it) => (
@@ -160,7 +159,7 @@ export function HostFixSheet({
             ))}
             {running && (
               <div className="flex items-center gap-2 text-muted-foreground text-xs">
-                <Loader2Icon className="size-3 animate-spin" /> 修复助手正在处理…
+                <Loader2Icon className="size-3 animate-spin" /> {tfNow("he.i060", "修复助手正在处理…")}
               </div>
             )}
           </div>
@@ -186,7 +185,7 @@ export function HostFixSheet({
             </span>
             <Button size="sm" onClick={() => void send()} disabled={!text.trim() || sending || !convId}>
               {sending ? <Spinner data-icon="inline-start" /> : <SendIcon className="size-4" />}
-              发送
+              {tfNow("tasks.i609", "发送")}
             </Button>
           </div>
         </div>

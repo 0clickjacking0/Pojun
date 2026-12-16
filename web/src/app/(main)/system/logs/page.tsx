@@ -216,11 +216,11 @@ export default function LogsPage() {
             {paused ? tfNow("tasks.paused", "已暂停") : tfNow("tasks.control.pause", "暂停")}
           </Button>
           <Button size="sm" variant="outline" className="h-8" onClick={() => setLines([])}>
-            清空
+            {tfNow("traffic.i001", "清空")}
           </Button>
           <span className="ml-auto text-muted-foreground text-xs">
-            {counts.total} 行 · <span className="text-amber-600 dark:text-amber-400">{counts.warn} 警告</span> ·{" "}
-            <span className="text-red-600 dark:text-red-400">{counts.error} 错误</span>
+            {counts.total} {tfNow("logs.i010", "行 ·")} <span className="text-amber-600 dark:text-amber-400">{counts.warn} {tfNow("logs.i011", "警告")}</span> ·{" "}
+            <span className="text-red-600 dark:text-red-400">{counts.error} {tfNow("ntf.i052", "错误")}</span>
           </span>
         </div>
 

@@ -102,7 +102,7 @@ export function FindingTrafficPanel({
       <Card>
         <CardHeader>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <CardTitle>关联流量 {data ? `(${data.bindings.length})` : ""}</CardTitle>
+            <CardTitle>{tfNow("tasks.i465", "关联流量")} {data ? `(${data.bindings.length})` : ""}</CardTitle>
             <div className="flex items-center gap-2">
               <Button variant="outline" size="sm" disabled={!data} onClick={() => setOpen((o) => !o)}>
                 {open ? tfNow("common.collapse", "收起") : tfNow("findings.i091", "查看详细流量")}
@@ -110,7 +110,7 @@ export function FindingTrafficPanel({
               {!readOnly ? (
                 <Button variant="outline" size="sm" disabled={!data || busy} onClick={() => setAdding(true)}>
                   <PlusIcon data-icon="inline-start" />
-                  绑定流量
+                  {tfNow("traffic.i039", "绑定流量")}
                 </Button>
               ) : (
                 <Badge variant="outline">{tfNow("findings.i092", "继承证据 · 只读")}</Badge>
@@ -128,7 +128,7 @@ export function FindingTrafficPanel({
                 <AlertDescription>
                   {error}
                   <Button variant="link" onClick={() => setReload((n) => n + 1)}>
-                    重试
+                    {tfNow("common.retry", "重试")}
                   </Button>
                 </AlertDescription>
               </Alert>
@@ -154,7 +154,7 @@ export function FindingTrafficPanel({
                     <Badge variant="secondary">
                       {b.snapshot.method} · {b.snapshot.status}
                     </Badge>
-                    <span className="text-muted-foreground text-xs">证据 #{b.id}</span>
+                    <span className="text-muted-foreground text-xs">{tfNow("traffic.i072", "证据 #")}{b.id}</span>
                   </div>
                   <Button
                     variant="link"
@@ -170,7 +170,7 @@ export function FindingTrafficPanel({
                     </span>
                     <div className="flex flex-wrap gap-1">
                       <Button variant="outline" size="sm" onClick={() => setPreview(b.id)}>
-                        查看报文
+                        {tfNow("traffic.i073", "查看报文")}
                       </Button>
                       {!readOnly ? (
                         <>
@@ -184,7 +184,7 @@ export function FindingTrafficPanel({
                               setNote(b.note);
                             }}
                           >
-                            编辑说明
+                            {tfNow("traffic.i074", "编辑说明")}
                           </Button>
                           <Button
                             variant="ghost"
@@ -212,7 +212,7 @@ export function FindingTrafficPanel({
                               void mutate(() => api.removeFindingTraffic(findingId, b.id, data.version, contextTask))
                             }
                           >
-                            解除绑定
+                            {tfNow("traffic.i075", "解除绑定")}
                           </Button>
                         </>
                       ) : null}
@@ -278,7 +278,7 @@ export function FindingTrafficPanel({
           </FieldGroup>
           <DialogFooter>
             <Button variant="outline" disabled={busy} onClick={() => setEditing(null)}>
-              取消
+              {tfNow("common.cancel", "取消")}
             </Button>
             <Button
               disabled={busy || !editing || !data}
@@ -289,7 +289,7 @@ export function FindingTrafficPanel({
                   );
               }}
             >
-              保存说明
+              {tfNow("traffic.i076", "保存说明")}
             </Button>
           </DialogFooter>
         </DialogContent>

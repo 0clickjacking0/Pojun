@@ -303,7 +303,7 @@ function CleanupBanner({
               : tfNow("tasks.i357", "有清理作业失败")}
           </span>
           <span className="text-muted-foreground text-xs">
-            任务已从列表移除；流量、LLM 审计与任务文件正在分批清理，可离开本页。
+            {tfNow("tasks.i704", "任务已从列表移除；流量、LLM 审计与任务文件正在分批清理，可离开本页。")}
           </span>
         </div>
         <div className="flex flex-col gap-1.5">
@@ -317,7 +317,7 @@ function CleanupBanner({
               </span>
             </div>
           ))}
-          {active.length > 6 && <span className="text-muted-foreground text-xs">…等 {active.length} 项</span>}
+          {active.length > 6 && <span className="text-muted-foreground text-xs">{tfNow("tasks.i705", "…等")} {active.length} {tfNow("common.items", "项")}</span>}
           {failed.map((job) => (
             <div key={job.id} className="flex flex-wrap items-center gap-2 text-xs">
               <Badge variant="destructive">{cleanupKindLabel(job.kind)}</Badge>
@@ -327,7 +327,7 @@ function CleanupBanner({
               </span>
               <Button size="sm" variant="outline" disabled={retrying} onClick={() => onRetry(job.id)}>
                 {retrying && <Spinner data-icon="inline-start" />}
-                重试
+                {tfNow("common.retry", "重试")}
               </Button>
             </div>
           ))}
@@ -1163,7 +1163,7 @@ export default function TasksPage() {
                   </SelectContent>
                 </Select>
                 <span className="text-muted-foreground text-xs tabular-nums">
-                  {filtered.length}/{tasks.length} 条
+                  {filtered.length}/{tasks.length} {tfNow("traffic.totalUnit", "条")}
                 </span>
                 {selectedIds.size > 0 && (
                   <>
@@ -1496,14 +1496,14 @@ function ConcurrencySettingsDialog() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button size="sm" variant="outline" className="ml-auto" aria-label={tfNow("tasks.i396", "任务并发设置")}>
-          <SlidersHorizontalIcon /> 并发设置
+          <SlidersHorizontalIcon /> {tfNow("tasks.i706", "并发设置")}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{tfNow("tasks.i397", "任务并发限制")}</DialogTitle>
           <DialogDescription>
-            限制同时运行的任务数量。达到上限后，新任务会按创建顺序排队并在空位出现时自动启动。
+            {tfNow("tasks.i707", "限制同时运行的任务数量。达到上限后，新任务会按创建顺序排队并在空位出现时自动启动。")}
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-5 py-2">
@@ -1534,7 +1534,7 @@ function ConcurrencySettingsDialog() {
             <Button variant="outline">{tfNow("common.cancel", "取消")}</Button>
           </DialogClose>
           <Button onClick={save} disabled={loading || saving}>
-            {saving && <Loader2Icon className="animate-spin" />} 保存
+            {saving && <Loader2Icon className="animate-spin" />} {tfNow("common.save", "保存")}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -1667,7 +1667,7 @@ const TaskRow = React.memo(function TaskRow({
               nowsec: fmtDuration(nowSec - (task.last_activity_unix ?? nowSec)),
             })}
           >
-            疑似卡住
+            {tfNow("tasks.i708", "疑似卡住")}
           </span>
         ) : (
           <span className="text-muted-foreground">0</span>
@@ -1703,7 +1703,7 @@ const TaskRow = React.memo(function TaskRow({
       >
         {task.tokens ? (
           <span className="text-muted-foreground">
-            入 <span className="text-foreground">{fmtTokens(task.tokens.input_tokens)}</span>
+            {tfNow("tasks.i256", "入")} <span className="text-foreground">{fmtTokens(task.tokens.input_tokens)}</span>
             {tfNow("tasks.i409", " · 缓 ")}
             <span className="text-foreground">{fmtTokens(task.tokens.cache_read_tokens)}</span>
             {tfNow("tasks.i410", " · 出 ")}
@@ -1800,7 +1800,7 @@ function TaskMobileCard({
       ) : null}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
         <span className="text-muted-foreground">
-          目标{" "}
+          {tfNow("nav.domain.targets", "目标")}{" "}
           <span className="text-foreground tabular-nums">
             {typeof task.goals_total === "number" && task.goals_total > 0
               ? `${task.goals_met}/${task.goals_total}`
@@ -1808,7 +1808,7 @@ function TaskMobileCard({
           </span>
         </span>
         <span className="text-muted-foreground">
-          漏洞{" "}
+          {tfNow("tasks.table.findings", "漏洞")}{" "}
           {findingTotal > 0 && findings ? (
             <span className="font-medium tabular-nums">
               <span className="text-destructive">{findings.critical}</span>/
@@ -1825,7 +1825,7 @@ function TaskMobileCard({
         </span>
         {dur > 0 && (
           <span className="text-muted-foreground">
-            时长 <span className={task.status === "running" ? "text-foreground" : ""}>{fmtDuration(dur)}</span>
+            {tfNow("tasks.i709", "时长")} <span className={task.status === "running" ? "text-foreground" : ""}>{fmtDuration(dur)}</span>
           </span>
         )}
         {task.tokens && (
@@ -1880,10 +1880,9 @@ function TaskRestartAction({ task, onRestart }: { task: Task; onRestart: (id: st
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>重新启动超时任务 #{task.id}？</AlertDialogTitle>
+          <AlertDialogTitle>{tfNow("tasks.i602", "重新启动超时任务 #")}{task.id}？</AlertDialogTitle>
           <AlertDialogDescription className="[overflow-wrap:anywhere]">
-            任务将从超时状态复位为运行中并重新开始探索：超时预算重新计时，残留的进行中意图会被重置为待领。探索图谱、
-            事实、漏洞与资产全部保留，重启原因与旧的超时预算会记入任务描述。
+            {tfNow("tasks.i603", "任务将从超时状态复位为运行中并重新开始探索：超时预算重新计时，残留的进行中意图会被重置为待领。探索图谱、事实、漏洞与资产全部保留，重启原因与旧的超时预算会记入任务描述。")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -1902,7 +1901,7 @@ function TaskRestartAction({ task, onRestart }: { task: Task; onRestart: (id: st
             }}
           >
             {pending && <Spinner data-icon="inline-start" />}
-            确认重启
+            {tfNow("tasks.i604", "确认重启")}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -2120,7 +2119,7 @@ function ArchiveConfirmDialog({
               : tfNow("tasks.i424", "归档 {count} 个任务", { count: count })}
           </AlertDialogTitle>
           <AlertDialogDescription className="[overflow-wrap:anywhere]">
-            归档会停止任务调度，将图谱、LLM 历史、文件以及独占资产和流量压缩到本地冷存储。归档完成后可从“已归档”中还原。
+            {tfNow("tasks.i710", "归档会停止任务调度，将图谱、LLM 历史、文件以及独占资产和流量压缩到本地冷存储。归档完成后可从“已归档”中还原。")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -2139,7 +2138,7 @@ function ArchiveConfirmDialog({
             }}
           >
             {pending && <Spinner data-icon="inline-start" />}
-            确认归档
+            {tfNow("tasks.archiveConfirm", "确认归档")}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -2253,9 +2252,9 @@ function ArchiveDeleteDialog({
       <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>永久删除 {archives.length} 个任务归档？</AlertDialogTitle>
+          <AlertDialogTitle>{tfNow("tasks.i459", "永久删除")} {archives.length} {tfNow("tasks.i711", "个任务归档？")}</AlertDialogTitle>
           <AlertDialogDescription className="[overflow-wrap:anywhere]">
-            将永久删除约 {formatArchiveBytes(bytes)} 的归档包及 {rows.toLocaleString()} 条关联数据快照。此操作不可恢复。
+            {tfNow("tasks.i712", "将永久删除约")} {formatArchiveBytes(bytes)} {tfNow("tasks.i713", "的归档包及")} {rows.toLocaleString()} {tfNow("tasks.i714", "条关联数据快照。此操作不可恢复。")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -2275,7 +2274,7 @@ function ArchiveDeleteDialog({
             }}
           >
             {pending && <Spinner data-icon="inline-start" />}
-            永久删除
+            {tfNow("tasks.i459", "永久删除")}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -2467,14 +2466,14 @@ function TaskArchivesPanel({ onChanged }: { onChanged: () => void }) {
               </SelectGroup>
             </SelectContent>
           </Select>
-          <span className="text-muted-foreground text-xs tabular-nums">{total} 个归档</span>
+          <span className="text-muted-foreground text-xs tabular-nums">{total} {tfNow("tasks.i715", "个归档")}</span>
           {selectedArchives.length > 0 && (
             <>
-              <span className="text-xs tabular-nums">已选 {selectedArchives.length} 个</span>
+              <span className="text-xs tabular-nums">{tfNow("findings.i108", "已选")} {selectedArchives.length} {tfNow("tasks.i716", "个")}</span>
               {restorable.length > 0 && (
                 <Button size="sm" variant="outline" onClick={() => void restoreMany(restorable)}>
                   <Undo2Icon data-icon="inline-start" />
-                  还原 {restorable.length}
+                  {tfNow("tasks.i717", "还原")} {restorable.length}
                 </Button>
               )}
               {deletable.length > 0 && (
@@ -2484,7 +2483,7 @@ function TaskArchivesPanel({ onChanged }: { onChanged: () => void }) {
                   trigger={
                     <Button size="sm" variant="destructive">
                       <Trash2Icon data-icon="inline-start" />
-                      永久删除 {deletable.length}
+                      {tfNow("tasks.i459", "永久删除")} {deletable.length}
                     </Button>
                   }
                 />
@@ -2833,7 +2832,7 @@ function DeleteTaskDialog({
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>确认删除任务 #{task.id}？</AlertDialogTitle>
+          <AlertDialogTitle>{tfNow("tasks.i718", "确认删除任务 #")}{task.id}？</AlertDialogTitle>
           <AlertDialogDescription className="break-words">
             {task.description ? (
               <>
@@ -2846,7 +2845,7 @@ function DeleteTaskDialog({
             ) : (
               tfNow("tasks.i473", "该任务")
             )}
-            的执行记录与探索链路将被永久删除。
+            {tfNow("tasks.i719", "的执行记录与探索链路将被永久删除。")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <DeleteOptionFields idPrefix={task.id} options={options} onOptionsChange={setOptions} disabled={deleting} />
@@ -2899,12 +2898,12 @@ function MoveTasksCategoryDialog({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         <Button size="sm" variant="outline">
-          <FolderInputIcon data-icon="inline-start" /> 修改分类
+          <FolderInputIcon data-icon="inline-start" /> {tfNow("tasks.i720", "修改分类")}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>修改所选 {count} 个任务的分类</DialogTitle>
+          <DialogTitle>{tfNow("tasks.i721", "修改所选")} {count} {tfNow("tasks.i722", "个任务的分类")}</DialogTitle>
           <DialogDescription>
             {tfNow("tasks.i474", "目标分类对所选任务统一生效；选「未分类」会把它们移出当前分类。")}
           </DialogDescription>
@@ -2933,7 +2932,7 @@ function MoveTasksCategoryDialog({
         <DialogFooter>
           <DialogClose asChild>
             <Button variant="outline" disabled={moving}>
-              取消
+              {tfNow("common.cancel", "取消")}
             </Button>
           </DialogClose>
           <Button
@@ -2943,7 +2942,7 @@ function MoveTasksCategoryDialog({
             }}
           >
             {moving && <Spinner data-icon="inline-start" />}
-            移动
+            {tfNow("tasks.i723", "移动")}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -2987,14 +2986,14 @@ function BulkDeleteTasksDialog({
     <AlertDialog open={open} onOpenChange={handleOpenChange}>
       <AlertDialogTrigger asChild>
         <Button size="sm" variant="outline">
-          <Trash2Icon className="text-destructive" /> 删除所选 {ids.length}
+          <Trash2Icon className="text-destructive" /> {tfNow("tasks.i675", "删除所选")} {ids.length}
         </Button>
       </AlertDialogTrigger>
       <AlertDialogContent className="max-h-[85vh] overflow-y-auto">
         <AlertDialogHeader>
-          <AlertDialogTitle>确认删除所选 {ids.length} 个任务？</AlertDialogTitle>
+          <AlertDialogTitle>{tfNow("tasks.i724", "确认删除所选")} {ids.length} {tfNow("tasks.i725", "个任务？")}</AlertDialogTitle>
           <AlertDialogDescription>
-            这些任务的执行记录与探索链路将被永久删除，下方清理选项对所选任务统一生效。
+            {tfNow("tasks.i726", "这些任务的执行记录与探索链路将被永久删除，下方清理选项对所选任务统一生效。")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <div className="flex flex-wrap gap-1 text-muted-foreground text-xs">
@@ -3003,7 +3002,7 @@ function BulkDeleteTasksDialog({
               #{id}
             </code>
           ))}
-          {ids.length > 30 && <span className="self-center">…等 {ids.length} 个</span>}
+          {ids.length > 30 && <span className="self-center">{tfNow("tasks.i705", "…等")} {ids.length} {tfNow("tasks.i716", "个")}</span>}
         </div>
         <DeleteOptionFields idPrefix="bulk" options={options} onOptionsChange={setOptions} disabled={deleting} />
         <AlertDialogFooter>
@@ -3216,7 +3215,7 @@ function CategoryPicker({
               className="flex w-full items-center gap-2 px-2 py-2 text-left text-sm hover:bg-accent hover:text-accent-foreground disabled:opacity-50"
             >
               {creating ? <Spinner className="size-4" /> : <PlusIcon className="size-4" />}
-              创建分类「{trimmed}」
+              {tfNow("tasks.i727", "创建分类「")}{trimmed}」
             </button>
           ) : (
             <div className="px-2 py-2 text-muted-foreground text-sm">
@@ -3304,7 +3303,7 @@ function CompanyPicker({
                       {company?.name ?? tfNow("tasks.i492", "企业 #{companyid}", { companyid: companyID })}
                     </span>
                     <span className="shrink-0 text-muted-foreground text-xs tabular-nums">
-                      {company?.asset_count ?? 0} 个资产
+                      {company?.asset_count ?? 0} {tfNow("tasks.i728", "个资产")}
                     </span>
                   </div>
                   {company && (
@@ -3596,7 +3595,7 @@ function CategoryManagementSheet({
         <SheetTrigger asChild>
           <Button size="sm" variant="outline">
             <TagsIcon data-icon="inline-start" />
-            分类管理
+            {tfNow("tasks.i729", "分类管理")}
           </Button>
         </SheetTrigger>
         <SheetContent className="grid h-full w-full! max-w-none! grid-rows-[auto_minmax(0,1fr)_auto] gap-0 overflow-hidden p-0 sm:w-[48rem]! sm:max-w-[48rem]!">
@@ -3616,7 +3615,7 @@ function CategoryManagementSheet({
               <div className="flex min-h-0 flex-col border-b p-3 lg:border-r lg:border-b-0">
                 <Button type="button" variant="outline" className="w-full" onClick={startNew}>
                   <PlusIcon data-icon="inline-start" />
-                  新建分类
+                  {tfNow("tasks.i730", "新建分类")}
                 </Button>
                 <ScrollArea className="mt-2 max-h-44 lg:max-h-none lg:flex-1">
                   <div className="flex flex-col gap-1 pr-2">
@@ -3722,11 +3721,11 @@ function CategoryManagementSheet({
                 onClick={() => setDeleteOpen(true)}
               >
                 <Trash2Icon data-icon="inline-start" />
-                删除分类
+                {tfNow("tasks.i731", "删除分类")}
               </Button>
             )}
             <Button type="button" variant="outline" onClick={() => setOpen(false)}>
-              关闭
+              {tfNow("common.close", "关闭")}
             </Button>
             {selectedView !== "uncategorized" && (
               <Button
@@ -3745,10 +3744,10 @@ function CategoryManagementSheet({
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              删除分类「{selectedCategory?.name || tfNow("tasks.i525", "未命名分类")}」？
+              {tfNow("tasks.i732", "删除分类「")}{selectedCategory?.name || tfNow("tasks.i525", "未命名分类")}」？
             </AlertDialogTitle>
             <AlertDialogDescription>
-              分类删除后，其中 {selectedCategory?.task_count ?? 0} 个任务会自动移入“未分类”，任务数据不会被删除。
+              {tfNow("tasks.i733", "分类删除后，其中")} {selectedCategory?.task_count ?? 0} {tfNow("tasks.i734", "个任务会自动移入“未分类”，任务数据不会被删除。")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -3918,7 +3917,7 @@ function CreateTaskSheet({
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
         <Button size="sm">
-          <PlusIcon /> 新建任务
+          <PlusIcon /> {tfNow("tasks.create", "新建任务")}
         </Button>
       </SheetTrigger>
       {/* 45vw 宽的右侧抽屉:整屏高度可滚动,长表单不再受弹窗高度限制。窄屏退化为全宽。
@@ -3999,7 +3998,7 @@ function CreateTaskSheet({
                   disabled={uploading}
                 >
                   {uploading ? <Loader2Icon className="animate-spin" /> : <PaperclipIcon />}
-                  上传文件
+                  {tfNow("chat.i002", "上传文件")}
                 </Button>
                 <span className="text-muted-foreground text-xs">
                   {uploadCount > 0
@@ -4029,8 +4028,8 @@ function CreateTaskSheet({
                 portalContainer={sheetContentRef}
               />
               <FieldDescription>
-                最多关联 {MAX_SOURCE_TASKS}{" "}
-                个任务。实时只读继承所选任务的持久化黑板、资产范围及相关流量；新任务写入独立黑板。
+                {tfNow("tasks.i735", "最多关联")} {MAX_SOURCE_TASKS}{" "}
+                {tfNow("tasks.i736", "个任务。实时只读继承所选任务的持久化黑板、资产范围及相关流量；新任务写入独立黑板。")}
               </FieldDescription>
             </Field>
             <Field>
@@ -4042,8 +4041,7 @@ function CreateTaskSheet({
                 portalContainer={sheetContentRef}
               />
               <FieldDescription>
-                创建任务时会将所选企业当前已有资产加入“测试资产”，并将域名、IP、CIDR、ICP 和企业关键词提供给 Agent
-                作为范围上下文；不会自动生成意图或强制改变执行目标。
+                {tfNow("tasks.i737", "创建任务时会将所选企业当前已有资产加入“测试资产”，并将域名、IP、CIDR、ICP 和企业关键词提供给 Agent作为范围上下文；不会自动生成意图或强制改变执行目标。")}
               </FieldDescription>
             </Field>
             <Field>
@@ -4054,7 +4052,7 @@ function CreateTaskSheet({
                     checked={authCfg.enabled}
                     onCheckedChange={(v) => setAuthCfg((c) => ({ ...c, enabled: !!v }))}
                   />
-                  启用登录（worker 先登录、在会话内保持认证后再测试）
+                  {tfNow("tasks.i738", "启用登录（worker 先登录、在会话内保持认证后再测试）")}
                 </label>
                 {authCfg.enabled && (
                   <div className="grid gap-2 rounded-md border p-3">
@@ -4122,7 +4120,7 @@ function CreateTaskSheet({
                 )}
               </div>
               <FieldDescription>
-                凭据只保存在本机数据库，接口永不回传密码/TOTP；创建后在任务概览可「测试登录」验证。留空则不启用。
+                {tfNow("tasks.i739", "凭据只保存在本机数据库，接口永不回传密码/TOTP；创建后在任务概览可「测试登录」验证。留空则不启用。")}
               </FieldDescription>
             </Field>
             <Field>
@@ -4131,7 +4129,7 @@ function CreateTaskSheet({
               </FieldLabel>
               <AssetInterceptRulesEditor value={interceptRules} onChange={setInterceptRules} />
               <FieldDescription>
-                仅对本任务生效，不写入全局规则。判定顺序：先按「拦截」规则（含全局）匹配，命中即禁止测试；未命中且本任务配置了「允许」规则时，须命中某条允许规则才放行，否则同样不允许测试；未配置任何允许规则则不启用白名单。
+                {tfNow("tasks.i740", "仅对本任务生效，不写入全局规则。判定顺序：先按「拦截」规则（含全局）匹配，命中即禁止测试；未命中且本任务配置了「允许」规则时，须命中某条允许规则才放行，否则同样不允许测试；未配置任何允许规则则不启用白名单。")}
               </FieldDescription>
             </Field>
             <Field>
@@ -4152,7 +4150,7 @@ function CreateTaskSheet({
             <Collapsible>
               <CollapsibleTrigger className="group flex w-full items-center gap-2 border-t pt-4 font-medium text-sm">
                 <ChevronRightIcon className="size-4 text-muted-foreground transition-transform group-data-[state=open]:rotate-90" />
-                高级设置
+                {tfNow("tasks.i741", "高级设置")}
                 <span className="ml-auto font-normal text-muted-foreground text-xs">
                   {tfNow("tasks.i550", "超时 · 心跳 · 首个意图")}
                 </span>
@@ -4170,7 +4168,7 @@ function CreateTaskSheet({
                     onChange={(e) => setTimeoutMin(e.target.value)}
                   />
                   <p className="text-muted-foreground text-xs">
-                    到点后触发优雅收尾（各 agent 写回 + planner 终局判定），任务进入 timeout 终态。
+                    {tfNow("tasks.i742", "到点后触发优雅收尾（各 agent 写回 + planner 终局判定），任务进入 timeout 终态。")}
                   </p>
                 </div>
                 <div className="grid gap-2">
@@ -4185,8 +4183,7 @@ function CreateTaskSheet({
                     onChange={(e) => setHeartbeatMin(e.target.value)}
                   />
                   <p className="text-muted-foreground text-xs">
-                    距上轮规划结束/任务开始满该时长且期间无触发，自动触发一轮规划（兜底卡死 + 唤醒去监督在跑的
-                    worker）。下限 10 分钟。
+                    {tfNow("tasks.i743", "距上轮规划结束/任务开始满该时长且期间无触发，自动触发一轮规划（兜底卡死 + 唤醒去监督在跑的worker）。下限 10 分钟。")}
                   </p>
                 </div>
                 <div className="grid gap-2">
@@ -4196,11 +4193,10 @@ function CreateTaskSheet({
                       checked={seedFirstIntent}
                       onCheckedChange={(v) => setSeedFirstIntent(!!v)}
                     />
-                    直接下发首个意图（描述+目标）
+                    {tfNow("tasks.i744", "直接下发首个意图（描述+目标）")}
                   </label>
                   <p className="text-muted-foreground text-xs">
-                    开启后创建即把「描述+目标」作为一条意图下发，worker 免等首轮规划直接开跑，跑完再由 planner
-                    接手判定/补充。CTF 等常一个 work 直接解决的场景推荐开启；关闭则走标准的先规划再执行。
+                    {tfNow("tasks.i745", "开启后创建即把「描述+目标」作为一条意图下发，worker 免等首轮规划直接开跑，跑完再由 planner接手判定/补充。CTF 等常一个 work 直接解决的场景推荐开启；关闭则走标准的先规划再执行。")}
                   </p>
                 </div>
                 <div className="grid gap-2">
@@ -4210,11 +4206,10 @@ function CreateTaskSheet({
                       checked={coverageEnabled}
                       onCheckedChange={(v) => setCoverageEnabled(!!v)}
                     />
-                    资产覆盖度功能
+                    {tfNow("tasks.i746", "资产覆盖度功能")}
                   </label>
                   <p className="text-muted-foreground text-xs">
-                    默认开启：计算并展示测试覆盖度、态势图显示测试进度、自动累积测试范围。关闭后不再计算/展示覆盖度，
-                    态势图仅展示资产不显示进度，agent 也不再获得范围类工具。关闭不影响「关联企业资产范围」。
+                    {tfNow("tasks.i747", "默认开启：计算并展示测试覆盖度、态势图显示测试进度、自动累积测试范围。关闭后不再计算/展示覆盖度，态势图仅展示资产不显示进度，agent 也不再获得范围类工具。关闭不影响「关联企业资产范围」。")}
                   </p>
                 </div>
               </CollapsibleContent>

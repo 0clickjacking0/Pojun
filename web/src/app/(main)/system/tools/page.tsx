@@ -197,8 +197,7 @@ function ToolEditor({
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4">
         {trafficGated && (
           <div className="rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-muted-foreground text-xs">
-            该工具依赖<b>{tfNow("ov.capture", "流量捕获")}</b>。请先在「系统配置」开启流量捕获，才能绑定给 Agent
-            并启用。
+            {tfNow("tools.i051", "该工具依赖")}<b>{tfNow("ov.capture", "流量捕获")}</b>{tfNow("tools.i052", "。请先在「系统配置」开启流量捕获，才能绑定给 Agent并启用。")}
           </div>
         )}
         {/* binding + switch */}
@@ -227,7 +226,7 @@ function ToolEditor({
           <div className="flex items-center gap-2">
             <Switch checked={enabled} onCheckedChange={setEnabled} id={`en-${tool.key}`} />
             <Label htmlFor={`en-${tool.key}`} className="text-sm">
-              启用
+              {tfNow("icept.i020", "启用")}
             </Label>
           </div>
         </div>
@@ -266,7 +265,7 @@ function ToolEditor({
                 </Badge>
                 {r.required && (
                   <Badge variant="outline" className="px-1.5 py-0 text-[10px]">
-                    必填
+                    {tfNow("c2n.i031", "必填")}
                   </Badge>
                 )}
                 {r.parentKey && (
@@ -303,10 +302,10 @@ function ToolEditor({
       <Separator className="mt-4" />
       <div className="flex flex-wrap gap-2 p-4">
         <Button size="sm" onClick={save} disabled={saving}>
-          <SaveIcon /> 保存
+          <SaveIcon /> {tfNow("common.save", "保存")}
         </Button>
         <Button size="sm" variant="outline" onClick={reset}>
-          <RotateCcwIcon /> 恢复默认
+          <RotateCcwIcon /> {tfNow("ag.i080", "恢复默认")}
         </Button>
       </div>
     </div>
@@ -325,11 +324,11 @@ function ToolGridCard({ tool, onClick }: { tool: Tool; onClick: () => void }) {
         <span className="font-medium font-mono text-sm">{tool.key}</span>
         {tool.system ? (
           <Badge variant="secondary" className="px-1.5 py-0 text-[10px]">
-            系统
+            {tfNow("nav.domain.system", "系统")}
           </Badge>
         ) : (
           <Badge variant="outline" className="px-1.5 py-0 text-[10px]">
-            自定义·{tool.kind}
+            {tfNow("tools.i053", "自定义·")}{tool.kind}
           </Badge>
         )}
         {tool.deferred && (
@@ -339,7 +338,7 @@ function ToolGridCard({ tool, onClick }: { tool: Tool; onClick: () => void }) {
         )}
         {!tool.enabled && (
           <Badge variant="outline" className="px-1.5 py-0 text-[10px] text-destructive">
-            已停用
+            {tfNow("ag.disabled", "已停用")}
           </Badge>
         )}
         <Badge
@@ -347,7 +346,7 @@ function ToolGridCard({ tool, onClick }: { tool: Tool; onClick: () => void }) {
           className="ml-auto px-1.5 py-0 text-[10px] tabular-nums"
           title={tfNow("tools.i010", "累计调用 {calls} 次", { calls: tool.calls ?? 0 })}
         >
-          调用 {tool.calls ?? 0}
+          {tfNow("tasks.i111", "调用")} {tool.calls ?? 0}
         </Badge>
       </div>
       <p className="line-clamp-1 h-4 text-muted-foreground text-xs">
@@ -498,7 +497,7 @@ export default function ToolsPage() {
                   </CardDescription>
                 </div>
                 <Button size="sm" onClick={() => setCustomEdit("new")}>
-                  <PlusIcon /> 新建自定义工具
+                  <PlusIcon /> {tfNow("tools.i029", "新建自定义工具")}
                 </Button>
               </div>
             </CardHeader>
@@ -836,7 +835,7 @@ function CustomToolDialog({
           {kind === "command" && (
             <div className="grid gap-1.5">
               <Label className="text-xs">
-                命令模板（占位符 {"{param}"}，如 nmap -p {"{ports}"} {"{target}"}）
+                {tfNow("tools.i054", "命令模板（占位符")} {"{param}"}{tfNow("tools.i055", "，如 nmap -p")} {"{ports}"} {"{target}"}）
               </Label>
               <Textarea
                 className="font-mono text-xs"
@@ -872,7 +871,7 @@ function CustomToolDialog({
                   />
                 </div>
                 <div className="grid flex-1 gap-1.5">
-                  <Label className="text-xs">URL（可含 {"{param}"}）</Label>
+                  <Label className="text-xs">{tfNow("tools.i056", "URL（可含")} {"{param}"}）</Label>
                   <Input
                     className="font-mono text-xs"
                     value={ex.url}
@@ -881,7 +880,7 @@ function CustomToolDialog({
                 </div>
               </div>
               <div className="grid gap-1.5">
-                <Label className="text-xs">Headers（JSON，可含 {"{param}"}）</Label>
+                <Label className="text-xs">{tfNow("tools.i057", "Headers（JSON，可含")} {"{param}"}）</Label>
                 <Textarea
                   className="font-mono text-xs"
                   rows={2}
@@ -891,7 +890,7 @@ function CustomToolDialog({
                 />
               </div>
               <div className="grid gap-1.5">
-                <Label className="text-xs">Body（可含 {"{param}"}）</Label>
+                <Label className="text-xs">{tfNow("tools.i058", "Body（可含")} {"{param}"}）</Label>
                 <Textarea
                   className="font-mono text-xs"
                   rows={2}
@@ -913,7 +912,7 @@ function CustomToolDialog({
                     checked={ex.use_recording_proxy}
                     onCheckedChange={(v) => setEx({ ...ex, use_recording_proxy: !!v })}
                   />
-                  走记录代理
+                  {tfNow("tools.i059", "走记录代理")}
                 </label>
               </div>
             </div>
@@ -936,7 +935,7 @@ function CustomToolDialog({
           {kind !== "shell" && (
             <div className="grid gap-1.5">
               <Label className="text-xs">
-                参数 JSON Schema
+                {tfNow("tools.i060", "参数 JSON Schema")}
                 {kind === "http"
                   ? tfNow("tools.i042", "（http 工具必填，需含 properties）")
                   : tfNow("tools.i043", "（留空 = 自动给 {args} 薄壳）")}
@@ -966,11 +965,11 @@ function CustomToolDialog({
 
           <div className="flex items-center gap-6">
             <label className="flex items-center gap-2 text-sm">
-              <Switch checked={enabled} onCheckedChange={setEnabled} /> 启用
+              <Switch checked={enabled} onCheckedChange={setEnabled} /> {tfNow("icept.i020", "启用")}
             </label>
             {kind !== "shell" && (
               <label className="flex items-center gap-2 text-sm">
-                <Switch checked={deferred} onCheckedChange={setDeferred} /> deferred（大量不常用工具才开）
+                <Switch checked={deferred} onCheckedChange={setDeferred} /> {tfNow("tools.i061", "deferred（大量不常用工具才开）")}
               </label>
             )}
           </div>
@@ -1011,7 +1010,7 @@ function CustomToolDialog({
           </Button>
           {!isNew && (
             <Button size="sm" variant="outline" className="text-destructive" onClick={() => setConfirmDel(true)}>
-              <Trash2Icon /> 删除
+              <Trash2Icon /> {tfNow("common.delete", "删除")}
             </Button>
           )}
         </div>
@@ -1020,9 +1019,9 @@ function CustomToolDialog({
         <AlertDialog open={confirmDel} onOpenChange={setConfirmDel}>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>删除自定义工具「{tool?.key}」？</AlertDialogTitle>
+              <AlertDialogTitle>{tfNow("tools.i062", "删除自定义工具「")}{tool?.key}」？</AlertDialogTitle>
               <AlertDialogDescription>
-                绑定该工具的 Agent 将立即失去它；依赖它的任务步骤会开始失败。此操作不可撤销。
+                {tfNow("tools.i063", "绑定该工具的 Agent 将立即失去它；依赖它的任务步骤会开始失败。此操作不可撤销。")}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>

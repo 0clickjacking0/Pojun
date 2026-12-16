@@ -771,7 +771,7 @@ export function ProfileSheet({
   const nameField = (
     <div className="grid gap-2">
       <Label htmlFor="p-name">
-        名称 <span className="text-destructive">*</span>
+        {tfNow("tasks.table.name", "名称")} <span className="text-destructive">*</span>
       </Label>
       <Input
         id="p-name"
@@ -786,7 +786,7 @@ export function ProfileSheet({
   const modelField = (
     <div className="grid gap-2">
       <Label htmlFor="p-model">
-        模型 <span className="text-destructive">*</span>
+        {tfNow("tasks.i110", "模型")} <span className="text-destructive">*</span>
       </Label>
       <div className="flex gap-2">
         <Input
@@ -864,10 +864,10 @@ export function ProfileSheet({
       )}
       {urlHint?.suggested_format && urlHint.suggested_format !== format && (
         <p className="flex flex-wrap items-center gap-1 text-amber-600 text-xs dark:text-amber-400">
-          建议改用 {FORMAT_LABELS[urlHint.suggested_format] ?? urlHint.suggested_format}
+          {tfNow("llm.i320", "建议改用")} {FORMAT_LABELS[urlHint.suggested_format] ?? urlHint.suggested_format}
           {urlHint.protocol_reason ? `（${urlHint.protocol_reason}）` : ""}
           <Button type="button" variant="link" size="sm" className="h-auto p-0" onClick={applyProtocolSuggestion}>
-            应用建议
+            {tfNow("llm.i321", "应用建议")}
           </Button>
         </p>
       )}
@@ -890,7 +890,7 @@ export function ProfileSheet({
         onChange={(e) => setProxy(e.target.value)}
       />
       <p className="text-muted-foreground text-xs">
-        仅 LLM 出站请求走此代理，支持 http/https/socks5，可带账号密码（密码含特殊字符需 URL 编码）；留空表示直连。
+        {tfNow("llm.i322", "仅 LLM 出站请求走此代理，支持 http/https/socks5，可带账号密码（密码含特殊字符需 URL 编码）；留空表示直连。")}
       </p>
     </div>
   );
@@ -1014,8 +1014,8 @@ export function ProfileSheet({
         <p className="flex items-start gap-1.5 rounded-md bg-muted/50 px-2 py-1.5 text-muted-foreground text-xs">
           <ImageIcon className="mt-0.5 size-3 shrink-0 text-primary" />
           <span>
-            实际结论：<b className={supported ? "text-foreground" : ""}>{conclusion}</b>
-            。自动档按「探测缓存 → 厂商预设 → 模型名」推断，识别不了就按仅文本处理（请求里不会出现图片）。
+            {tfNow("llm.i323", "实际结论：")}<b className={supported ? "text-foreground" : ""}>{conclusion}</b>
+            {tfNow("llm.i324", "。自动档按「探测缓存 → 厂商预设 → 模型名」推断，识别不了就按仅文本处理（请求里不会出现图片）。")}
           </span>
         </p>
         <div className="flex flex-wrap items-center gap-2">
@@ -1031,14 +1031,14 @@ export function ProfileSheet({
                 : tfNow("llm.i097", "发一张纯红小图，确认模型/网关真的能读图")
             }
           >
-            {probing ? <Loader2Icon className="animate-spin" /> : <ImageIcon />} 测试视觉
+            {probing ? <Loader2Icon className="animate-spin" /> : <ImageIcon />} {tfNow("llm.i325", "测试视觉")}
           </Button>
           {!profileId && <span className="text-muted-foreground text-xs">{tfNow("llm.i096", "先保存配置再测试")}</span>}
           {probeVerdict && (
             <span
               className={cn("text-xs", probeVerdict.ok ? "text-emerald-600 dark:text-emerald-400" : "text-destructive")}
             >
-              本次测试：{probeVerdict.ok ? tfNow("llm.i098", "支持图片") : tfNow("llm.i099", "未识别出图片")}
+              {tfNow("llm.i326", "本次测试：")}{probeVerdict.ok ? tfNow("llm.i098", "支持图片") : tfNow("llm.i099", "未识别出图片")}
             </span>
           )}
         </div>
@@ -1050,7 +1050,7 @@ export function ProfileSheet({
   const promptSection = (
     <Collapsible open={promptOpen} onOpenChange={setPromptOpen} className="rounded-lg border">
       <CollapsibleTrigger className="group flex w-full items-center gap-2 px-3 py-2 text-sm font-medium">
-        独立提示词（装载到 Agent 时生效）
+        {tfNow("llm.i327", "独立提示词（装载到 Agent 时生效）")}
         <span className="ml-auto text-muted-foreground text-xs">
           {prompt.trim()
             ? tfNow("llm.i100", "已设置 · {promptchars} 字符", { promptchars: promptChars })
@@ -1060,16 +1060,14 @@ export function ProfileSheet({
       </CollapsibleTrigger>
       <CollapsibleContent className="grid gap-3 border-t px-3 py-3">
         <p className="text-muted-foreground text-xs leading-relaxed">
-          独立提示词分两层：这里编辑<b>{tfNow("llm.i102", "配置默认")}</b>；单个 Agent 可在「全链路」页用 (Agent ×
-          本配置) <b>{tfNow("llm.i103", "覆盖或关闭")}</b>
+          {tfNow("llm.i328", "独立提示词分两层：这里编辑")}<b>{tfNow("llm.i102", "配置默认")}</b>{tfNow("llm.i329", "；单个 Agent 可在「全链路」页用 (Agent ×本配置)")} <b>{tfNow("llm.i103", "覆盖或关闭")}</b>
           {tfNow("llm.i104", "，覆盖永远优先、不受下方开关限制。默认层只在本配置被")}
-          <b>{tfNow("llm.i105", "显式绑定")}</b>时总生效； 任务链/全局选路要开启下方「继承时也生效」才会注入。留空 =
-          不追加。
+          <b>{tfNow("llm.i105", "显式绑定")}</b>{tfNow("llm.i330", "时总生效； 任务链/全局选路要开启下方「继承时也生效」才会注入。留空 =不追加。")}
         </p>
         <p className="rounded-md border bg-muted/20 px-2 py-1.5 text-muted-foreground text-xs leading-relaxed">
           {agentsLoad === "ready" ? (
             <>
-              本默认作用于 <b>{defaultAffected.length}</b> 个 Agent：
+              {tfNow("llm.i331", "本默认作用于")} <b>{defaultAffected.length}</b> {tfNow("llm.i332", "个 Agent：")}
               {defaultAffected.length > 0 ? agentListText(defaultAffected, 10) : tfNow("llm.i106", "（无）")}
             </>
           ) : (
@@ -1081,7 +1079,7 @@ export function ProfileSheet({
           )}
           {overriddenAgents.size > 0 && (
             <>
-              ；另有 {overriddenAgents.size} 个 Agent 已用 (Agent × 本配置) 覆盖或关闭，不受默认改动影响：
+              {tfNow("llm.i333", "；另有")} {overriddenAgents.size} {tfNow("llm.i334", "个 Agent 已用 (Agent × 本配置) 覆盖或关闭，不受默认改动影响：")}
               {agentListText([...overriddenAgents].sort(), 6)}
             </>
           )}
@@ -1107,7 +1105,7 @@ export function ProfileSheet({
             </SelectContent>
           </Select>
           <p className="text-muted-foreground text-[11px]">
-            append 位于正文 + 技能索引之后、代码硬尾巴之前；replace 只替换正文，技能索引与代码硬尾巴仍保留。
+            {tfNow("llm.i335", "append 位于正文 + 技能索引之后、代码硬尾巴之前；replace 只替换正文，技能索引与代码硬尾巴仍保留。")}
           </p>
         </div>
         <Textarea
@@ -1121,9 +1119,9 @@ export function ProfileSheet({
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className={cn("tabular-nums", promptTooLong ? "text-destructive" : "text-muted-foreground")}>
             {promptChars}
-            {promptMaxRunes > 0 ? ` / ${promptMaxRunes}` : ""} 字符 · 约 {Math.ceil(promptChars / 2)} tokens（估算）
+            {promptMaxRunes > 0 ? ` / ${promptMaxRunes}` : ""} {tfNow("llm.i336", "字符 · 约")} {Math.ceil(promptChars / 2)} {tfNow("llm.i337", "tokens（估算）")}
           </span>
-          <span className="text-muted-foreground">纯文本：{"{{.Now}}"} 等变量原样发送，不会被替换</span>
+          <span className="text-muted-foreground">{tfNow("llm.i338", "纯文本：")}{"{{.Now}}"} {tfNow("llm.i339", "等变量原样发送，不会被替换")}</span>
         </div>
         <div className="flex items-start gap-2 border-t pt-2">
           <Switch id="p-prompt-inherited" checked={promptApplyInherited} onCheckedChange={setPromptApplyInherited} />
@@ -1132,14 +1130,13 @@ export function ProfileSheet({
               {tfNow("llm.i116", "继承时也生效")}
             </Label>
             <span className="text-muted-foreground text-xs">
-              开启后，本配置作为全局默认或任务链激活项被选中时也注入；会话 pin 与 Agent 显式绑定始终生效。
+              {tfNow("llm.i340", "开启后，本配置作为全局默认或任务链激活项被选中时也注入；会话 pin 与 Agent 显式绑定始终生效。")}
             </span>
           </div>
         </div>
         {promptMode === "replace" && (
           <div className="rounded-md border border-amber-500/40 bg-amber-500/5 px-2 py-1.5 text-xs">
-            替换会移除所有使用该配置的 Agent 的现有正文（技能索引、代码硬尾巴仍保留）；已用 (Agent × 本配置)
-            覆盖或关闭的 Agent 除外。
+            {tfNow("llm.i341", "替换会移除所有使用该配置的 Agent 的现有正文（技能索引、代码硬尾巴仍保留）；已用 (Agent × 本配置)覆盖或关闭的 Agent 除外。")}
             {boundAgents.length > 0
               ? tfNow("llm.i117", "当前被 {length} 个 Agent 显式绑定：{boundagents}。", {
                   length: boundAgents.length,
@@ -1149,7 +1146,7 @@ export function ProfileSheet({
           </div>
         )}
         <p className="text-muted-foreground text-[11px]">
-          当前被以下 Agent 显式绑定：
+          {tfNow("llm.i342", "当前被以下 Agent 显式绑定：")}
           {boundAgents.length > 0 ? agentListText(boundAgents, 12) : tfNow("llm.i106", "（无）")}
           {profile?.is_default
             ? promptApplyInherited
@@ -1159,7 +1156,7 @@ export function ProfileSheet({
                 })
               : tfNow("llm.i120", "；未绑定 Agent 不会继承（「继承时也生效」关闭）")
             : tfNow("llm.i121", "；本配置不是全局激活配置")}
-          ；改动对下一轮运行生效。
+          {tfNow("llm.i343", "；改动对下一轮运行生效。")}
         </p>
       </CollapsibleContent>
     </Collapsible>
@@ -1170,8 +1167,7 @@ export function ProfileSheet({
     <div className="rounded-lg border px-3 py-2">
       <p className="font-medium text-sm">{tfNow("llm.i122", "被以下 Agent 覆盖思考强度")}</p>
       <p className="mt-0.5 text-muted-foreground text-xs">
-        这些都是 (Agent, 本配置) 的独立 effort 覆盖，优先于本配置自身的
-        reasoning_effort；只影响请求参数，不改变模型选择。
+        {tfNow("llm.i344", "这些都是 (Agent, 本配置) 的独立 effort 覆盖，优先于本配置自身的reasoning_effort；只影响请求参数，不改变模型选择。")}
       </p>
       <div className="mt-2 grid gap-1">
         {profile.effort_overrides!.map((r) => (
@@ -1189,7 +1185,7 @@ export function ProfileSheet({
   const advancedSection = (
     <Collapsible open={advOpen} onOpenChange={setAdvOpen} className="rounded-lg border">
       <CollapsibleTrigger className="group flex w-full items-center justify-between px-3 py-2 text-sm font-medium">
-        高级设置（限速 / 思考参数 / 轮询顺位 / 重试覆盖…）
+        {tfNow("llm.i345", "高级设置（限速 / 思考参数 / 轮询顺位 / 重试覆盖…）")}
         <ChevronDownIcon className="size-4 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" />
       </CollapsibleTrigger>
       <CollapsibleContent className="grid gap-4 border-t px-3 py-3">
@@ -1276,7 +1272,7 @@ export function ProfileSheet({
           <div>
             <Label htmlFor="p-streaming">{tfNow("llm.i129", "流式输出（SSE）")}</Label>
             <p className="text-muted-foreground text-xs">
-              开启=流式（可看实时进度）；关闭=非流式（整段返回，绕开部分网关不稳定的 SSE，代价是没有过程进度）。
+              {tfNow("llm.i346", "开启=流式（可看实时进度）；关闭=非流式（整段返回，绕开部分网关不稳定的 SSE，代价是没有过程进度）。")}
             </p>
           </div>
           <Switch id="p-streaming" checked={streaming} onCheckedChange={setStreaming} />
@@ -1292,8 +1288,7 @@ export function ProfileSheet({
             onChange={(e) => setSessionHeaderKey(e.target.value)}
           />
           <p className="text-muted-foreground text-xs">
-            填写后每次请求带该 HTTP 头，头值自动填为当前会话的 session id。用于按 session-id 做提示缓存 /
-            粘性路由的网关；留空不发送。
+            {tfNow("llm.i347", "填写后每次请求带该 HTTP 头，头值自动填为当前会话的 session id。用于按 session-id 做提示缓存 /粘性路由的网关；留空不发送。")}
           </p>
         </div>
 
@@ -1303,9 +1298,7 @@ export function ProfileSheet({
             <Switch id="p-strip-thinking" checked={stripHistoryThinking} onCheckedChange={setStripHistoryThinking} />
           </div>
           <p className="text-muted-foreground text-xs">
-            仅 anthropic 格式生效：把对话历史里回传的 thinking 块在发请求前剥掉。DeepSeek / OpenCode Zen
-            等第三方兼容网关不要求回传 thinking，实测重放的 thinking 占长会话输入 token 的 40%
-            以上——开启可显著省预算、同预算内跑更多轮次。Anthropic 官方 API 必须关闭。
+            {tfNow("llm.i348", "仅 anthropic 格式生效：把对话历史里回传的 thinking 块在发请求前剥掉。DeepSeek / OpenCode Zen等第三方兼容网关不要求回传 thinking，实测重放的 thinking 占长会话输入 token 的 40%以上——开启可显著省预算、同预算内跑更多轮次。Anthropic 官方 API 必须关闭。")}
           </p>
         </div>
 
@@ -1384,7 +1377,7 @@ export function ProfileSheet({
             {isNew ? tfNow("llm.i143", "新建模型配置") : tfNow("llm.i144", "编辑：{name}", { name: profile?.name })}
             {profile?.is_default && (
               <Badge variant="outline" className="border-amber-400/50 text-amber-500">
-                激活中
+                {tfNow("llm.i349", "激活中")}
               </Badge>
             )}
           </SheetTitle>
@@ -1444,7 +1437,7 @@ export function ProfileSheet({
                           : "text-muted-foreground hover:border-primary/40 hover:text-foreground",
                       )}
                     >
-                      全部（{presets.length}）
+                      {tfNow("llm.i350", "全部（")}{presets.length}）
                     </button>
                     {presetCategories.map((c) => (
                       <button
@@ -1495,7 +1488,7 @@ export function ProfileSheet({
                           <p className="mt-1 line-clamp-2 text-muted-foreground text-xs">{p.note}</p>
                           {p.models.length > 0 && (
                             <p className="mt-1.5 text-muted-foreground/80 text-[10px]">
-                              {p.models.length} 个常用模型 · {p.models[0].context_k}K 窗口
+                              {p.models.length} {tfNow("llm.i351", "个常用模型 ·")} {p.models[0].context_k}{tfNow("llm.i352", "K 窗口")}
                             </p>
                           )}
                         </button>
@@ -1503,7 +1496,7 @@ export function ProfileSheet({
                     })}
                     {filteredPresets.length === 0 && (
                       <p className="text-muted-foreground col-span-full py-6 text-center text-sm">
-                        没有匹配的预设；可下拉到「自定义中转站」手动填写。
+                        {tfNow("llm.i353", "没有匹配的预设；可下拉到「自定义中转站」手动填写。")}
                       </p>
                     )}
                   </div>
@@ -1517,7 +1510,7 @@ export function ProfileSheet({
                       <span className="font-medium">{activePreset.name}</span>
                       <span className="ml-2 text-muted-foreground text-xs">{FORMAT_LABELS[activePreset.format]}</span>
                       <button type="button" className="ml-2 text-primary text-xs underline" onClick={() => setStep(1)}>
-                        更换
+                        {tfNow("chat.i049", "更换")}
                       </button>
                     </div>
                   )}
@@ -1561,7 +1554,7 @@ export function ProfileSheet({
             <>
               {step > 1 && (
                 <Button variant="outline" size="sm" onClick={() => setStep(step - 1)} disabled={saving}>
-                  <ArrowLeftIcon /> 上一步
+                  <ArrowLeftIcon /> {tfNow("llm.i354", "上一步")}
                 </Button>
               )}
               <div className="ml-auto flex items-center gap-2">
@@ -1590,15 +1583,15 @@ export function ProfileSheet({
                       setStep(step + 1);
                     }}
                   >
-                    下一步 <ArrowRightIcon />
+                    {tfNow("llm.i355", "下一步")} <ArrowRightIcon />
                   </Button>
                 ) : (
                   <>
                     <Button variant="outline" size="sm" onClick={() => void save(false)} disabled={saving}>
-                      <SaveIcon /> 仅保存
+                      <SaveIcon /> {tfNow("llm.i356", "仅保存")}
                     </Button>
                     <Button size="sm" onClick={() => void save(saveAndActivate)} disabled={saving}>
-                      {saving ? <Loader2Icon className="animate-spin" /> : <ZapIcon />} 保存
+                      {saving ? <Loader2Icon className="animate-spin" /> : <ZapIcon />} {tfNow("common.save", "保存")}
                       {saveAndActivate ? tfNow("llm.i155", "并激活") : ""}
                     </Button>
                   </>
@@ -1608,10 +1601,10 @@ export function ProfileSheet({
           ) : (
             <>
               <Button variant="outline" size="sm" onClick={() => void testConnection()} disabled={testing}>
-                {testing ? <Loader2Icon className="animate-spin" /> : <PlugZapIcon />} 测试连接
+                {testing ? <Loader2Icon className="animate-spin" /> : <PlugZapIcon />} {tfNow("mcp.i027", "测试连接")}
               </Button>
               <Button className="ml-auto" size="sm" onClick={() => void save(false)} disabled={saving}>
-                {saving ? <Loader2Icon className="animate-spin" /> : <SaveIcon />} 保存
+                {saving ? <Loader2Icon className="animate-spin" /> : <SaveIcon />} {tfNow("common.save", "保存")}
               </Button>
             </>
           )}
@@ -1622,7 +1615,7 @@ export function ProfileSheet({
           <div className="flex items-center gap-2 border-t px-4 py-2 text-sm">
             <Switch checked={saveAndActivate} onCheckedChange={setSaveAndActivate} id="save-activate" />
             <Label htmlFor="save-activate" className="cursor-pointer text-muted-foreground">
-              保存后设为激活配置（现有任务不受影响，下一轮开始使用）
+              {tfNow("llm.i357", "保存后设为激活配置（现有任务不受影响，下一轮开始使用）")}
             </Label>
           </div>
         )}
@@ -1645,7 +1638,7 @@ export function ProfileSheet({
                   onOpenChange(false);
                 }}
               >
-                放弃更改
+                {tfNow("llm.i358", "放弃更改")}
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

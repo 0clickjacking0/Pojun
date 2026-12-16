@@ -261,14 +261,14 @@ function McpHealthBadge({ server }: { server: MCPServer }) {
     return (
       <Badge variant="secondary" className="gap-1" title={server.last_check_at}>
         <span className="size-1.5 rounded-full bg-emerald-500" />
-        健康
+        {tfNow("chain.i048", "健康")}
         {server.last_latency_ms ? ` · ${server.last_latency_ms}ms` : ""}
       </Badge>
     );
   }
   return (
     <Badge variant="destructive" title={server.last_error || tfNow("mcp.i008", "健康检查失败")}>
-      异常
+      {tfNow("c2n.i001", "异常")}
     </Badge>
   );
 }
@@ -566,21 +566,21 @@ export default function MCPPage() {
               variant={form.transport === "stdio" ? "default" : "outline"}
               onClick={() => setF({ transport: "stdio" })}
             >
-              stdio（本地）
+              {tfNow("mcp.i036", "stdio（本地）")}
             </Button>
             <Button
               type="button"
               variant={form.transport === "http" ? "default" : "outline"}
               onClick={() => setF({ transport: "http" })}
             >
-              http（远程）
+              {tfNow("mcp.i037", "http（远程）")}
             </Button>
             <Button
               type="button"
               variant={form.transport === "sse" ? "default" : "outline"}
               onClick={() => setF({ transport: "sse" })}
             >
-              sse（旧版）
+              {tfNow("mcp.i038", "sse（旧版）")}
             </Button>
           </div>
         </div>
@@ -628,7 +628,7 @@ export default function MCPPage() {
             />
             <label className="flex items-center gap-2 text-sm">
               <Checkbox checked={form.insecure} onCheckedChange={(v) => setF({ insecure: v === true })} />
-              跳过 TLS 证书校验（自签证书）
+              {tfNow("mcp.i039", "跳过 TLS 证书校验（自签证书）")}
             </label>
           </div>
         )}
@@ -646,7 +646,7 @@ export default function MCPPage() {
                 onChange={(e) => setF({ env: setEnvValue(form.env, "FOFA_BASE_URL", e.target.value) })}
               />
               <span className="text-muted-foreground text-xs">
-                填站点根（https://relay.example.com）会自动补 /api/v1/search/all；协议兼容官方即可。
+                {tfNow("mcp.i040", "填站点根（https://relay.example.com）会自动补 /api/v1/search/all；协议兼容官方即可。")}
               </span>
             </div>
             <div className="grid gap-1.5">
@@ -661,8 +661,7 @@ export default function MCPPage() {
                 onChange={(e) => setF({ env: setEnvValue(form.env, "FOFA_KEYS", e.target.value) })}
               />
               <span className="text-muted-foreground text-xs">
-                每行一个 FOFA Key，触发限流自动换下一个；与下方环境变量里的 FOFA_EMAIL/FOFA_KEY 成对配置并存（重复 key
-                只留一个）。
+                {tfNow("mcp.i041", "每行一个 FOFA Key，触发限流自动换下一个；与下方环境变量里的 FOFA_EMAIL/FOFA_KEY 成对配置并存（重复 key只留一个）。")}
               </span>
             </div>
             <div className="flex items-center gap-3">
@@ -692,13 +691,13 @@ export default function MCPPage() {
           />
           {presetEnv ? (
             <p className="text-muted-foreground text-xs">
-              补全预设模板「<code className="font-mono">{presetEnv.trim()}</code>
-              」的值即可；无需的变量行可删掉。
+              {tfNow("mcp.i042", "补全预设模板「")}<code className="font-mono">{presetEnv.trim()}</code>
+              {tfNow("mcp.i043", "」的值即可；无需的变量行可删掉。")}
             </p>
           ) : null}
           {presetTools.length > 0 ? (
             <p className="text-muted-foreground text-xs leading-relaxed">
-              官方工具（连接后以实际发现为准）：
+              {tfNow("mcp.i044", "官方工具（连接后以实际发现为准）：")}
               <span className="font-mono">{presetTools.join("、")}</span>
             </p>
           ) : null}
@@ -713,7 +712,7 @@ export default function MCPPage() {
         <div className="flex items-center justify-between">
           <span className="text-muted-foreground text-sm">{tf("mcp.toolsN", "{n} 个工具", { n: tools.length })}</span>
           <Button size="sm" variant="outline" disabled={refreshing} onClick={refreshTools}>
-            <RefreshCwIcon className={refreshing ? "animate-spin" : ""} /> 刷新
+            <RefreshCwIcon className={refreshing ? "animate-spin" : ""} /> {tfNow("common.refresh", "刷新")}
           </Button>
         </div>
         {toolsLoading ? (
@@ -770,7 +769,7 @@ export default function MCPPage() {
                 </span>
               ) : null}
               {p.tools?.length ? (
-                <span className="text-[11px] text-muted-foreground/80">官方工具 {p.tools.length} 个</span>
+                <span className="text-[11px] text-muted-foreground/80">{tfNow("mcp.i045", "官方工具")} {p.tools.length} {tfNow("tasks.i716", "个")}</span>
               ) : null}
             </button>
           ))}
@@ -829,7 +828,7 @@ export default function MCPPage() {
                     className="border-amber-500/50 text-amber-600"
                     title={s.tools_hash_at || tfNow("mcp.i031", "工具描述与上次发现不同")}
                   >
-                    描述已变更
+                    {tfNow("mcp.i046", "描述已变更")}
                   </Badge>
                 ) : null}
                 {(s.tools_suspicious ?? 0) > 0 ? (
@@ -837,7 +836,7 @@ export default function MCPPage() {
                     variant="destructive"
                     title={tfNow("mcp.i032", "工具描述命中提示注入话术；只告警，不自动禁用")}
                   >
-                    疑似注入 {s.tools_suspicious}
+                    {tfNow("mcp.i047", "疑似注入")} {s.tools_suspicious}
                   </Badge>
                 ) : null}
               </p>
@@ -882,13 +881,13 @@ export default function MCPPage() {
             >
               <TabsList>
                 <TabsTrigger value="config">{tfNow("mcp.i033", "配置")}</TabsTrigger>
-                <TabsTrigger value="tools">工具列表{tools.length ? `（${tools.length}）` : ""}</TabsTrigger>
+                <TabsTrigger value="tools">{tfNow("mcp.i048", "工具列表")}{tools.length ? `（${tools.length}）` : ""}</TabsTrigger>
               </TabsList>
               <TabsContent value="config" className="min-h-0 flex-1 overflow-y-auto">
                 {renderForm()}
                 <div className="flex gap-2 pt-2 pb-6">
                   <Button onClick={saveForm} disabled={saving}>
-                    保存
+                    {tfNow("common.save", "保存")}
                   </Button>
                 </div>
               </TabsContent>
@@ -901,7 +900,7 @@ export default function MCPPage() {
               {renderForm()}
               <div className="pt-2 pb-6">
                 <Button onClick={saveForm} disabled={saving}>
-                  <PlusIcon /> 添加
+                  <PlusIcon /> {tfNow("ntf.i102", "添加")}
                 </Button>
               </div>
             </div>
@@ -918,9 +917,9 @@ export default function MCPPage() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>删除 MCP 服务器「{pendingDelete?.name}」？</AlertDialogTitle>
+            <AlertDialogTitle>{tfNow("mcp.i049", "删除 MCP 服务器「")}{pendingDelete?.name}」？</AlertDialogTitle>
             <AlertDialogDescription>
-              将移除该服务器及其全部工具发现结果；引用其工具的 Agent 会立即失去这些工具。此操作不可撤销。
+              {tfNow("mcp.i050", "将移除该服务器及其全部工具发现结果；引用其工具的 Agent 会立即失去这些工具。此操作不可撤销。")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

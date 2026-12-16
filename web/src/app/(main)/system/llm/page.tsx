@@ -165,11 +165,10 @@ function PoolSheet({
       <SheetContent side="right" className="flex flex-col gap-0 p-0 data-[side=right]:sm:max-w-lg">
         <SheetHeader className="px-4">
           <SheetTitle className="flex items-center gap-2">
-            <ZapIcon className="size-4" /> LLM 轮询 · 故障转移
+            <ZapIcon className="size-4" /> {tfNow("llm.i305", "LLM 轮询 · 故障转移")}
           </SheetTitle>
           <SheetDescription>
-            开启后，<b>{tfNow("llm.i276", "未指定模型")}</b>的 Agent 在当前配置不可用（余额不足 / Key 失效 / 限流 /
-            服务异常）时自动切到下一个配置。
+            {tfNow("llm.i306", "开启后，")}<b>{tfNow("llm.i276", "未指定模型")}</b>{tfNow("llm.i307", "的 Agent 在当前配置不可用（余额不足 / Key 失效 / 限流 /服务异常）时自动切到下一个配置。")}
           </SheetDescription>
         </SheetHeader>
 
@@ -195,8 +194,7 @@ function PoolSheet({
                 <div className="grid gap-0.5">
                   <Label className="text-sm">{tfNow("llm.i280", "指定模型失败时也兜底")}</Label>
                   <p className="text-muted-foreground text-xs">
-                    默认关闭：Agent 或任务指定了某个配置就只用它，失败即失败（不会悄悄换成别的模型）。
-                    开启后，指定的配置失败时也会回落到下面的轮询链。
+                    {tfNow("llm.i308", "默认关闭：Agent 或任务指定了某个配置就只用它，失败即失败（不会悄悄换成别的模型）。开启后，指定的配置失败时也会回落到下面的轮询链。")}
                   </p>
                 </div>
                 <Switch
@@ -214,13 +212,13 @@ function PoolSheet({
                   <Label className="text-sm">{tfNow("llm.i282", "轮询顺序")}</Label>
                   {tripped.length > 0 && (
                     <Button size="sm" variant="ghost" onClick={() => void recover()}>
-                      <RotateCcwIcon /> 全部恢复
+                      <RotateCcwIcon /> {tfNow("llm.i309", "全部恢复")}
                     </Button>
                   )}
                 </div>
                 {inChain.length < 2 && (
                   <p className="text-muted-foreground text-xs">
-                    当前只有 {inChain.length} 个可用配置，轮询不会生效——至少需要 2 个已填 API Key 且参与轮询的配置。
+                    {tfNow("llm.i310", "当前只有")} {inChain.length} {tfNow("llm.i311", "个可用配置，轮询不会生效——至少需要 2 个已填 API Key 且参与轮询的配置。")}
                   </p>
                 )}
                 {chain.map((m) => {
@@ -242,16 +240,16 @@ function PoolSheet({
                         <span className="font-medium">{m.name}</span>
                         {m.active && (
                           <Badge variant="outline" className="border-amber-400/50 text-amber-500">
-                            激活
+                            {tfNow("ag.i178", "激活")}
                           </Badge>
                         )}
                         {excluded && <Badge variant="outline">{tfNow("llm.i141", "不参与轮询")}</Badge>}
                         <div className="ml-auto flex items-center gap-2">
                           {m.state === "tripped" && m.cooldown_secs > 0 && (
-                            <span className="text-muted-foreground text-xs">冷却 {cooldownText(m.cooldown_secs)}</span>
+                            <span className="text-muted-foreground text-xs">{tfNow("llm.i312", "冷却")} {cooldownText(m.cooldown_secs)}</span>
                           )}
                           {m.state === "degraded" && (
-                            <span className="text-muted-foreground text-xs">连续失败 {m.fails} 次</span>
+                            <span className="text-muted-foreground text-xs">{tfNow("llm.i313", "连续失败")} {m.fails} {tfNow("llm.i314", "次")}</span>
                           )}
                           {m.state !== "ok" && (
                             <Button
@@ -269,7 +267,7 @@ function PoolSheet({
                       </div>
                       <div className="flex flex-wrap items-center gap-x-3 pl-7 text-muted-foreground text-xs">
                         <code className="truncate font-mono">{m.model}</code>
-                        {!m.active && <span>优先级 {m.priority}</span>}
+                        {!m.active && <span>{tfNow("icept.i084", "优先级")} {m.priority}</span>}
                       </div>
                       {m.last_error && (
                         <p className="truncate pl-7 font-mono text-muted-foreground text-xs" title={m.last_error}>
@@ -281,15 +279,13 @@ function PoolSheet({
                 })}
                 {chain.length === 0 && (
                   <div className="rounded-lg border border-dashed p-4 text-center text-muted-foreground text-sm">
-                    暂无配置
+                    {tfNow("llm.i315", "暂无配置")}
                   </div>
                 )}
               </div>
 
               <div className="rounded-lg border border-dashed p-3 text-muted-foreground text-xs leading-relaxed">
-                激活配置恒为第 1 顺位，其余按优先级从高到低（在各配置里设置）。某个配置失败后进入冷却 （60s → 5min →
-                30min），冷却期内被跳过，恢复后自动切回。上下文窗口装不下当前请求的配置会被跳过。 指定了模型的 Agent
-                与任务默认不参与轮询。
+                {tfNow("llm.i316", "激活配置恒为第 1 顺位，其余按优先级从高到低（在各配置里设置）。某个配置失败后进入冷却 （60s → 5min →30min），冷却期内被跳过，恢复后自动切回。上下文窗口装不下当前请求的配置会被跳过。 指定了模型的 Agent与任务默认不参与轮询。")}
               </div>
             </>
           )}
@@ -509,7 +505,7 @@ export default function LLMPage() {
                                 visionSource: VISION_SOURCE_LABELS[p.vision_source ?? "default"] ?? p.vision_source,
                               })}
                             >
-                              视觉
+                              {tfNow("llm.i317", "视觉")}
                             </Badge>
                           )}
                           <Badge variant="outline" className={cn("ml-auto", h.cls)} title={h.hint}>
@@ -525,9 +521,9 @@ export default function LLMPage() {
                       <span>
                         {p.rate_per_second}/s · {p.rate_per_minute}/min
                       </span>
-                      {p.proxy && <span className="truncate">代理 {p.proxy}</span>}
+                      {p.proxy && <span className="truncate">{tfNow("llm.i318", "代理")} {p.proxy}</span>}
                       {p.reasoning_effort && (
-                        <span>思考 {p.reasoning_effort === "off" ? tfNow("llm.i294", "关") : p.reasoning_effort}</span>
+                        <span>{tfNow("llm.i319", "思考")} {p.reasoning_effort === "off" ? tfNow("llm.i294", "关") : p.reasoning_effort}</span>
                       )}
                       {/* 轮询相关的两个字段只在轮询开着时才有意义，关着时不占版面 */}
                       {poolOn &&
@@ -535,7 +531,7 @@ export default function LLMPage() {
                         (p.pool_exclude ? (
                           <span>{tfNow("llm.i141", "不参与轮询")}</span>
                         ) : (
-                          <span>优先级 {p.priority ?? 0}</span>
+                          <span>{tfNow("icept.i084", "优先级")} {p.priority ?? 0}</span>
                         ))}
                     </div>
 

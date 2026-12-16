@@ -545,7 +545,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
           <CardTitle className="flex items-center gap-2 text-base">
             <ListChecksIcon className="size-4 text-primary" /> {t("ov.goalsTitle")}
             <span className="font-normal text-muted-foreground text-xs">
-              （最终可核验的目标，共 {goals.length} 条；新增/修改会通知规划者并复活任务）
+              {tfNow("tasks.i632", "（最终可核验的目标，共")} {goals.length} {tfNow("tasks.i633", "条；新增/修改会通知规划者并复活任务）")}
             </span>
           </CardTitle>
         </CardHeader>
@@ -573,7 +573,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
               disabled={goalBusy}
             />
             <Button size="sm" variant="outline" disabled={goalBusy || !goalText.trim()} onClick={() => void addGoal()}>
-              <PlusIcon className="size-3.5" /> 添加
+              <PlusIcon className="size-3.5" /> {tfNow("ntf.i102", "添加")}
             </Button>
             {goalErr && <span className="text-destructive text-xs">{goalErr}</span>}{" "}
           </div>
@@ -670,7 +670,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
           <CardTitle className="flex items-center gap-2 text-base">
             <ShieldAlertIcon className="size-4 text-warning" /> {t("ov.constraintsTitle")}
             <span className="font-normal text-muted-foreground text-xs">
-              （框定 planner/worker 的探索边界，共 {constraints.length} 条；改动下一轮规划生效）
+              {tfNow("tasks.i634", "（框定 planner/worker 的探索边界，共")} {constraints.length} {tfNow("tasks.i635", "条；改动下一轮规划生效）")}
             </span>
           </CardTitle>
         </CardHeader>
@@ -701,7 +701,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
               disabled={conBusy || !conText.trim()}
               onClick={() => void addConstraint()}
             >
-              <PlusIcon className="size-3.5" /> 添加
+              <PlusIcon className="size-3.5" /> {tfNow("ntf.i102", "添加")}
             </Button>
             {conErr && <span className="text-destructive text-xs">{conErr}</span>}
           </div>
@@ -783,7 +783,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
             </div>
           ) : (
             <p className="text-muted-foreground text-sm">
-              暂无操作约束。建任务时会自动从描述/目标抽取；也可在此手动增删改，用来框定「允许/禁止做哪些操作」。
+              {tfNow("tasks.i636", "暂无操作约束。建任务时会自动从描述/目标抽取；也可在此手动增删改，用来框定「允许/禁止做哪些操作」。")}
             </p>
           )}
         </CardContent>
@@ -830,7 +830,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
           <CardTitle className="flex items-center gap-2 text-base">
             <CoinsIcon className="size-4 text-warning" /> {t("ov.tokenTitle")}
             <span className="font-normal text-muted-foreground text-xs">
-              （按模型统计
+              {tfNow("tasks.i637", "（按模型统计")}
               {tokenTotals.calls > 0 ? tfNow("tasks.i109", "，共 {calls} 次调用", { calls: tokenTotals.calls }) : ""}）
             </span>
           </CardTitle>
@@ -904,7 +904,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
           <CardTitle className="flex items-center gap-2 text-base">
             <ShieldCheckIcon className="size-4 text-success" /> {t("ov.scopeTitle")}
             <span className="font-normal text-muted-foreground text-xs">
-              （覆盖度分母 + 授权边界，共 {scope.length} 条
+              {tfNow("tasks.i638", "（覆盖度分母 + 授权边界，共")} {scope.length} {tfNow("traffic.totalUnit", "条")}
               {scope.some((s) => s.state === "pending" && s.task_id.toString() === taskId)
                 ? tfNow("tasks.i114", "，{length} 条待批准", {
                     length: scope.filter((s) => s.state === "pending" && s.task_id.toString() === taskId).length,
@@ -958,7 +958,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
               disabled={scopeBusy || !scopeValueInput.trim()}
               onClick={() => void addScope()}
             >
-              <PlusIcon className="size-3.5" /> 添加
+              <PlusIcon className="size-3.5" /> {tfNow("ntf.i102", "添加")}
             </Button>
             {scopeErr && <span className="text-destructive text-xs">{scopeErr}</span>}
           </div>
@@ -994,7 +994,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
                         disabled={scopeBusy}
                         onClick={() => void reviewScope(row, true)}
                       >
-                        批准
+                        {tfNow("assets.approve", "批准")}
                       </Button>
                       <Button
                         size="sm"
@@ -1003,7 +1003,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
                         disabled={scopeBusy}
                         onClick={() => void reviewScope(row, false)}
                       >
-                        拒绝
+                        {tfNow("assets.reject", "拒绝")}
                       </Button>
                     </>
                   ) : null}
@@ -1034,14 +1034,13 @@ export function OverviewTab({ taskId }: { taskId: string }) {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <ShieldAlertIcon className="size-4 text-warning" /> 资产隔离区
+              <ShieldAlertIcon className="size-4 text-warning" /> {tfNow("tasks.i639", "资产隔离区")}
               <span className="font-normal text-muted-foreground text-xs">
-                （{quarantine.length} 条越界资产，未挂到本任务）
+                （{quarantine.length} {tfNow("tasks.i640", "条越界资产，未挂到本任务）")}
               </span>
             </CardTitle>
             <CardDescription>
-              这些资产只登记为全局资产，不参与本任务覆盖与派发。如确属目标，请先在「测试范围」申请并等待批准，再让 Agent
-              重新登记。
+              {tfNow("tasks.i641", "这些资产只登记为全局资产，不参与本任务覆盖与派发。如确属目标，请先在「测试范围」申请并等待批准，再让 Agent重新登记。")}
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-1.5">
@@ -1071,7 +1070,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <ActivityIcon className="size-4 text-info" /> 心跳
+            <ActivityIcon className="size-4 text-info" /> {tfNow("tasks.i642", "心跳")}
           </CardTitle>
         </CardHeader>
         <CardContent className="grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -1097,7 +1096,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
           </div>
           <div>
             <div className="text-muted-foreground text-xs">
-              目标 {task?.goals_met ?? 0}/{task?.goals_total ?? 0}
+              {tfNow("nav.domain.targets", "目标")} {task?.goals_met ?? 0}/{task?.goals_total ?? 0}
             </div>
             <Progress value={goalsPct} className="mt-2" />
           </div>
@@ -1118,7 +1117,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-sm">
-              <TargetIcon className="size-4" /> 进行中意图
+              <TargetIcon className="size-4" /> {tfNow("tasks.i643", "进行中意图")}
             </CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-2">
@@ -1137,7 +1136,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-sm">
-              <AlertTriangleIcon className="size-4 text-warning" /> 需要关注
+              <AlertTriangleIcon className="size-4 text-warning" /> {tfNow("tasks.i644", "需要关注")}
             </CardTitle>
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-3 text-sm">
@@ -1163,7 +1162,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-sm">
-              <BugIcon className="size-4 text-destructive" /> 最近发现
+              <BugIcon className="size-4 text-destructive" /> {tfNow("tasks.i645", "最近发现")}
             </CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-2">
@@ -1186,12 +1185,12 @@ export function OverviewTab({ taskId }: { taskId: string }) {
         <Card className="border-destructive/30">
           <CardHeader className="flex-row items-center justify-between gap-2 space-y-0">
             <CardTitle className="flex items-center gap-2 text-sm">
-              <AlertTriangleIcon className="size-4 text-destructive" /> 被拦/出错意图
-              <span className="font-normal text-muted-foreground text-xs">（共 {blocked.length} 条，可重跑）</span>
+              <AlertTriangleIcon className="size-4 text-destructive" /> {tfNow("tasks.i646", "被拦/出错意图")}
+              <span className="font-normal text-muted-foreground text-xs">{tfNow("tasks.i647", "（共")} {blocked.length} {tfNow("tasks.i648", "条，可重跑）")}</span>
             </CardTitle>
             <Button size="sm" variant="outline" disabled={rerunning.has("__all__")} onClick={() => void rerunAll()}>
               <RefreshCwIcon className={`size-3.5 ${rerunning.has("__all__") ? "animate-spin" : ""}`} />
-              全部重跑
+              {tfNow("tasks.i649", "全部重跑")}
             </Button>
           </CardHeader>
           <CardContent className="flex flex-col gap-2">
@@ -1207,13 +1206,13 @@ export function OverviewTab({ taskId }: { taskId: string }) {
                   onClick={() => void rerunOne(i.id)}
                 >
                   <RefreshCwIcon className={`size-3 ${rerunning.has(i.id) ? "animate-spin" : ""}`} />
-                  重跑
+                  {tfNow("tasks.i650", "重跑")}
                 </Button>
               </div>
             ))}
             {blocked.length > 20 && (
               <p className="text-muted-foreground text-xs">
-                仅显示前 20 条，点「全部重跑」处理剩余 {blocked.length - 20} 条。
+                {tfNow("tasks.i651", "仅显示前 20 条，点「全部重跑」处理剩余")} {blocked.length - 20} {tfNow("tasks.i652", "条。")}
               </p>
             )}
           </CardContent>
@@ -1363,9 +1362,9 @@ function TaskInterceptRulesCard({ taskId }: { taskId: string }) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <ShieldCheckIcon className="size-4 text-sky-500" /> 任务级资产拦截 / 允许
+          <ShieldCheckIcon className="size-4 text-sky-500" /> {tfNow("tasks.i653", "任务级资产拦截 / 允许")}
           <span className="font-normal text-muted-foreground text-xs">
-            （仅本任务生效，不进全局；先拦截后允许，共 {rules.length} 条）
+            {tfNow("tasks.i654", "（仅本任务生效，不进全局；先拦截后允许，共")} {rules.length} {tfNow("findings.i121", "条）")}
           </span>
         </CardTitle>
       </CardHeader>
@@ -1401,7 +1400,7 @@ function TaskInterceptRulesCard({ taskId }: { taskId: string }) {
             disabled={busy}
           />
           <Button size="sm" variant="outline" disabled={busy || !newPattern.trim()} onClick={() => void add()}>
-            <PlusIcon className="size-3.5" /> 添加
+            <PlusIcon className="size-3.5" /> {tfNow("ntf.i102", "添加")}
           </Button>
           {err && <span className="text-red-500 text-xs">{err}</span>}
         </div>
@@ -1508,7 +1507,7 @@ function TaskInterceptRulesCard({ taskId }: { taskId: string }) {
           </div>
         ) : (
           <p className="text-muted-foreground text-sm">
-            暂无任务级规则。「拦截」命中即禁止测试；「允许」为白名单——配置后本任务只允许命中允许规则的资产（未配置则不启用白名单）。
+            {tfNow("tasks.i655", "暂无任务级规则。「拦截」命中即禁止测试；「允许」为白名单——配置后本任务只允许命中允许规则的资产（未配置则不启用白名单）。")}
           </p>
         )}
       </CardContent>
@@ -1745,13 +1744,12 @@ function TaskProgramProfileCard({ taskId }: { taskId: string }) {
             )}
             <CollapsibleTrigger asChild>
               <Button variant="ghost" size="sm" className="ml-auto h-7 gap-1 px-2">
-                <ChevronDownIcon className="size-3.5" /> 配置
+                <ChevronDownIcon className="size-3.5" /> {tfNow("mcp.i033", "配置")}
               </Button>
             </CollapsibleTrigger>
           </CardTitle>
           <CardDescription>
-            平台/handle、公开 scope、excluded、允许的扫描器、目标 RPS 与 dry-run。保存后下一次 Agent
-            装配生效，不中断正在运行的 run。
+            {tfNow("tasks.i656", "平台/handle、公开 scope、excluded、允许的扫描器、目标 RPS 与 dry-run。保存后下一次 Agent装配生效，不中断正在运行的 run。")}
           </CardDescription>
         </CardHeader>
         <CollapsibleContent>
@@ -1893,11 +1891,11 @@ function TaskProgramProfileCard({ taskId }: { taskId: string }) {
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <label className="flex items-center gap-2 text-sm">
                 <Switch checked={form.dryRun} onCheckedChange={(v) => setForm({ ...form, dryRun: v })} />
-                dry-run（原生 http_request 拒绝写方法）
+                {tfNow("tasks.i657", "dry-run（原生 http_request 拒绝写方法）")}
               </label>
               <label className="flex items-center gap-2 text-sm">
                 <Switch checked={form.allowRace} onCheckedChange={(v) => setForm({ ...form, allowRace: v })} />
-                允许竞态/条件竞争
+                {tfNow("tasks.i658", "允许竞态/条件竞争")}
               </label>
               <div className="ml-auto flex gap-2">
                 <Button
@@ -1909,7 +1907,7 @@ function TaskProgramProfileCard({ taskId }: { taskId: string }) {
                   }}
                   disabled={saving}
                 >
-                  清除
+                  {tfNow("tasks.i620", "清除")}
                 </Button>
                 <Button size="sm" onClick={() => void save()} disabled={saving || loading}>
                   {saving ? tfNow("common.saving", "保存中…") : tfNow("common.save", "保存")}
@@ -1917,9 +1915,7 @@ function TaskProgramProfileCard({ taskId }: { taskId: string }) {
               </div>
             </div>
             <p className="text-muted-foreground text-xs">
-              Scope 不是授权范围的替代品：实际可测范围仍以 task_scope/约束为准；excluded 命中即不得测试。
-              RPS/dry-run/host allow-deny/时间窗/并发只对原生 http_request/session_login 硬生效； Bash/MCP
-              没有统一请求入口，按提示词自律，不应把它当成完整硬边界。
+              {tfNow("tasks.i659", "Scope 不是授权范围的替代品：实际可测范围仍以 task_scope/约束为准；excluded 命中即不得测试。RPS/dry-run/host allow-deny/时间窗/并发只对原生 http_request/session_login 硬生效； Bash/MCP没有统一请求入口，按提示词自律，不应把它当成完整硬边界。")}
             </p>
           </CardContent>
         </CollapsibleContent>
@@ -1989,11 +1985,11 @@ function TaskEgressCard({ taskId, status }: { taskId: string; status?: string })
             disabled={busy}
             onClick={() => void load()}
           >
-            <RefreshCwIcon className={busy ? "size-3.5 animate-spin" : "size-3.5"} /> 刷新
+            <RefreshCwIcon className={busy ? "size-3.5 animate-spin" : "size-3.5"} /> {tfNow("common.refresh", "刷新")}
           </Button>
         </CardTitle>
         <CardDescription>
-          来自任务构建时实际注入的出口快照（非实时）；系统设置变更后，任务下次构建 Agent 时才刷新。
+          {tfNow("tasks.i660", "来自任务构建时实际注入的出口快照（非实时）；系统设置变更后，任务下次构建 Agent 时才刷新。")}
           {capturedAt ? tfNow("tasks.i180", " 构建于 {capturedat}。", { capturedat: capturedAt }) : ""}
         </CardDescription>
       </CardHeader>
@@ -2004,7 +2000,7 @@ function TaskEgressCard({ taskId, status }: { taskId: string; status?: string })
         )}
         {data && !data.built && (
           <p className="text-muted-foreground text-sm">
-            尚未记录构建快照——任务首次运行并构建 Agent 后生成；归档/恢复后的任务需下次运行才会重新记录。
+            {tfNow("tasks.i661", "尚未记录构建快照——任务首次运行并构建 Agent 后生成；归档/恢复后的任务需下次运行才会重新记录。")}
           </p>
         )}
         {data && data.built && data.compatible === false && (
@@ -2041,7 +2037,7 @@ function TaskEgressCard({ taskId, status }: { taskId: string; status?: string })
                 )}
                 {snapshot.egress.kind === "proxy_pool" && (
                   <span className="text-muted-foreground text-xs">
-                    轮换策略 {poolStrategyText(snapshot.pool.strategy)} · 可用 {snapshot.pool.available}
+                    {tfNow("prox.i159", "轮换策略")} {poolStrategyText(snapshot.pool.strategy)} {tfNow("tasks.i662", "· 可用")} {snapshot.pool.available}
                   </span>
                 )}
                 {snapshot.egress.kind === "recording_proxy" && (
@@ -2074,7 +2070,7 @@ function TaskEgressCard({ taskId, status }: { taskId: string; status?: string })
                     (fixedValues.length > 1 ? tfNow("tasks.i186", "见明细") : tfNow("tasks.i187", "运行时决定"))}
                 </div>
                 <span className="text-muted-foreground text-xs">
-                  {runtimeUAs.length} 个执行面为运行时默认 · 任务级覆盖：无
+                  {runtimeUAs.length} {tfNow("tasks.i663", "个执行面为运行时默认 · 任务级覆盖：无")}
                 </span>
               </div>
             </div>
@@ -2087,7 +2083,7 @@ function TaskEgressCard({ taskId, status }: { taskId: string; status?: string })
                   </Badge>
                   {snapshot.upstream.kind === "proxy_pool" && (
                     <span className="text-muted-foreground">
-                      轮换策略 {poolStrategyText(snapshot.pool.strategy)} · 可用 {snapshot.pool.available}
+                      {tfNow("prox.i159", "轮换策略")} {poolStrategyText(snapshot.pool.strategy)} {tfNow("tasks.i662", "· 可用")} {snapshot.pool.available}
                     </span>
                   )}
                 </div>
@@ -2109,7 +2105,7 @@ function TaskEgressCard({ taskId, status }: { taskId: string; status?: string })
             </div>
             <Collapsible>
               <CollapsibleTrigger className="flex items-center gap-1 text-muted-foreground text-xs hover:text-foreground">
-                <ChevronDownIcon className="size-3.5" /> 明细（三角色出口 / UA 声明）
+                <ChevronDownIcon className="size-3.5" /> {tfNow("tasks.i664", "明细（三角色出口 / UA 声明）")}
               </CollapsibleTrigger>
               <CollapsibleContent className="mt-2 flex flex-col gap-3">
                 <div className="overflow-x-auto">
@@ -2171,8 +2167,8 @@ function TaskEgressCard({ taskId, status }: { taskId: string; status?: string })
                 </div>
                 <div className="flex flex-col gap-2">
                   <div className="text-muted-foreground text-xs">
-                    {snapshot.ua?.note ?? ""} 平台固定 UA 适用于 {fixedUAs.length} 个执行面，{runtimeUAs.length}{" "}
-                    个执行面为运行时默认。
+                    {snapshot.ua?.note ?? ""} {tfNow("tasks.i665", "平台固定 UA 适用于")} {fixedUAs.length} {tfNow("tasks.i666", "个执行面，")}{runtimeUAs.length}{" "}
+                    {tfNow("tasks.i667", "个执行面为运行时默认。")}
                   </div>
                   <div className="overflow-x-auto">
                     <table className="w-full text-xs">
@@ -2204,11 +2200,11 @@ function TaskEgressCard({ taskId, status }: { taskId: string; status?: string })
                     </table>
                   </div>
                   <div className="text-muted-foreground text-xs">
-                    回执 schema v{snapshot.schema_version}
+                    {tfNow("tasks.i668", "回执 schema v")}{snapshot.schema_version}
                     {snapshot.build_version
                       ? tfNow("tasks.i202", " · 构建版本 {buildVersion}", { buildVersion: snapshot.build_version })
                       : ""}{" "}
-                    · 任务级 UA 覆盖：无
+                    {tfNow("tasks.i669", "· 任务级 UA 覆盖：无")}
                   </div>
                 </div>
               </CollapsibleContent>
@@ -2303,7 +2299,7 @@ function TaskAuthCard({ taskId }: { taskId: string }) {
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center gap-2 text-base">
           <KeyRoundIcon className="size-4 text-primary" /> {t("ov.creds")}
-          {creds.length > 0 ? <Badge variant="secondary">多角色 · {creds.length}</Badge> : null}
+          {creds.length > 0 ? <Badge variant="secondary">{tfNow("tasks.i670", "多角色 ·")} {creds.length}</Badge> : null}
           {creds.length === 0 && cfg?.enabled ? (
             <Badge variant="outline">{tfNow("tasks.i210", "旧单账号")}</Badge>
           ) : null}
@@ -2374,7 +2370,7 @@ function TaskAuthCard({ taskId }: { taskId: string }) {
                       setDialogOpen(true);
                     }}
                   >
-                    编辑
+                    {tfNow("common.edit", "编辑")}
                   </Button>
                   <Button
                     size="sm"
@@ -2382,14 +2378,14 @@ function TaskAuthCard({ taskId }: { taskId: string }) {
                     className="text-destructive"
                     onClick={() => void removeCredential(c)}
                   >
-                    删除
+                    {tfNow("common.delete", "删除")}
                   </Button>
                 </div>
               </div>
             ))}
             {cfg?.enabled ? (
               <p className="text-muted-foreground text-xs">
-                多角色池存在时，旧版单账号配置不会注入 worker；可在多角色池稳定后手动清理旧配置。
+                {tfNow("tasks.i671", "多角色池存在时，旧版单账号配置不会注入 worker；可在多角色池稳定后手动清理旧配置。")}
               </p>
             ) : null}
           </div>
@@ -2626,7 +2622,7 @@ function TaskArtifactsCard({ taskId }: { taskId: string }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <ImageIcon className="size-4 text-primary" /> 证据附件（{list.length}）
+            <ImageIcon className="size-4 text-primary" /> {tfNow("tasks.i672", "证据附件（")}{list.length}）
             <div className="ml-auto flex flex-wrap items-center gap-2">
               <Button size="sm" variant="ghost" disabled={scanning || autoBinding} onClick={() => void autoBind()}>
                 {autoBinding ? tfNow("tasks.i233", "关联中…") : tfNow("tasks.i234", "智能关联")}
@@ -2647,20 +2643,19 @@ function TaskArtifactsCard({ taskId }: { taskId: string }) {
             </div>
           </CardTitle>
           <CardDescription>
-            截图与数据样本来自任务执行过程，全部明文保真展示。数据类证据（JSON/CSV/日志等）点「查看数据」可在线阅读；勾选可批量归属到漏洞，归属后只在该漏洞详情与单漏洞报告中出现。
+            {tfNow("tasks.i673", "截图与数据样本来自任务执行过程，全部明文保真展示。数据类证据（JSON/CSV/日志等）点「查看数据」可在线阅读；勾选可批量归属到漏洞，归属后只在该漏洞详情与单漏洞报告中出现。")}
           </CardDescription>
         </CardHeader>
         {expanded && (
           <CardContent className="flex flex-col gap-4">
             {list.length === 0 && (
               <p className="text-muted-foreground text-sm">
-                暂无证据附件。可点右上「扫描补登记」把历史任务已抓到的图片纳入证据库；新任务会由 worker
-                在取证时自动登记。
+                {tfNow("tasks.i674", "暂无证据附件。可点右上「扫描补登记」把历史任务已抓到的图片纳入证据库；新任务会由 worker在取证时自动登记。")}
               </p>
             )}
             {selected.length > 0 && (
               <div className="flex flex-wrap items-center gap-2 rounded-lg border bg-muted/30 px-3 py-2 text-sm">
-                <span className="font-medium">已选 {selected.length} 项</span>
+                <span className="font-medium">{tfNow("findings.i108", "已选")} {selected.length} {tfNow("common.items", "项")}</span>
                 <NativeSelect
                   size="sm"
                   value={assignTo}
@@ -2679,10 +2674,10 @@ function TaskArtifactsCard({ taskId }: { taskId: string }) {
                 </Button>
                 <Button size="sm" variant="destructive" disabled={deleting} onClick={() => setConfirmDeleteOpen(true)}>
                   <Trash2Icon className="size-3.5" />
-                  删除所选
+                  {tfNow("tasks.i675", "删除所选")}
                 </Button>
                 <Button size="sm" variant="ghost" onClick={() => setSelected([])}>
-                  清空
+                  {tfNow("traffic.i001", "清空")}
                 </Button>
               </div>
             )}
@@ -2699,10 +2694,10 @@ function TaskArtifactsCard({ taskId }: { taskId: string }) {
                   </Button>
                 ))}
                 <Button size="sm" variant="ghost" onClick={selectVisible}>
-                  全选当前
+                  {tfNow("tasks.i676", "全选当前")}
                 </Button>
                 <Button size="sm" variant="ghost" onClick={() => setSelected([])}>
-                  清空
+                  {tfNow("traffic.i001", "清空")}
                 </Button>
               </div>
             )}
@@ -2719,7 +2714,7 @@ function TaskArtifactsCard({ taskId }: { taskId: string }) {
                       {broken[a.id] ? (
                         <span className="flex h-full w-full flex-col items-center justify-center gap-1 p-2 text-center text-[11px] text-muted-foreground">
                           <ImageOffIcon className="size-5" />
-                          无法预览
+                          {tfNow("findings.i116", "无法预览")}
                           <span className="line-clamp-2 break-all">{a.name}</span>
                         </span>
                       ) : (
@@ -2846,7 +2841,7 @@ function TaskArtifactsCard({ taskId }: { taskId: string }) {
                     ) : null}
                     <span className="shrink-0 text-muted-foreground text-xs">{fmtSize(a.size_bytes)}</span>
                     <Button size="sm" variant="outline" onClick={() => setDataPreview(a)}>
-                      查看数据
+                      {tfNow("findings.i115", "查看数据")}
                     </Button>
                     <Button size="sm" variant="ghost" asChild>
                       <a href={downloadUrl(a.id)}>{tfNow("findings.i040", "下载")}</a>
@@ -2939,7 +2934,7 @@ function TaskArtifactsCard({ taskId }: { taskId: string }) {
                 disabled={docPreview.page <= 1}
                 onClick={() => setDocPreview((cur) => (cur ? { ...cur, page: cur.page - 1 } : cur))}
               >
-                <ChevronLeftIcon className="size-3.5" /> 上一页
+                <ChevronLeftIcon className="size-3.5" /> {tfNow("shell.i023", "上一页")}
               </Button>
               <Button
                 size="sm"
@@ -2947,7 +2942,7 @@ function TaskArtifactsCard({ taskId }: { taskId: string }) {
                 disabled={docPreview.page >= (docPreview.artifact.preview_pages ?? 1)}
                 onClick={() => setDocPreview((cur) => (cur ? { ...cur, page: cur.page + 1 } : cur))}
               >
-                下一页 <ChevronRightIcon className="size-3.5" />
+                {tfNow("shell.i024", "下一页")} <ChevronRightIcon className="size-3.5" />
               </Button>
             </div>
           ) : null
@@ -2958,9 +2953,9 @@ function TaskArtifactsCard({ taskId }: { taskId: string }) {
       <AlertDialog open={confirmDeleteOpen} onOpenChange={setConfirmDeleteOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>删除 {selected.length} 项证据附件？</AlertDialogTitle>
+            <AlertDialogTitle>{tfNow("common.delete", "删除")} {selected.length} {tfNow("tasks.i677", "项证据附件？")}</AlertDialogTitle>
             <AlertDialogDescription>
-              记录与落盘文件都会删除，报告中的对应引用会失效，不可恢复。若只是为了释放配额，优先删除大体积且已过验证期的样本。
+              {tfNow("tasks.i678", "记录与落盘文件都会删除，报告中的对应引用会失效，不可恢复。若只是为了释放配额，优先删除大体积且已过验证期的样本。")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

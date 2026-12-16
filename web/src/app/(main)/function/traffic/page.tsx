@@ -411,7 +411,7 @@ export default function TrafficPage() {
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent>
-                      按数据包数量
+                      {tfNow("traffic.i063", "按数据包数量")}
                       {hostCountSortDirection === "desc" ? tfNow("tasks.i091", "倒序") : tfNow("tasks.i090", "正序")}
                     </TooltipContent>
                   </Tooltip>
@@ -784,7 +784,7 @@ export default function TrafficPage() {
                   {detailLoading ? (
                     <div className="flex items-center gap-2 p-5 text-muted-foreground text-xs">
                       <Loader2Icon className="size-3.5 animate-spin" />
-                      加载报文…
+                      {tfNow("traffic.i064", "加载报文…")}
                     </div>
                   ) : (
                     <HttpCodeBlock raw={requestWithHost(detail?.req ?? "", selected)} />
@@ -794,7 +794,7 @@ export default function TrafficPage() {
                   {detailLoading ? (
                     <div className="flex items-center gap-2 p-5 text-muted-foreground text-xs">
                       <Loader2Icon className="size-3.5 animate-spin" />
-                      加载报文…
+                      {tfNow("traffic.i064", "加载报文…")}
                     </div>
                   ) : (
                     <HttpCodeBlock raw={detail?.resp ?? ""} />
@@ -818,28 +818,28 @@ export default function TrafficPage() {
             <AlertDialogDescription>
               {deleteMode === "all" && (
                 <>
-                  将永久删除全部 <span className="font-semibold tabular-nums">{traffic?.count ?? 0}</span>{" "}
-                  条流量记录（含请求/响应原文），忽略当前的筛选条件，此操作不可撤销。已绑定到漏洞的流量证据保存在独立的证据库中，不受影响。
+                  {tfNow("traffic.i065", "将永久删除全部")} <span className="font-semibold tabular-nums">{traffic?.count ?? 0}</span>{" "}
+                  {tfNow("traffic.i066", "条流量记录（含请求/响应原文），忽略当前的筛选条件，此操作不可撤销。已绑定到漏洞的流量证据保存在独立的证据库中，不受影响。")}
                   <br />
                   <span className="text-muted-foreground">
-                    清空后会顺带压实存储，把索引占用的磁盘空间还给系统；这期间流量录制会短暂暂停。
+                    {tfNow("traffic.i067", "清空后会顺带压实存储，把索引占用的磁盘空间还给系统；这期间流量录制会短暂暂停。")}
                   </span>
                 </>
               )}
               {deleteMode === "selected" && (
                 <>
-                  将永久删除 <span className="font-semibold tabular-nums">{selectedHosts.length}</span> 个目标（
+                  {tfNow("assets.i091", "将永久删除")} <span className="font-semibold tabular-nums">{selectedHosts.length}</span> {tfNow("traffic.i068", "个目标（")}
                   <span className="font-mono">
                     {selectedHosts.slice(0, 3).join("、")}
                     {selectedHosts.length > 3 ? "…" : ""}
                   </span>
-                  ）的所有流量记录（含请求/响应原文），此操作不可撤销。
+                  {tfNow("traffic.i069", "）的所有流量记录（含请求/响应原文），此操作不可撤销。")}
                 </>
               )}
               {deleteMode === "filter" && (
                 <>
-                  将永久删除 host 包含 <span className="font-mono font-semibold">{hostQ}</span>{" "}
-                  的所有流量记录（含请求/响应原文），此操作不可撤销。
+                  {tfNow("traffic.i070", "将永久删除 host 包含")} <span className="font-mono font-semibold">{hostQ}</span>{" "}
+                  {tfNow("traffic.i071", "的所有流量记录（含请求/响应原文），此操作不可撤销。")}
                 </>
               )}
             </AlertDialogDescription>

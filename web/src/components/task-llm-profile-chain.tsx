@@ -37,11 +37,11 @@ function ProfileRoleBadge({ index, currentIndex }: { index: number; currentIndex
   if (index < currentIndex) {
     return (
       <Badge variant="outline" title={tfNow("chain.i117", "当前游标之前的配置不会被自动故障转移选中")}>
-        已跳过
+        {tfNow("status.delivery.skipped", "已跳过")}
       </Badge>
     );
   }
-  return <Badge variant="secondary">备用 {index - currentIndex}</Badge>;
+  return <Badge variant="secondary">{tfNow("chain.i224", "备用")} {index - currentIndex}</Badge>;
 }
 
 export function TaskLLMProfileChain({

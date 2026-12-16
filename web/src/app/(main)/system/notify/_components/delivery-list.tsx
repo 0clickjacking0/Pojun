@@ -94,9 +94,9 @@ export function DeliveryList({ channels }: { channels: NotificationChannel[] }) 
           </SelectContent>
         </Select>
         <Button size="sm" variant="outline" onClick={load} disabled={loading}>
-          <RefreshCwIcon className={loading ? "animate-spin" : ""} /> 刷新
+          <RefreshCwIcon className={loading ? "animate-spin" : ""} /> {tfNow("common.refresh", "刷新")}
         </Button>
-        <span className="ml-auto text-muted-foreground text-xs">共 {total} 条</span>
+        <span className="ml-auto text-muted-foreground text-xs">{tfNow("common.total", "共")} {total} {tfNow("traffic.totalUnit", "条")}</span>
       </div>
 
       <Card className="py-0">
@@ -133,7 +133,7 @@ export function DeliveryList({ channels }: { channels: NotificationChannel[] }) 
                       <span className="truncate text-sm">{d.title || tfNow("ntf.i054", "（无标题）")}</span>
                       {d.event_kind === "finding_status_changed" && (
                         <Badge variant="outline" className="shrink-0">
-                          状态变更
+                          {tfNow("ntf.i116", "状态变更")}
                         </Badge>
                       )}
                     </div>
@@ -150,7 +150,7 @@ export function DeliveryList({ channels }: { channels: NotificationChannel[] }) 
                     {/* 只有失败/跳过的才给重发入口：已送达的重发会造成重复推送。 */}
                     {(d.state === "failed" || d.state === "skipped") && (
                       <Button size="sm" variant="outline" onClick={() => retry(d.id)}>
-                        <RotateCcwIcon /> 重发
+                        <RotateCcwIcon /> {tfNow("ntf.i117", "重发")}
                       </Button>
                     )}
                   </TableCell>
@@ -164,13 +164,13 @@ export function DeliveryList({ channels }: { channels: NotificationChannel[] }) 
       {maxPage > 1 && (
         <div className="flex items-center justify-end gap-2">
           <Button size="sm" variant="outline" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
-            上一页
+            {tfNow("shell.i023", "上一页")}
           </Button>
           <span className="text-muted-foreground text-sm">
             {page} / {maxPage}
           </span>
           <Button size="sm" variant="outline" disabled={page >= maxPage} onClick={() => setPage((p) => p + 1)}>
-            下一页
+            {tfNow("shell.i024", "下一页")}
           </Button>
         </div>
       )}

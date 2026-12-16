@@ -290,7 +290,7 @@ export default function NotifyPage() {
           </div>
           <h1 className="font-semibold text-xl tracking-tight">{tfNow("shell.notifications", "通知推送")}</h1>
           <p className="text-muted-foreground text-sm">
-            发现漏洞时推送到钉钉 / 飞书 / 企业微信等渠道 · 每个渠道可独立设推送时机与过滤规则
+            {tfNow("ntf.i105", "发现漏洞时推送到钉钉 / 飞书 / 企业微信等渠道 · 每个渠道可独立设推送时机与过滤规则")}
           </p>
         </div>
         {meta && (
@@ -364,7 +364,7 @@ export default function NotifyPage() {
           </div>
           <div className="sm:col-span-2">
             <Button onClick={saveGlobal} disabled={globalSaving}>
-              保存全局设置
+              {tfNow("ntf.i106", "保存全局设置")}
             </Button>
           </div>
         </CardContent>
@@ -479,7 +479,7 @@ export default function NotifyPage() {
                 </Select>
                 {editing && (
                   <p className="text-muted-foreground text-xs">
-                    渠道类型不可修改——改了类型等于换一套凭据，请新建渠道。
+                    {tfNow("ntf.i107", "渠道类型不可修改——改了类型等于换一套凭据，请新建渠道。")}
                   </p>
                 )}
               </div>
@@ -496,7 +496,7 @@ export default function NotifyPage() {
 
               {fields.length === 0 ? (
                 <p className="text-muted-foreground text-sm">
-                  该渠道的表单尚未定义（前端缺 CHANNEL_FIELDS 条目），请补全后再试。
+                  {tfNow("ntf.i108", "该渠道的表单尚未定义（前端缺 CHANNEL_FIELDS 条目），请补全后再试。")}
                 </p>
               ) : (
                 fields.map((d) => (
@@ -522,7 +522,7 @@ export default function NotifyPage() {
                   </SelectContent>
                 </Select>
                 <p className="text-muted-foreground text-xs">
-                  想做「高危实时、其余汇总」就建两个渠道：一个实时 + 门槛高危，一个汇总 + 不限级别。
+                  {tfNow("ntf.i109", "想做「高危实时、其余汇总」就建两个渠道：一个实时 + 门槛高危，一个汇总 + 不限级别。")}
                 </p>
               </div>
 
@@ -537,7 +537,7 @@ export default function NotifyPage() {
                   onChange={(e) => setF({ ratePerMin: e.target.value })}
                 />
                 <p className="text-muted-foreground text-xs">
-                  留空用渠道默认值；0 表示不限流。超限不会丢消息，只会推迟发送。
+                  {tfNow("ntf.i110", "留空用渠道默认值；0 表示不限流。超限不会丢消息，只会推迟发送。")}
                 </p>
               </div>
 
@@ -571,7 +571,7 @@ export default function NotifyPage() {
                       onChange={(e) => setF({ includeText: e.target.value })}
                     />
                     <p className="text-muted-foreground text-xs">
-                      每行一个关键词，大小写不敏感的子串匹配。留空=全部类型。
+                      {tfNow("ntf.i111", "每行一个关键词，大小写不敏感的子串匹配。留空=全部类型。")}
                     </p>
                   </div>
                   <div className="grid gap-2">
@@ -613,7 +613,7 @@ export default function NotifyPage() {
                       onCheckedChange={(v) => setF({ onStatusChange: v })}
                       aria-label={tfNow("ntf.i101", "接收状态变更")}
                     />
-                    漏洞处置状态变更时也推送（仅实时模式）
+                    {tfNow("ntf.i112", "漏洞处置状态变更时也推送（仅实时模式）")}
                   </div>
                 </div>
               </div>
@@ -624,7 +624,7 @@ export default function NotifyPage() {
                   onCheckedChange={(v) => setF({ enabled: v })}
                   aria-label={tfNow("icept.i020", "启用")}
                 />
-                启用该渠道
+                {tfNow("ntf.i113", "启用该渠道")}
               </div>
             </div>
 
@@ -634,7 +634,7 @@ export default function NotifyPage() {
               </Button>
               {editing && (
                 <Button variant="outline" onClick={testChannel} disabled={testing}>
-                  <SendIcon /> 发送测试消息
+                  <SendIcon /> {tfNow("ntf.i114", "发送测试消息")}
                 </Button>
               )}
             </div>

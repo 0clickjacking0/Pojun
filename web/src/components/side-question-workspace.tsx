@@ -43,7 +43,7 @@ export function SideQuestionButton({ side }: { side: SideQuestions }) {
   return (
     <Button variant="outline" size="sm" onClick={() => side.setOpen(true)} title={tfNow("shell.i106", "/btw 旁路提问")}>
       <MessageCircleQuestionIcon data-icon="inline-start" />
-      旁路提问
+      {tfNow("shell.i123", "旁路提问")}
     </Button>
   );
 }
@@ -80,7 +80,7 @@ function SidePanel({
       <div className="flex items-center gap-2 border-b p-3">
         <div className="min-w-0 flex-1">
           <p className="font-medium">
-            旁路提问 <span className="text-muted-foreground">/btw</span>
+            {tfNow("shell.i123", "旁路提问")} <span className="text-muted-foreground">/btw</span>
           </p>
           <p className="truncate text-muted-foreground text-xs">{label}</p>
         </div>
@@ -106,7 +106,7 @@ function SidePanel({
         {side.snapshot ? (
           <>
             <p>{side.snapshot.model.model}</p>
-            <p>上下文更新于 {new Date(side.snapshot.captured_at).toLocaleString()}</p>
+            <p>{tfNow("shell.i266", "上下文更新于")} {new Date(side.snapshot.captured_at).toLocaleString()}</p>
           </>
         ) : (
           tfNow("shell.i112", "主 Agent 首次运行后即可提问")
@@ -122,7 +122,7 @@ function SidePanel({
       >
         {side.nextCursor > 0 && (
           <Button variant="ghost" size="sm" onClick={() => void side.load(side.nextCursor)}>
-            加载更早的旁路问答
+            {tfNow("shell.i267", "加载更早的旁路问答")}
           </Button>
         )}
         {side.loading && <Skeleton className="h-16 w-full" />}
@@ -144,12 +144,12 @@ function SidePanel({
                 <Badge variant="secondary">{status[item.status]}</Badge>
                 <span className="truncate">{item.model.model}</span>
                 <time dateTime={item.snapshot_at} title={new Date(item.snapshot_at).toLocaleString()}>
-                  上下文 {new Date(item.snapshot_at).toLocaleTimeString()}
+                  {tfNow("shell.i268", "上下文")} {new Date(item.snapshot_at).toLocaleTimeString()}
                 </time>
               </div>
               {item.context?.estimated_input_tokens != null && (
                 <p className="text-muted-foreground text-xs">
-                  最近 {item.context.recent_exchanges} 组问答原文
+                  {tfNow("sk.i047", "最近")} {item.context.recent_exchanges} {tfNow("shell.i269", "组问答原文")}
                   {item.context.history_summarized && tfNow("shell.i115", " · 含早期问答摘要")}
                   {item.context.snapshot_summarized && tfNow("shell.i116", " · 使用主上下文摘要")}
                 </p>
@@ -231,7 +231,7 @@ function SidePanel({
           <AlertDialogHeader>
             <AlertDialogTitle>{tfNow("shell.i121", "清空旁路历史？")}</AlertDialogTitle>
             <AlertDialogDescription>
-              删除当前 Agent 的旁路问答，并停止正在生成的旁路回答。主会话和上下文快照会保留。
+              {tfNow("shell.i270", "删除当前 Agent 的旁路问答，并停止正在生成的旁路回答。主会话和上下文快照会保留。")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -275,7 +275,7 @@ export function SideQuestionWorkspace({
         <DrawerContent className="h-[85svh]">
           <DrawerHeader className="sr-only">
             <DrawerTitle>{tfNow("shell.i123", "旁路提问")}</DrawerTitle>
-            <DrawerDescription>{label} 的独立问答</DrawerDescription>
+            <DrawerDescription>{label} {tfNow("shell.i271", "的独立问答")}</DrawerDescription>
           </DrawerHeader>
           <SidePanel side={side} label={label} composerLayout={composerLayout} />
         </DrawerContent>

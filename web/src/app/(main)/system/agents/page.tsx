@@ -168,7 +168,7 @@ function CreateAgentDialog({ onCreated }: { onCreated: (key: string) => void }) 
         <DialogHeader>
           <DialogTitle>{tfNow("ag.i025", "新建自定义 Agent")}</DialogTitle>
           <DialogDescription>
-            创建一个会话型助手。key 用于内部标识，创建后不可更改；名称与描述用于识别。
+            {tfNow("ag.i197", "创建一个会话型助手。key 用于内部标识，创建后不可更改；名称与描述用于识别。")}
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 py-2">
@@ -209,7 +209,7 @@ function CreateAgentDialog({ onCreated }: { onCreated: (key: string) => void }) 
         </div>
         <DialogFooter>
           <Button onClick={create} disabled={!canCreate}>
-            创建
+            {tfNow("tasks.i503", "创建")}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -247,7 +247,7 @@ export default function AgentsPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Button asChild variant="outline" size="sm">
             <Link href="/system/agents/chain?key=worker">
-              <GitBranchIcon /> 全链路
+              <GitBranchIcon /> {tfNow("ag.i004", "全链路")}
             </Link>
           </Button>
           <CreateAgentDialog

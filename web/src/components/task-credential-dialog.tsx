@@ -190,7 +190,7 @@ export function TaskCredentialDialog({
               : tfNow("tasks.i562", "添加多角色凭据")}
           </DialogTitle>
           <DialogDescription>
-            密码、Token、TOTP 只写入数据库，API 不回显；worker 只看到凭据 ID、角色和健康状态。
+            {tfNow("shell.i273", "密码、Token、TOTP 只写入数据库，API 不回显；worker 只看到凭据 ID、角色和健康状态。")}
           </DialogDescription>
         </DialogHeader>
 
@@ -243,7 +243,7 @@ export function TaskCredentialDialog({
               </label>
               <label className="flex flex-col gap-1.5 text-sm">
                 <span className="text-muted-foreground text-xs">
-                  密码{credential ? tfNow("tasks.i568", "（留空=保持不变）") : ""}
+                  {tfNow("auth.login.password", "密码")}{credential ? tfNow("tasks.i568", "（留空=保持不变）") : ""}
                 </span>
                 <Input
                   type="password"
@@ -279,7 +279,7 @@ export function TaskCredentialDialog({
 
           <label className="flex flex-col gap-1.5 text-sm">
             <span className="text-muted-foreground text-xs">
-              TOTP 密钥（可选）{credential ? tfNow("tasks.i571", "，留空=保持不变") : ""}
+              {tfNow("shell.i274", "TOTP 密钥（可选）")}{credential ? tfNow("tasks.i571", "，留空=保持不变") : ""}
             </span>
             <Input
               type="password"
@@ -328,16 +328,16 @@ export function TaskCredentialDialog({
           </label>
           <label className="flex items-center gap-2 text-sm sm:col-span-2">
             <Switch checked={form.enabled} onCheckedChange={(v) => set("enabled", !!v)} />
-            启用该凭据（关闭后 worker 不会看到）
+            {tfNow("shell.i275", "启用该凭据（关闭后 worker 不会看到）")}
           </label>
         </div>
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)} disabled={saving}>
-            取消
+            {tfNow("common.cancel", "取消")}
           </Button>
           <Button onClick={() => void save()} disabled={saving}>
-            {saving ? <Loader2Icon className="animate-spin" /> : <SaveIcon />} 保存
+            {saving ? <Loader2Icon className="animate-spin" /> : <SaveIcon />} {tfNow("common.save", "保存")}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -462,7 +462,7 @@ export default function AssetsPage() {
                   {companies.length === 0 && (
                     <TableRow>
                       <TableCell colSpan={4} className="py-10 text-center text-muted-foreground text-sm">
-                        还没有企业。
+                        {tfNow("assets.i090", "还没有企业。")}
                         {tf(
                           "assets.emptyCompany",
                           "还没有企业。点击右上角「新增企业」并填写资产范围，系统会自动认领命中的资产。",
@@ -840,8 +840,8 @@ export default function AssetsPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>{tfNow("chat.i046", "确认删除")}</AlertDialogTitle>
             <AlertDialogDescription>
-              将永久删除 <span className="font-semibold tabular-nums">{deleteIds.length}</span>{" "}
-              条资产记录，此操作不可撤销。
+              {tfNow("assets.i091", "将永久删除")} <span className="font-semibold tabular-nums">{deleteIds.length}</span>{" "}
+              {tfNow("assets.i092", "条资产记录，此操作不可撤销。")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -871,7 +871,7 @@ export default function AssetsPage() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>删除企业 · {companyDeleteTarget?.name}</AlertDialogTitle>
+            <AlertDialogTitle>{tfNow("assets.i093", "删除企业 ·")} {companyDeleteTarget?.name}</AlertDialogTitle>
             <AlertDialogDescription asChild>
               <div className="space-y-3">
                 <p>{tfNow("assets.i027", "此操作将永久删除该企业及其资产范围配置，不可撤销。")}</p>
@@ -885,7 +885,7 @@ export default function AssetsPage() {
                     onCheckedChange={(v) => setCompanyDeleteAssets(!!v)}
                   />
                   <span className="text-sm leading-snug">
-                    同时删除该企业下的所有资产
+                    {tfNow("assets.i094", "同时删除该企业下的所有资产")}
                     <span className="block text-muted-foreground text-xs">
                       {tfNow("assets.i028", "不勾选则保留资产，仅取消归属关系")}
                     </span>
@@ -990,7 +990,7 @@ function AssetCard({
               <SelectGroup>
                 {PAGE_SIZES.map((n) => (
                   <SelectItem key={n} value={String(n)}>
-                    {n} / 页
+                    {n} {tfNow("traffic.perPage", "/ 页")}
                   </SelectItem>
                 ))}
               </SelectGroup>
@@ -1122,7 +1122,7 @@ function CompanyDialog({ onSaved }: { onSaved: () => void }) {
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
         <Button size="sm">
-          <BuildingIcon data-icon="inline-start" /> 新增企业
+          <BuildingIcon data-icon="inline-start" /> {tfNow("assets.i036", "新增企业")}
         </Button>
       </SheetTrigger>
       <SheetContent className="w-full! max-w-none! gap-0 p-0 sm:w-[520px]! sm:max-w-[520px]!">
@@ -1148,7 +1148,7 @@ function CompanyDialog({ onSaved }: { onSaved: () => void }) {
         </div>
         <SheetFooter className="flex-row justify-end gap-2 border-t p-4">
           <Button variant="outline" onClick={() => setOpen(false)} disabled={busy}>
-            取消
+            {tfNow("common.cancel", "取消")}
           </Button>
           <Button onClick={submit} disabled={busy || !name.trim() || parsedScope.errors.length > 0}>
             {busy ? tfNow("common.saving", "保存中…") : tfNow("common.save", "保存")}
@@ -1202,14 +1202,14 @@ function EditScopeDialog({ company, onSaved }: { company: Company; onSaved: () =
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="outline" size="sm" className="h-7">
-          编辑
+          {tfNow("common.edit", "编辑")}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>编辑资产范围 · {company.name}</DialogTitle>
+          <DialogTitle>{tfNow("assets.i095", "编辑资产范围 ·")} {company.name}</DialogTitle>
           <DialogDescription>
-            编辑后将替换全部现有范围。ICP 精确匹配资产，企业关键词仅作为 Agent 提示。
+            {tfNow("assets.i096", "编辑后将替换全部现有范围。ICP 精确匹配资产，企业关键词仅作为 Agent 提示。")}
           </DialogDescription>
         </DialogHeader>
         <FieldGroup className="py-2">
@@ -1231,7 +1231,7 @@ function EditScopeDialog({ company, onSaved }: { company: Company; onSaved: () =
         </FieldGroup>
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)} disabled={busy}>
-            取消
+            {tfNow("common.cancel", "取消")}
           </Button>
           <Button onClick={submit} disabled={busy || parsedScope.errors.length > 0}>
             {busy ? tfNow("common.saving", "保存中…") : tfNow("assets.i045", "覆盖保存")}
@@ -1285,12 +1285,12 @@ function AppendScopeDialog({ company, onSaved }: { company: Company; onSaved: ()
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="outline" size="sm" className="h-7">
-          追加
+          {tfNow("assets.i049", "追加")}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>追加资产范围 · {company.name}</DialogTitle>
+          <DialogTitle>{tfNow("assets.i097", "追加资产范围 ·")} {company.name}</DialogTitle>
           <DialogDescription>
             {tfNow("assets.i048", "新范围会追加到现有范围。ICP 精确匹配资产，企业关键词仅作为 Agent 提示。")}
           </DialogDescription>
@@ -1314,7 +1314,7 @@ function AppendScopeDialog({ company, onSaved }: { company: Company; onSaved: ()
         </FieldGroup>
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)} disabled={busy}>
-            取消
+            {tfNow("common.cancel", "取消")}
           </Button>
           <Button onClick={submit} disabled={busy || parsedScope.rules.length === 0 || parsedScope.errors.length > 0}>
             {busy ? tfNow("common.saving", "保存中…") : tfNow("assets.i049", "追加")}

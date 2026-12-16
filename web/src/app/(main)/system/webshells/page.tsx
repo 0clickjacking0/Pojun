@@ -255,20 +255,20 @@ export default function WebShellsPage() {
           <>
             <span className="hidden items-center gap-2 text-xs text-muted-foreground sm:flex">
               <span className="inline-flex items-center gap-1">
-                <HeartPulseIcon className="size-3.5 text-emerald-600" /> 存活 {stats?.alive ?? "—"}
+                <HeartPulseIcon className="size-3.5 text-emerald-600" /> {tfNow("wsh.i014", "存活")} {stats?.alive ?? "—"}
               </span>
-              <span>失联 {stats?.dead ?? "—"}</span>
-              <span>未探活 {stats?.unchecked ?? "—"}</span>
+              <span>{tfNow("wsh.i015", "失联")} {stats?.dead ?? "—"}</span>
+              <span>{tfNow("wsh.i016", "未探活")} {stats?.unchecked ?? "—"}</span>
             </span>
             <Button variant="outline" onClick={() => void probeAll()} disabled={probing}>
               {probing ? <Loader2Icon className="size-4 animate-spin" /> : <HeartPulseIcon className="size-4" />}
-              全部探活
+              {tfNow("wsh.i040", "全部探活")}
             </Button>
             <Button variant="outline" size="icon" onClick={() => void load()} disabled={loading}>
               <RefreshCwIcon className={loading ? "size-4 animate-spin" : "size-4"} />
             </Button>
             <Button onClick={() => setAddOpen(true)}>
-              <PlusIcon className="size-4" /> 登记 WebShell
+              <PlusIcon className="size-4" /> {tfNow("wsh.i025", "登记 WebShell")}
             </Button>
           </>
         }
@@ -305,7 +305,7 @@ export default function WebShellsPage() {
                   <SelectItem value="all">{tfNow("findings.filter.allTasks", "全部任务")}</SelectItem>
                   {Object.entries(stats.by_task).map(([tid, n]) => (
                     <SelectItem key={tid} value={tid}>
-                      任务 #{tid}（{n}）
+                      {tfNow("llm.i299", "任务 #")}{tid}（{n}）
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -439,8 +439,8 @@ export default function WebShellsPage() {
           <DialogHeader>
             <DialogTitle>{tfNow("wsh.i025", "登记 WebShell")}</DialogTitle>
             <DialogDescription>
-              仅用于书面授权主机。模板里用 <code>{"{cmd}"}</code> {tfNow("wsh.i026", "或")} <code>{"{b64}"}</code>{" "}
-              占位；GET 型 shell 可把占位符只写在 URL 上、请求体留空。
+              {tfNow("wsh.i041", "仅用于书面授权主机。模板里用")} <code>{"{cmd}"}</code> {tfNow("wsh.i026", "或")} <code>{"{b64}"}</code>{" "}
+              {tfNow("wsh.i042", "占位；GET 型 shell 可把占位符只写在 URL 上、请求体留空。")}
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-3">
@@ -533,11 +533,11 @@ export default function WebShellsPage() {
       <Dialog open={!!exec} onOpenChange={(o) => !o && setExec(null)}>
         <DialogContent className="sm:max-w-2xl">
           <DialogHeader>
-            <DialogTitle>执行命令 · WebShell#{exec?.id}</DialogTitle>
+            <DialogTitle>{tfNow("wsh.i043", "执行命令 · WebShell#")}{exec?.id}</DialogTitle>
             <DialogDescription>
               <span className="font-mono text-xs break-all">{exec?.url}</span>
               <br />
-              任务 #{exec?.task_id} · {exec?.method} · 命令与输出会写审计；不要贴进报告。
+              {tfNow("llm.i299", "任务 #")}{exec?.task_id} · {exec?.method} {tfNow("wsh.i044", "· 命令与输出会写审计；不要贴进报告。")}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2">
@@ -565,7 +565,7 @@ export default function WebShellsPage() {
       <Dialog open={!!edit} onOpenChange={(o) => !o && setEdit(null)}>
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle>编辑 WebShell#{edit?.id}</DialogTitle>
+            <DialogTitle>{tfNow("wsh.i045", "编辑 WebShell#")}{edit?.id}</DialogTitle>
             <DialogDescription>{tfNow("wsh.i033", "任务绑定不可修改；模板留空表示沿用原模板。")}</DialogDescription>
           </DialogHeader>
           <div className="grid max-h-[70vh] gap-3 overflow-auto pr-1">

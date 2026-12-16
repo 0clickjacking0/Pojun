@@ -51,8 +51,7 @@ export function RevokeSessionsDialog({
         <AlertDialogHeader>
           <AlertDialogTitle>{tfNow("shell.i015", "吊销全部会话？")}</AlertDialogTitle>
           <AlertDialogDescription>
-            所有已登录的设备（包括当前这台）都会被登出，需重新输入密码登录。怀疑 token 泄露但不想改密码时使用；
-            修改密码同样会立即使全部旧会话失效。
+            {tfNow("shell.i171", "所有已登录的设备（包括当前这台）都会被登出，需重新输入密码登录。怀疑 token 泄露但不想改密码时使用；修改密码同样会立即使全部旧会话失效。")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

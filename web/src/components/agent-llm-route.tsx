@@ -198,7 +198,7 @@ export function AgentLLMRoutePanel({ agentKey, active }: { agentKey: string; act
           <p className="text-destructive text-sm">{tfNow("ag.i164", "LLM 路由加载失败")}</p>
           <p className="text-muted-foreground text-xs">{error}</p>
           <Button size="sm" variant="outline" className="mx-auto w-fit" onClick={() => void load("", true)}>
-            <RefreshCwIcon /> 重试
+            <RefreshCwIcon /> {tfNow("common.retry", "重试")}
           </Button>
         </div>
       </div>
@@ -218,7 +218,7 @@ export function AgentLLMRoutePanel({ agentKey, active }: { agentKey: string; act
               {route.scope === "task" ? tfNow("ag.i166", "任务视图") : tfNow("ag.i167", "静态视图")}
             </Badge>
             <span className="text-muted-foreground text-[11px]">
-              快照 {route.observed_at} · 回退状态：
+              {tfNow("shell.i214", "快照")} {route.observed_at} {tfNow("shell.i215", "· 回退状态：")}
               {label(FAILOVER_LABEL, route.failover_state) || tfNow("ag.i159", "未触发")}
             </span>
           </>
@@ -245,7 +245,7 @@ export function AgentLLMRoutePanel({ agentKey, active }: { agentKey: string; act
             </SelectContent>
           </Select>
           <Button size="sm" variant="ghost" onClick={() => void load(taskId)} disabled={loading}>
-            <RefreshCwIcon className={cn(loading && "animate-spin")} /> 刷新
+            <RefreshCwIcon className={cn(loading && "animate-spin")} /> {tfNow("common.refresh", "刷新")}
           </Button>
         </div>
       </div>
@@ -268,7 +268,7 @@ export function AgentLLMRoutePanel({ agentKey, active }: { agentKey: string; act
             <h3 className="font-medium text-xs">{tfNow("ag.i171", "来源优先级（上 → 下）")}</h3>
             {effective ? (
               <p className="text-[11px]">
-                实际生效：
+                {tfNow("shell.i216", "实际生效：")}
                 <span className="font-medium">{label(LAYER_LABEL, effective.layer)}</span>
                 {effective.profile?.name && (
                   <span className="text-muted-foreground">
@@ -362,7 +362,7 @@ export function AgentLLMRoutePanel({ agentKey, active }: { agentKey: string; act
 
           <section className="grid gap-1.5">
             <h3 className="font-medium text-xs">
-              Provider 池（{route.pool.enabled ? tfNow("icept.i057", "已启用") : tfNow("sync.i015", "未启用")} · 包裹{" "}
+              {tfNow("shell.i217", "Provider 池（")}{route.pool.enabled ? tfNow("icept.i057", "已启用") : tfNow("sync.i015", "未启用")} {tfNow("shell.i218", "· 包裹")}{" "}
               {route.pool.wraps}）
             </h3>
             <p className="text-muted-foreground text-[11px]">
@@ -414,11 +414,11 @@ export function AgentLLMRoutePanel({ agentKey, active }: { agentKey: string; act
 
           <section className="grid gap-1">
             <h3 className="font-medium text-xs">{tfNow("ag.i181", "额度转跳规则")}</h3>
-            <p className="text-muted-foreground text-[11px]">触发：{route.failover_policy.trigger}</p>
-            <p className="text-muted-foreground text-[11px]">不触发：{route.failover_policy.does_not_trigger}</p>
-            <p className="text-muted-foreground text-[11px]">推进：{route.failover_policy.advance_rule}</p>
-            <p className="text-muted-foreground text-[11px]">重试/降级：{route.failover_policy.same_provider_retry}</p>
-            <p className="text-muted-foreground text-[11px]">池选路：{route.failover_policy.pool_selection}</p>
+            <p className="text-muted-foreground text-[11px]">{tfNow("shell.i219", "触发：")}{route.failover_policy.trigger}</p>
+            <p className="text-muted-foreground text-[11px]">{tfNow("shell.i220", "不触发：")}{route.failover_policy.does_not_trigger}</p>
+            <p className="text-muted-foreground text-[11px]">{tfNow("shell.i221", "推进：")}{route.failover_policy.advance_rule}</p>
+            <p className="text-muted-foreground text-[11px]">{tfNow("shell.i222", "重试/降级：")}{route.failover_policy.same_provider_retry}</p>
+            <p className="text-muted-foreground text-[11px]">{tfNow("shell.i223", "池选路：")}{route.failover_policy.pool_selection}</p>
           </section>
 
           <section className="grid gap-1.5">
@@ -447,7 +447,7 @@ export function AgentLLMRoutePanel({ agentKey, active }: { agentKey: string; act
               </div>
             ) : (
               <p className="text-muted-foreground text-xs">
-                无记账记录（该任务尚未发生模型调用，或该角色不在 planner / worker / mainagent 记账泳道内）。
+                {tfNow("shell.i224", "无记账记录（该任务尚未发生模型调用，或该角色不在 planner / worker / mainagent 记账泳道内）。")}
               </p>
             )}
             <p className="text-muted-foreground text-[10px]">
@@ -469,11 +469,11 @@ export function AgentLLMRoutePanel({ agentKey, active }: { agentKey: string; act
             </div>
             {route.history.state === "error" ? (
               <div className="rounded border border-destructive/40 p-2 text-xs text-destructive">
-                读取审计失败：{route.history.error || tfNow("llm.i263", "未知错误")}
+                {tfNow("shell.i225", "读取审计失败：")}{route.history.error || tfNow("llm.i263", "未知错误")}
               </div>
             ) : route.history.state === "no_records" ? (
               <div className="rounded border p-2 text-muted-foreground text-xs">
-                没有额度转跳记录；同 provider 重试、thinking 降级与池内转移不写入审计。
+                {tfNow("shell.i226", "没有额度转跳记录；同 provider 重试、thinking 降级与池内转移不写入审计。")}
               </div>
             ) : (
               <div className="grid gap-1">
@@ -503,18 +503,18 @@ export function AgentLLMRoutePanel({ agentKey, active }: { agentKey: string; act
                       </span>
                     ) : (
                       <span className="text-muted-foreground text-[11px]">
-                        该记录缺少转跳元数据（旧版本或外部写入），无法还原前后配置
+                        {tfNow("shell.i227", "该记录缺少转跳元数据（旧版本或外部写入），无法还原前后配置")}
                       </span>
                     )}
                     {t.previous?.effort && (
                       <span className="text-muted-foreground text-[10px]">
-                        旧 effort {t.previous.effort}
+                        {tfNow("shell.i228", "旧 effort")} {t.previous.effort}
                         {t.previous.effort_source === "override" ? tfNow("ag.i192", "（覆盖）") : ""}
                       </span>
                     )}
                     {t.next?.effort && (
                       <span className="text-muted-foreground text-[10px]">
-                        新 effort {t.next.effort}
+                        {tfNow("shell.i229", "新 effort")} {t.next.effort}
                         {t.next.effort_source === "override" ? tfNow("ag.i192", "（覆盖）") : ""}
                       </span>
                     )}
@@ -556,14 +556,13 @@ export function AgentLLMRoutePanel({ agentKey, active }: { agentKey: string; act
                   }
                 }}
               >
-                加载更早
+                {tfNow("shell.i230", "加载更早")}
               </Button>
             )}
           </section>
 
           <p className="text-muted-foreground text-[10px]">
-            不可观测项：池内部转移与同 provider
-            重试不产生审计事件；静态可用性只表示配置完整，未验证连通性；最近一次实际使用来自记账，不代表当前游标。
+            {tfNow("shell.i231", "不可观测项：池内部转移与同 provider重试不产生审计事件；静态可用性只表示配置完整，未验证连通性；最近一次实际使用来自记账，不代表当前游标。")}
           </p>
         </div>
       )}

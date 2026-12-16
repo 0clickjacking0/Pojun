@@ -64,7 +64,7 @@ export function TodoPopover({
       </PopoverTrigger>
       <PopoverContent align="end" className="max-h-80 w-80 overflow-auto p-2">
         <p className="px-1 pb-1 font-medium text-[11px] text-muted-foreground">
-          最近 Todo{loading ? tfNow("shell.i129", " · 加载中…") : ""}
+          {tfNow("shell.i284", "最近 Todo")}{loading ? tfNow("shell.i129", " · 加载中…") : ""}
         </p>
         {err && <p className="px-1 text-destructive text-xs">{err}</p>}
         {todos && todos.length === 0 && !loading && (

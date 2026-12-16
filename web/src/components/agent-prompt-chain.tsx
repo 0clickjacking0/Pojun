@@ -116,7 +116,7 @@ export function AgentPromptChain({
           variant="outline"
           onClick={pc.reload}
         >
-          <RefreshCwIcon className="size-3.5" /> 重试
+          <RefreshCwIcon className="size-3.5" /> {tfNow("common.retry", "重试")}
         </Button>
       </div>
     ) : !pc.chain ? (

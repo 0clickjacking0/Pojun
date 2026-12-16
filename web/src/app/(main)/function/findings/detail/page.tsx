@@ -95,7 +95,7 @@ function FindingRegressionCard({ findingId, readOnly }: { findingId: string; rea
         {loading ? <p className="text-muted-foreground text-sm">{tfNow("common.loading", "加载中…")}</p> : null}
         {!loading && !reg ? (
           <p className="text-muted-foreground text-sm">
-            该漏洞没有可重放的 proof 流量（或验证未通过），未生成回归 spec。需要回归时请先绑定 proof 流量并重新上报。
+            {tfNow("findings.i102", "该漏洞没有可重放的 proof 流量（或验证未通过），未生成回归 spec。需要回归时请先绑定 proof 流量并重新上报。")}
           </p>
         ) : null}
         {reg ? (
@@ -114,7 +114,7 @@ function FindingRegressionCard({ findingId, readOnly }: { findingId: string; rea
               {!safe ? (
                 <label className="flex items-center gap-2 text-xs">
                   <input type="checkbox" checked={allowWrite} onChange={(e) => setAllowWrite(e.target.checked)} />
-                  允许重放状态变更请求（{reg.method}）
+                  {tfNow("findings.i103", "允许重放状态变更请求（")}{reg.method}）
                 </label>
               ) : null}
               <Button
@@ -290,7 +290,7 @@ function FindingDetailInner() {
           <StatusBadge domain="severity" value={finding.severity} dot />
           <StatusBadge domain="finding" value={finding.status} dot />
           {finding.inherited && finding.source_task_id && (
-            <Badge variant="outline">来源任务 #{finding.source_task_id} · 只读</Badge>
+            <Badge variant="outline">{tfNow("findings.i104", "来源任务 #")}{finding.source_task_id} {tfNow("findings.i105", "· 只读")}</Badge>
           )}
         </div>
         <TabsList>
@@ -576,11 +576,11 @@ function FindingShots({ taskId, findingId }: { taskId?: string; findingId: strin
     <Dialog open={pickerOpen} onOpenChange={setPickerOpen}>
       <DialogContent className="max-w-5xl">
         <DialogHeader>
-          <DialogTitle className="text-base">{t("fd.pickFromTask")}（归属到本漏洞）</DialogTitle>
+          <DialogTitle className="text-base">{t("fd.pickFromTask")}{tfNow("findings.i106", "（归属到本漏洞）")}</DialogTitle>
         </DialogHeader>
         {candidates.length === 0 ? (
           <p className="text-muted-foreground text-sm">
-            任务里没有未归属的图片或文档。到任务总览「证据附件」可以先把其他漏洞的图改回任务级，或等待 worker 继续取证。
+            {tfNow("findings.i107", "任务里没有未归属的图片或文档。到任务总览「证据附件」可以先把其他漏洞的图改回任务级，或等待 worker 继续取证。")}
           </p>
         ) : (
           <>
@@ -636,10 +636,10 @@ function FindingShots({ taskId, findingId }: { taskId?: string; findingId: strin
               })}
             </div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-muted-foreground text-xs">已选 {pickSelected.length} 项</span>
+              <span className="text-muted-foreground text-xs">{tfNow("findings.i108", "已选")} {pickSelected.length} {tfNow("common.items", "项")}</span>
               <div className="flex gap-2">
                 <Button size="sm" variant="ghost" onClick={() => setPickSelected([])}>
-                  清空
+                  {tfNow("traffic.i001", "清空")}
                 </Button>
                 <Button size="sm" disabled={picking || pickSelected.length === 0} onClick={() => void applyPick()}>
                   {picking ? tfNow("common.saving", "保存中…") : tfNow("findings.i036", "归属到本漏洞")}
@@ -663,12 +663,12 @@ function FindingShots({ taskId, findingId }: { taskId?: string; findingId: strin
                     length: otherOwn.length,
                   })
                 : tfNow("findings.i038", "本漏洞暂无专属截图或文档。")}
-              任务级证据（目标首页、批次照片等）请到任务总览的「证据附件」查看，也可以直接从任务证据里挑选后归属到本漏洞。
+              {tfNow("findings.i109", "任务级证据（目标首页、批次照片等）请到任务总览的「证据附件」查看，也可以直接从任务证据里挑选后归属到本漏洞。")}
             </span>
             <div className="flex items-center gap-2">
               {dataOwn.length > 0 ? (
                 <Button size="sm" variant="default" onClick={() => setDataPreview(dataOwn[0])}>
-                  查看数据（{dataOwn.length}）
+                  {tfNow("findings.i110", "查看数据（")}{dataOwn.length}）
                 </Button>
               ) : (
                 <Button
@@ -702,7 +702,7 @@ function FindingShots({ taskId, findingId }: { taskId?: string; findingId: strin
             {tf("fd.sceneEvidenceN", "现场证据（{n}）", { n: own.length })}
             <span className="font-normal text-muted-foreground text-xs">
               {" "}
-              · 仅显示归属本漏洞的图片与文档（图片 {images.length} / 文档 {docs.length}）
+              {tfNow("findings.i111", "· 仅显示归属本漏洞的图片与文档（图片")} {images.length} {tfNow("findings.i112", "/ 文档")} {docs.length}）
             </span>
             <Button
               size="sm"
@@ -724,7 +724,7 @@ function FindingShots({ taskId, findingId }: { taskId?: string; findingId: strin
         {dataOwn.length > 0 && (
           <CardContent className="flex flex-col gap-2 border-t pt-4">
             <div className="text-muted-foreground text-xs">
-              数据证据（{dataOwn.length}）：点「查看数据」在线阅读（JSON/CSV 转表格），或下载原件。
+              {tfNow("findings.i113", "数据证据（")}{dataOwn.length}{tfNow("findings.i114", "）：点「查看数据」在线阅读（JSON/CSV 转表格），或下载原件。")}
             </div>
             <div className="flex flex-col divide-y rounded border">
               {dataOwn.map((a) => (
@@ -737,7 +737,7 @@ function FindingShots({ taskId, findingId }: { taskId?: string; findingId: strin
                   </span>
                   <span className="shrink-0 text-muted-foreground text-xs">{(a.size_bytes / 1024).toFixed(0)}KB</span>
                   <Button size="sm" variant="outline" onClick={() => setDataPreview(a)}>
-                    查看数据
+                    {tfNow("findings.i115", "查看数据")}
                   </Button>
                   <Button size="sm" variant="ghost" asChild>
                     <a href={`${api.artifactUrl(taskId!, a.id)}?download=1`}>{tfNow("findings.i040", "下载")}</a>
@@ -761,7 +761,7 @@ function FindingShots({ taskId, findingId }: { taskId?: string; findingId: strin
                   >
                     {broken[a.id] ? (
                       <span className="flex h-full w-full flex-col items-center justify-center gap-1 p-2 text-center text-[11px] text-muted-foreground">
-                        无法预览
+                        {tfNow("findings.i116", "无法预览")}
                         <span className="line-clamp-2 break-all">{a.name}</span>
                       </span>
                     ) : (
@@ -862,7 +862,7 @@ function FindingShots({ taskId, findingId }: { taskId?: string; findingId: strin
                 disabled={docPreview.page <= 1}
                 onClick={() => setDocPreview((cur) => (cur ? { ...cur, page: cur.page - 1 } : cur))}
               >
-                <ChevronLeftIcon className="size-3.5" /> 上一页
+                <ChevronLeftIcon className="size-3.5" /> {tfNow("shell.i023", "上一页")}
               </Button>
               <Button
                 size="sm"
@@ -870,7 +870,7 @@ function FindingShots({ taskId, findingId }: { taskId?: string; findingId: strin
                 disabled={docPreview.page >= (docPreview.artifact.preview_pages ?? 1)}
                 onClick={() => setDocPreview((cur) => (cur ? { ...cur, page: cur.page + 1 } : cur))}
               >
-                下一页 <ChevronRightIcon className="size-3.5" />
+                {tfNow("shell.i024", "下一页")} <ChevronRightIcon className="size-3.5" />
               </Button>
             </div>
           ) : null

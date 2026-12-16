@@ -377,7 +377,7 @@ function ExploreNode({ data, selected }: NodeProps<ExploreRFNode>) {
               className="max-w-32 truncate"
               title={tfNow("shell.i072", "继承自任务 #{sourceTaskId}，只读", { sourceTaskId: n.source_task_id })}
             >
-              来源 #{n.source_task_id}
+              {tfNow("tasks.i622", "来源 #")}{n.source_task_id}
             </Badge>
           ) : showState ? (
             <StatusBadge
@@ -456,7 +456,7 @@ function NodeDetailSheet({
                 </div>
                 {node.inherited && node.source_task_id && (
                   <Badge variant="outline" className="ml-auto shrink-0">
-                    来源任务 #{node.source_task_id} · 只读
+                    {tfNow("findings.i104", "来源任务 #")}{node.source_task_id} {tfNow("findings.i105", "· 只读")}
                   </Badge>
                 )}
               </div>
@@ -492,7 +492,7 @@ function NodeDetailSheet({
                   </DetailRow>
                   {node.inherited && node.source_task_id && (
                     <DetailRow label={tfNow("shell.i074", "来源任务")}>
-                      <span className="font-mono text-xs">#{node.source_task_id}（继承，只读）</span>
+                      <span className="font-mono text-xs">#{node.source_task_id}{tfNow("shell.i252", "（继承，只读）")}</span>
                     </DetailRow>
                   )}
                   <DetailRow label={tfNow("findings.col.time", "时间")}>
@@ -514,7 +514,7 @@ function NodeDetailSheet({
                     )}
                     <section className="border-t pt-3">
                       <h4 className="mb-1.5 font-medium text-muted-foreground text-xs">
-                        压缩的节点（{memberIds.length}）
+                        {tfNow("shell.i253", "压缩的节点（")}{memberIds.length}）
                       </h4>
                       <div className="flex flex-col gap-1.5">
                         {members.map((m) => {
@@ -548,7 +548,7 @@ function NodeDetailSheet({
                         })}
                         {members.length < memberIds.length && (
                           <span className="text-[10px] text-muted-foreground">
-                            另有 {memberIds.length - members.length} 个成员节点未随当前图加载
+                            {tfNow("shell.i254", "另有")} {memberIds.length - members.length} {tfNow("shell.i255", "个成员节点未随当前图加载")}
                           </span>
                         )}
                       </div>

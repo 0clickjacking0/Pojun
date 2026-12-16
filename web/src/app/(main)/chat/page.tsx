@@ -139,7 +139,7 @@ function LiveBadge() {
   return (
     <span className="inline-flex items-center gap-1 rounded bg-info/15 px-1.5 py-0.5 font-medium text-[10px] text-info">
       <span className="size-1 animate-pulse rounded-full bg-info" />
-      实时
+      {tfNow("sessions.live", "实时")}
     </span>
   );
 }
@@ -324,7 +324,7 @@ function LLMProfileRow({
             disabled={disabled}
             className="flex shrink-0 items-center gap-0.5 text-primary text-xs hover:underline disabled:pointer-events-none disabled:opacity-40"
           >
-            更换
+            {tfNow("chat.i049", "更换")}
             <ChevronDownIcon className="size-3" />
           </button>
         </PopoverTrigger>
@@ -344,7 +344,7 @@ function LLMProfileRow({
               selected == null && "bg-accent",
             )}
           >
-            <span className="text-sm">默认{activeDefault ? `（${activeDefault.name}）` : ""}</span>
+            <span className="text-sm">{tfNow("dashboard.defaultBadge", "默认")}{activeDefault ? `（${activeDefault.name}）` : ""}</span>
             {activeDefault && (
               <span className="text-[11px] text-muted-foreground">
                 {activeDefault.format} · {activeDefault.model}
@@ -450,7 +450,7 @@ function DraftChat({
                 {a.name}
                 {!a.builtin && (
                   <Badge variant="outline" className="px-1 py-0 text-[9px]">
-                    自定义
+                    {tfNow("ag.custom", "自定义")}
                   </Badge>
                 )}
               </span>
@@ -798,7 +798,7 @@ function ChatView({
         <span className="hidden shrink-0 font-mono text-muted-foreground text-xs sm:inline">{conv.agent_key}</span>
         {agent && !agent.builtin && (
           <Badge variant="outline" className="shrink-0 px-1.5 py-0 text-[10px]">
-            自定义
+            {tfNow("ag.custom", "自定义")}
           </Badge>
         )}
         {agent?.description && (
@@ -809,7 +809,7 @@ function ChatView({
         <div className="ml-auto flex min-w-0 max-w-full items-center justify-end gap-x-3 gap-y-1 text-muted-foreground text-xs max-sm:w-full max-sm:flex-wrap">
           {tokenTotal.turns > 0 && (
             <span title={tfNow("chat.i012", "agent 循环轮次（模型调用次数）")} className="tabular-nums">
-              {tokenTotal.turns} 轮
+              {tokenTotal.turns} {tfNow("chat.i050", "轮")}
             </span>
           )}
           {tokenTotal.any && (
@@ -971,7 +971,7 @@ const ConversationItem = React.memo(function ConversationItem({
             {conv.running ? (
               <Badge variant="secondary" className="shrink-0 gap-1" title={tfNow("chat.i018", "Agent 正在运行")}>
                 <Spinner className="size-3" aria-hidden="true" />
-                运行中
+                {tfNow("status.task.running", "运行中")}
               </Badge>
             ) : null}
           </div>
@@ -1012,7 +1012,7 @@ const ConversationItem = React.memo(function ConversationItem({
           <DropdownMenuGroup>
             <DropdownMenuItem onSelect={() => onStartRename(conv)}>
               <PencilIcon />
-              重命名
+              {tfNow("tasks.i416", "重命名")}
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => onTogglePinned(conv)}>
               {pinned ? <PinOffIcon /> : <PinIcon />}
@@ -1023,7 +1023,7 @@ const ConversationItem = React.memo(function ConversationItem({
           <DropdownMenuGroup>
             <DropdownMenuItem variant="destructive" onSelect={() => setDeleteOpen(true)}>
               <Trash2Icon />
-              删除
+              {tfNow("common.delete", "删除")}
             </DropdownMenuItem>
           </DropdownMenuGroup>
         </DropdownMenuContent>
@@ -1031,7 +1031,7 @@ const ConversationItem = React.memo(function ConversationItem({
       <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>删除对话「{conv.title || tfNow("chat.i015", "新对话")}」？</AlertDialogTitle>
+            <AlertDialogTitle>{tfNow("chat.i051", "删除对话「")}{conv.title || tfNow("chat.i015", "新对话")}」？</AlertDialogTitle>
             <AlertDialogDescription>{tfNow("chat.i022", "此操作不可撤销。")}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -1470,11 +1470,11 @@ export default function ChatPage() {
                       onClick={() => setBulkDeleteOpen(true)}
                     >
                       <Trash2Icon data-icon="inline-start" />
-                      删除
+                      {tfNow("common.delete", "删除")}
                     </Button>
                   )}
                   <Button size="sm" variant="ghost" onClick={exitSelectionMode}>
-                    完成
+                    {tfNow("c2n.i006", "完成")}
                   </Button>
                 </div>
               ) : (
@@ -1490,7 +1490,7 @@ export default function ChatPage() {
                     disabled={filteredConversations.length === 0}
                   >
                     <ListChecksIcon data-icon="inline-start" />
-                    多选
+                    {tfNow("chat.i052", "多选")}
                   </Button>
                 </div>
               ))}
@@ -1569,7 +1569,7 @@ export default function ChatPage() {
                   className="mt-1 w-full"
                   onClick={() => setVisibleConversationCount((count) => count + CONVERSATION_LIST_PAGE)}
                 >
-                  加载更多
+                  {tfNow("chat.i053", "加载更多")}
                 </Button>
               )}
             </div>
@@ -1618,7 +1618,7 @@ export default function ChatPage() {
       <AlertDialog open={bulkDeleteOpen} onOpenChange={setBulkDeleteOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>删除选中的 {selectedConversationCount} 个对话？</AlertDialogTitle>
+            <AlertDialogTitle>{tfNow("chat.i054", "删除选中的")} {selectedConversationCount} {tfNow("chat.i055", "个对话？")}</AlertDialogTitle>
             <AlertDialogDescription>
               {tfNow("chat.i044", "对话消息和执行记录将一并删除，此操作不可撤销。")}
             </AlertDialogDescription>

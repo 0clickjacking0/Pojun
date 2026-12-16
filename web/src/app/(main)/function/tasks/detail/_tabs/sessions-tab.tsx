@@ -450,7 +450,7 @@ function SessionItem({
         )}
         {s.inherited && s.source_task_id && (
           <Badge variant="outline" className="shrink-0">
-            来源 #{s.source_task_id}
+            {tfNow("tasks.i622", "来源 #")}{s.source_task_id}
           </Badge>
         )}
         <span
@@ -460,7 +460,7 @@ function SessionItem({
         </span>
         {deleted && (
           <Badge variant="outline" className="shrink-0 border-destructive/40 text-destructive">
-            已删除
+            {tfNow("status.intent.deleted", "已删除")}
           </Badge>
         )}
         {hasPending && <ShieldAlertIcon className="size-3.5 shrink-0 text-warning" />}
@@ -472,7 +472,7 @@ function SessionItem({
         {s.live && (
           <span className="inline-flex items-center gap-1 rounded bg-info/15 px-1.5 py-0.5 font-medium text-[10px] text-info">
             <span className="size-1 animate-pulse rounded-full bg-info" />
-            实时
+            {tfNow("sessions.live", "实时")}
           </span>
         )}
       </button>
@@ -515,7 +515,7 @@ function WorkerAssetBadge({ assets }: { assets: IntentAsset[] }) {
     <Tooltip>
       <TooltipTrigger asChild>
         <Badge variant="outline" className="max-w-60 shrink-0 font-normal" title={firstRawLabel}>
-          <span className="truncate">当前资产：{firstLabel}</span>
+          <span className="truncate">{tfNow("tasks.i689", "当前资产：")}{firstLabel}</span>
           {displayAssets.length > 1 && <span className="shrink-0 tabular-nums">+{displayAssets.length - 1}</span>}
         </Badge>
       </TooltipTrigger>
@@ -1797,7 +1797,7 @@ export function SessionsTab({ taskId }: { taskId: string }) {
                   {taskCost ? (
                     <>
                       <br />
-                      成本 ≈ ${Number(taskCost.cost_usd ?? 0).toFixed(2)}（{taskCost.pricing_note}）
+                      {tfNow("tasks.i690", "成本 ≈ $")}{Number(taskCost.cost_usd ?? 0).toFixed(2)}（{taskCost.pricing_note}）
                       {(taskCost.unpriced_models?.length ?? 0) > 0
                         ? tfNow("tasks.i277", " 未定价模型：{join}（成本被低估）", {
                             join: taskCost.unpriced_models.join("、"),
@@ -1908,7 +1908,7 @@ export function SessionsTab({ taskId }: { taskId: string }) {
                                 className={cn("size-3.5 shrink-0 transition-transform", !expanded && "-rotate-90")}
                               />
                               <span className="min-w-0 flex-1 truncate">
-                                来自任务 #{group.sourceTaskId} 的历史（{group.items.length} 条）
+                                {tfNow("tasks.i629", "来自任务 #")}{group.sourceTaskId} {tfNow("tasks.i691", "的历史（")}{group.items.length} {tfNow("findings.i121", "条）")}
                               </span>
                             </button>
                             {expanded &&
@@ -2012,17 +2012,17 @@ export function SessionsTab({ taskId }: { taskId: string }) {
               )}
               {activeAssets && activeAssets.length > 0 && <WorkerAssetBadge assets={activeAssets} />}
               {active.inherited && active.source_task_id && (
-                <Badge variant="outline">来源任务 #{active.source_task_id} · 只读历史</Badge>
+                <Badge variant="outline">{tfNow("findings.i104", "来源任务 #")}{active.source_task_id} {tfNow("tasks.i692", "· 只读历史")}</Badge>
               )}
               {active.live && (
                 <span className="inline-flex items-center gap-1 rounded bg-info/15 px-1.5 py-0.5 font-medium text-[10px] text-info">
                   <span className="size-1 animate-pulse rounded-full bg-info" />
-                  实时
+                  {tfNow("sessions.live", "实时")}
                 </span>
               )}
               {activeState?.hasMore && (
                 <span className="text-[10px] text-muted-foreground" title={tfNow("tasks.i281", "向上滚动加载更早历史")}>
-                  ↑ 更早历史
+                  {tfNow("tasks.i693", "↑ 更早历史")}
                 </span>
               )}
               <div className="ml-auto flex min-w-0 max-w-full items-center justify-end gap-x-3 gap-y-1 text-muted-foreground text-xs max-sm:w-full max-sm:flex-wrap">
@@ -2076,7 +2076,7 @@ export function SessionsTab({ taskId }: { taskId: string }) {
                   <div className="min-w-0">
                     <span className="font-medium text-destructive">{tfNow("tasks.i283", "此意图已被用户删除")}</span>
                     <span className="text-muted-foreground">
-                      （已停止执行，规划者已收到通知；意图与产出保留，可在下方查看历史）
+                      {tfNow("tasks.i694", "（已停止执行，规划者已收到通知；意图与产出保留，可在下方查看历史）")}
                     </span>
                     {dm.deleteReason && (
                       <p className="mt-1 break-words text-foreground">
@@ -2113,19 +2113,19 @@ export function SessionsTab({ taskId }: { taskId: string }) {
                 {showLoader ? (
                   <div className="flex items-center gap-2 pl-9 text-muted-foreground text-xs">
                     <Loader2Icon className="size-3.5 animate-spin" />
-                    加载活动流…
+                    {tfNow("tasks.i695", "加载活动流…")}
                   </div>
                 ) : activeState?.error ? (
                   <div className="flex items-center gap-2 pl-9 text-destructive text-xs">
                     <CircleXIcon className="size-3.5" />
-                    加载失败：{activeState.error}
+                    {tfNow("tasks.i696", "加载失败：")}{activeState.error}
                     <Button
                       size="sm"
                       variant="ghost"
                       className="h-6 px-2 text-xs"
                       onClick={() => loadSession(activeKey)}
                     >
-                      重试
+                      {tfNow("common.retry", "重试")}
                     </Button>
                   </div>
                 ) : activity.length ? (
@@ -2353,22 +2353,21 @@ export function SessionsTab({ taskId }: { taskId: string }) {
         >
           <AlertDialogContent className="max-w-[min(32rem,calc(100vw-2rem))]">
             <AlertDialogHeader>
-              <AlertDialogTitle>删除 Worker #{cancelIntent?.intent_id}？</AlertDialogTitle>
+              <AlertDialogTitle>{tfNow("tasks.i697", "删除 Worker #")}{cancelIntent?.intent_id}？</AlertDialogTitle>
               <AlertDialogDescription className="whitespace-normal break-words">
                 {deleteMode === "hard" ? (
                   <>
                     <strong>{tfNow("tasks.i293", "真删除")}</strong>
                     {tfNow("tasks.i294", "会物理移除该意图，以及")}
                     <strong>{tfNow("tasks.i295", "仅由它支撑")}</strong>
-                    的下游节点（级联到叶子，避免留下孤立数据）；共享节点、目标和任务根事实会保留。
-                    <strong>{tfNow("tasks.i296", "此操作不可恢复。")}</strong>规划者会收到删除通知并据此重新规划。
+                    {tfNow("tasks.i698", "的下游节点（级联到叶子，避免留下孤立数据）；共享节点、目标和任务根事实会保留。")}
+                    <strong>{tfNow("tasks.i296", "此操作不可恢复。")}</strong>{tfNow("tasks.i699", "规划者会收到删除通知并据此重新规划。")}
                   </>
                 ) : (
                   <>
                     <strong>{tfNow("tasks.i297", "假删除")}</strong>
-                    会把该意图置为「已删除」并记录删除原因，意图节点、执行记录、 已登记的事实和漏洞
-                    <strong>{tfNow("tasks.i298", "都会保留")}</strong>。规划者会收到「该意图由用户删除 +
-                    原因」并据此重新规划。
+                    {tfNow("tasks.i700", "会把该意图置为「已删除」并记录删除原因，意图节点、执行记录、 已登记的事实和漏洞")}
+                    <strong>{tfNow("tasks.i298", "都会保留")}</strong>{tfNow("tasks.i701", "。规划者会收到「该意图由用户删除 +原因」并据此重新规划。")}
                   </>
                 )}
               </AlertDialogDescription>
@@ -2400,7 +2399,7 @@ export function SessionsTab({ taskId }: { taskId: string }) {
               </div>
               <div className="grid gap-2">
                 <label htmlFor="cancel-reason" className="font-medium text-sm">
-                  删除原因（必填）
+                  {tfNow("tasks.i702", "删除原因（必填）")}
                 </label>
                 <Textarea
                   id="cancel-reason"
@@ -2434,7 +2433,7 @@ export function SessionsTab({ taskId }: { taskId: string }) {
             <AlertDialogHeader>
               <AlertDialogTitle>{tfNow("tasks.i303", "开启新会话？")}</AlertDialogTitle>
               <AlertDialogDescription className="whitespace-normal break-words">
-                当前会话会被归档（可随时切回），主 Agent 将以干净的上下文继续。任务的图谱、资产、目标不受影响。
+                {tfNow("tasks.i703", "当前会话会被归档（可随时切回），主 Agent 将以干净的上下文继续。任务的图谱、资产、目标不受影响。")}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
