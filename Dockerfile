@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1
 #
 # 运行镜像：装全内置工具，放入在镜像内编译好的 Linux 单二进制。
 # webbuild 阶段做 Next 静态导出，bins 阶段用 go:embed 把前端打进 pojun；
