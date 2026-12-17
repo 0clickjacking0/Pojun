@@ -35,6 +35,7 @@ import { ZoomableImageDialog } from "@/components/zoomable-image-dialog";
 import { api } from "@/lib/api";
 import { findingBackTarget } from "@/lib/finding-navigation";
 import { useT } from "@/lib/i18n/i18n-provider";
+import { displayBuiltinZh } from "@/lib/i18n/builtin-labels";
 import { tfNow } from "@/lib/i18n/now";
 import { statusMeta } from "@/lib/status";
 import type { Finding, FindingRegressionResponse, FindingStatus, Severity, TaskArtifact } from "@/lib/types";
@@ -250,7 +251,7 @@ function FindingDetailInner() {
     );
   }
 
-  const title = finding.name || finding.vulnclass || t("findings.unclassified");
+  const title = finding.name || displayBuiltinZh(finding.vulnclass) || t("findings.unclassified");
 
   return (
     <Tabs value={tab} onValueChange={setTab} className="flex flex-1 flex-col gap-0">
@@ -424,7 +425,7 @@ function FindingDetailInner() {
                 {/* 漏洞类型 */}
                 <FieldRow label={t("fd.fieldType")}>
                   {finding.vulnclass ? (
-                    <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">{finding.vulnclass}</code>
+                    <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">{displayBuiltinZh(finding.vulnclass)}</code>
                   ) : (
                     <span className="text-muted-foreground">—</span>
                   )}

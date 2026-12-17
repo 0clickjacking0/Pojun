@@ -43,6 +43,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { api } from "@/lib/api";
 import { withBase } from "@/lib/base-path";
 import { useT } from "@/lib/i18n/i18n-provider";
+import { displayBuiltinZh } from "@/lib/i18n/builtin-labels";
 import { tfNow } from "@/lib/i18n/now";
 import { getLocalStorageValue, setLocalStorageValue } from "@/lib/local-storage.client";
 import { statusMeta } from "@/lib/status";
@@ -935,7 +936,7 @@ export default function FindingsPage() {
               <SelectItem value="all">{tf("findings.filter.allTypes", "全部类型")}</SelectItem>
               {stats.vulnclasses.map((vc) => (
                 <SelectItem key={vc} value={vc}>
-                  {vc}
+                  {displayBuiltinZh(vc)}
                 </SelectItem>
               ))}
             </SelectContent>

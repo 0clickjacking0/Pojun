@@ -5458,10 +5458,23 @@ func securityHeaders(next http.Handler) http.Handler {
 	})
 }
 
+// writeJSON 是全部 JSON 响应的单一出口：离开进程前对白名单展示字段做
+// 实例语言本地化（见 localize.go）；超大响应（transcript/文件内容）跳过。
 func writeJSON(w http.ResponseWriter, code int, v any) {
+	raw, err := json.Marshal(v)
+	if err == nil && len(raw) <= localizeMaxBytes {
+		var x any
+		if json.Unmarshal(raw, &x) == nil {
+			raw, err = json.Marshal(localizeNode(x, currentUILocale()))
+		}
+	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(code)
-	_ = json.NewEncoder(w).Encode(v)
+	if err != nil {
+		_, _ = w.Write([]byte(`{"error":"encode failed"}`))
+		return
+	}
+	_, _ = w.Write(raw)
 }
 
 func writeErr(w http.ResponseWriter, code int, msg string) {

@@ -37,6 +37,7 @@ import type {
   InterceptReviewInput,
 } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { displayBuiltinZh } from "@/lib/i18n/builtin-labels";
 
 function fmtTime(value?: string) {
   if (!value) return "—";
@@ -403,7 +404,7 @@ export function ApprovalDetail({
         <div className="flex min-w-0 flex-col gap-3">
           <CodeBlock
             label={tfNow("icept.i178", "{agent} · 工具请求", {
-              agent: current.agent_name || current.conv_agent_key || "Agent",
+              agent: displayBuiltinZh(current.agent_name || current.conv_agent_key) || "Agent",
             })}
             text={JSON.stringify(row.tool_input ?? {}, null, 2)}
           />
@@ -702,7 +703,7 @@ function ApprovalTable({
                       <ApprovalOrigin row={row} />
                     </span>
                     <span className="truncate text-muted-foreground text-xs">
-                      {row.agent_name || row.conv_agent_key}
+                      {displayBuiltinZh(row.agent_name || row.conv_agent_key)}
                     </span>
                   </div>
                 </TableCell>

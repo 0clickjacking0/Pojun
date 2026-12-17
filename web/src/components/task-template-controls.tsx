@@ -33,6 +33,7 @@ import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetT
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/lib/api";
+import { displayBuiltinZh } from "@/lib/i18n/builtin-labels";
 import { tfNow } from "@/lib/i18n/now";
 import type { AssetInterceptRuleInput, TaskCategory, TaskTemplate } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -235,7 +236,7 @@ function TaskTemplateManager({
                       )}
                       onClick={() => selectTemplate(template)}
                     >
-                      <span className="block truncate font-medium text-sm">{template.name}</span>
+                      <span className="block truncate font-medium text-sm">{displayBuiltinZh(template.name)}</span>
                       <span className="block truncate text-muted-foreground text-xs">{template.description}</span>
                     </button>
                   ))}
@@ -498,9 +499,9 @@ export function TaskTemplateControls({
                 <ComboboxItem key={template.id} value={template}>
                   <LibraryIcon />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium text-sm">{template.name}</p>
+                    <p className="truncate font-medium text-sm">{displayBuiltinZh(template.name)}</p>
                     {template.description && (
-                      <p className="truncate text-muted-foreground text-xs">{template.description}</p>
+                      <p className="truncate text-muted-foreground text-xs">{displayBuiltinZh(template.description)}</p>
                     )}
                   </div>
                 </ComboboxItem>
@@ -523,7 +524,7 @@ export function TaskTemplateControls({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>{tfNow("shell.i282", "使用模板「")}{pendingTemplate?.name}」？</AlertDialogTitle>
+            <AlertDialogTitle>{tfNow("shell.i282", "使用模板「")}{displayBuiltinZh(pendingTemplate?.name ?? "")}」？</AlertDialogTitle>
             <AlertDialogDescription>
               {tfNow("tasks.i600", "当前已填写的描述和目标将被模板内容覆盖。")}
             </AlertDialogDescription>

@@ -38,6 +38,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Spinner } from "@/components/ui/spinner";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useT } from "@/lib/i18n/i18n-provider";
+import { displayBuiltinZh } from "@/lib/i18n/builtin-labels";
 import { tfNow } from "@/lib/i18n/now";
 import { statusMeta } from "@/lib/status";
 import type { ActiveFindingRetest, Finding, FindingStatus, Severity } from "@/lib/types";
@@ -211,11 +212,11 @@ export function FindingsTable({
                         className="truncate font-medium hover:text-primary hover:underline"
                         title={tfNow("findings.i013", "查看发现详情")}
                       >
-                        {f.name || f.vulnclass || t("findings.unclassified")}
+                        {f.name || displayBuiltinZh(f.vulnclass) || t("findings.unclassified")}
                       </Link>
                     ) : (
                       <span className="truncate font-medium">
-                        {f.name || f.vulnclass || t("findings.unclassified")}
+                        {f.name || displayBuiltinZh(f.vulnclass) || t("findings.unclassified")}
                       </span>
                     )}
                     <span className="truncate text-muted-foreground text-xs">{f.summary}</span>
@@ -325,7 +326,7 @@ export function FindingsTable({
                             <AlertDialogDescription className="break-words">
                               「
                               <span className="break-all">
-                                {f.name || f.vulnclass || f.summary || `#${f.finding_id}`}
+                                {f.name || displayBuiltinZh(f.vulnclass) || f.summary || `#${f.finding_id}`}
                               </span>
                               {tfNow("findings.i130", "」将被永久删除， 同时从发现列表、任务发现 Tab 与探索图中移除，此操作不可撤销。")}
                             </AlertDialogDescription>
@@ -351,7 +352,7 @@ export function FindingsTable({
                       {/* 行头为了列宽会截断标题与摘要；展开后补全，保证信息完整。 */}
                       <div className="flex min-w-0 flex-col gap-1">
                         <div className="break-words font-medium">
-                          {f.name || f.vulnclass || tfNow("tasks.uncategorized", "未分类")}
+                          {f.name || displayBuiltinZh(f.vulnclass) || tfNow("tasks.uncategorized", "未分类")}
                         </div>
                         {f.summary && (
                           <p className="whitespace-pre-wrap break-words text-muted-foreground text-xs">{f.summary}</p>
@@ -409,7 +410,7 @@ export function FindingsTable({
                         {f.vulnclass && (
                           <span>
                             {tfNow("findings.i131", "· 类型：")}
-                            <code className="rounded bg-muted px-1.5 py-0.5 font-mono">{f.vulnclass}</code>
+                            <code className="rounded bg-muted px-1.5 py-0.5 font-mono">{displayBuiltinZh(f.vulnclass)}</code>
                           </span>
                         )}
                         {f.param_id && <code className="rounded bg-muted px-1.5 py-0.5 font-mono">{f.param_id}</code>}

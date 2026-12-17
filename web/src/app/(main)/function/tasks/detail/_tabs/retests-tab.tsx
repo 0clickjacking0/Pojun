@@ -18,11 +18,12 @@ import { api } from "@/lib/api";
 import { findingDetailHref } from "@/lib/finding-navigation";
 import { tfNow } from "@/lib/i18n/now";
 import type { Finding, FindingsPage, RetestState } from "@/lib/types";
+import { displayBuiltinZh } from "@/lib/i18n/builtin-labels";
 
 const PAGE_SIZE = 20;
 
 function findingLabel(finding: Finding) {
-  return finding.name?.trim() || finding.vulnclass.trim() || tfNow("tasks.uncategorized", "未分类");
+  return finding.name?.trim() || displayBuiltinZh(finding.vulnclass.trim()) || tfNow("tasks.uncategorized", "未分类");
 }
 
 // 最新复测状态徽标文案（v0.4.27 批量复测配套）。

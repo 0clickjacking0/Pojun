@@ -44,6 +44,7 @@ import { api } from "@/lib/api";
 import { tfNow } from "@/lib/i18n/now";
 import type { KnowledgeEntry, KnowledgeEntryInput, KnowledgeFacets, KnowledgeRetrievalStats } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { displayBuiltinZh } from "@/lib/i18n/builtin-labels";
 
 const PAGE_SIZES = [10, 20, 50, 100];
 
@@ -461,7 +462,7 @@ export default function KnowledgePage() {
             <SelectItem value="all">{tfNow("kb.i021", "全部产品")}</SelectItem>
             {facets.products.map((f) => (
               <SelectItem key={f.value} value={f.value}>
-                {f.value} ({f.count})
+                {displayBuiltinZh(f.value)} ({f.count})
               </SelectItem>
             ))}
           </SelectContent>
@@ -480,7 +481,7 @@ export default function KnowledgePage() {
             <SelectItem value="all">{tfNow("kb.i023", "全部漏洞类")}</SelectItem>
             {facets.vuln_classes.map((f) => (
               <SelectItem key={f.value} value={f.value}>
-                {f.value} ({f.count})
+                {displayBuiltinZh(f.value)} ({f.count})
               </SelectItem>
             ))}
           </SelectContent>
@@ -611,7 +612,7 @@ export default function KnowledgePage() {
                       ))}
                       {(e.vuln_classes ?? []).slice(0, 2).map((c) => (
                         <Badge key={`c-${c}`} variant="outline" className="font-normal text-[10px]">
-                          {c}
+                          {displayBuiltinZh(c)}
                         </Badge>
                       ))}
                     </div>

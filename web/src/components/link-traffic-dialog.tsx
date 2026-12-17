@@ -19,6 +19,7 @@ import { Input } from "@/components/ui/input";
 import { api } from "@/lib/api";
 import { tfNow } from "@/lib/i18n/now";
 import type { Finding, FindingsPage } from "@/lib/types";
+import { displayBuiltinZh } from "@/lib/i18n/builtin-labels";
 
 export function LinkTrafficDialog({
   trafficIds,
@@ -124,7 +125,7 @@ export function LinkTrafficDialog({
             >
               <span className="flex min-w-0 flex-col gap-1">
                 <span>
-                  #{f.finding_id ?? f.id} · {f.name || f.vulnclass}
+                  #{f.finding_id ?? f.id} · {f.name || displayBuiltinZh(f.vulnclass)}
                 </span>
                 <span className="line-clamp-2 text-muted-foreground text-xs">{f.summary}</span>
               </span>
@@ -156,7 +157,7 @@ export function LinkTrafficDialog({
           {selected
             ? tfNow("traffic.i030", "已选漏洞：#{findingId} {vulnclass}", {
                 findingId: selected.finding_id,
-                vulnclass: selected.name || selected.vulnclass,
+                vulnclass: selected.name || displayBuiltinZh(selected.vulnclass),
               })
             : tfNow("traffic.i031", "请选择一个漏洞")}
         </p>

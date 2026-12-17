@@ -21,6 +21,7 @@ import { useStoredSortPreference } from "@/lib/sort-preference";
 import { statusMeta } from "@/lib/status";
 import type { Finding, FindingStatus, Severity } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { displayBuiltinZh } from "@/lib/i18n/builtin-labels";
 
 type FindingSortField = "time";
 
@@ -29,7 +30,7 @@ const FINDING_SORT_PREFERENCE_KEY = "pojun_task_findings_sort";
 
 function findingLabel(finding: Finding): string {
   if (finding.name?.trim()) return finding.name;
-  if (finding.vulnclass?.trim()) return finding.vulnclass;
+  if (finding.vulnclass?.trim()) return displayBuiltinZh(finding.vulnclass);
   return tfNow("tasks.uncategorized", "未分类");
 }
 

@@ -75,6 +75,7 @@ import type {
   TaskQuarantineRow,
   TaskScopeRow,
 } from "@/lib/types";
+import { displayBuiltinZh } from "@/lib/i18n/builtin-labels";
 
 // 紧凑格式化 token 数（12345 → 12.3k，2000000 → 2M）。
 function fmtTokens(n: number): string {
@@ -630,7 +631,7 @@ export function OverviewTab({ taskId }: { taskId: string }) {
                     <span className="min-w-0 flex-1 break-words">{g.text}</span>
                     {g.vulnclass && (
                       <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-muted-foreground text-xs">
-                        {g.vulnclass}
+                        {displayBuiltinZh(g.vulnclass)}
                       </span>
                     )}
                     <Button
@@ -2469,7 +2470,7 @@ function TaskArtifactsCard({ taskId }: { taskId: string }) {
   }, [expanded, taskId]);
   const findingOptions = findings
     .filter((f) => f.finding_id && /^\d+$/.test(String(f.finding_id)))
-    .map((f) => ({ id: String(f.finding_id), label: `#${f.finding_id} ${f.name || f.vulnclass}` }));
+    .map((f) => ({ id: String(f.finding_id), label: `#${f.finding_id} ${f.name || displayBuiltinZh(f.vulnclass)}` }));
   const toggleSelected = (id: number) =>
     setSelected((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]));
   const applyAssignment = async () => {
