@@ -59,6 +59,19 @@ func currentUILocale() string {
 	return "zh-CN"
 }
 
+// hasHanFast 粗扫整个 payload：无 CJK 字节即可完全跳过 unmarshal+遍历。
+// 误判无代价——含其他 CJK 时 LocalizeZh 对未知串原样返回。
+func hasHanFast(raw []byte) bool {
+	for i := 0; i+2 < len(raw); i++ {
+		b := raw[i]
+		// 一-鿿 的 UTF-8 首字节范围 E4..E9；命中即按有中文处理。
+		if b >= 0xE4 && b <= 0xE9 && raw[i+1]&0xC0 == 0x80 && raw[i+2]&0xC0 == 0x80 {
+			return true
+		}
+	}
+	return false
+}
+
 // localizeNode 递归遍历已解析的 JSON 值，翻译白名单字段的字符串。
 func localizeNode(v any, loc string) any {
 	switch t := v.(type) {

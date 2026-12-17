@@ -5462,10 +5462,13 @@ func securityHeaders(next http.Handler) http.Handler {
 // 实例语言本地化（见 localize.go）；超大响应（transcript/文件内容）跳过。
 func writeJSON(w http.ResponseWriter, code int, v any) {
 	raw, err := json.Marshal(v)
-	if err == nil && len(raw) <= localizeMaxBytes {
-		var x any
-		if json.Unmarshal(raw, &x) == nil {
-			raw, err = json.Marshal(localizeNode(x, currentUILocale()))
+	// 两个零成本短路：实例语言是中文，或响应里根本没有中文字节。
+	if err == nil && len(raw) <= localizeMaxBytes && hasHanFast(raw) {
+		if loc := currentUILocale(); loc != "zh-CN" {
+			var x any
+			if json.Unmarshal(raw, &x) == nil {
+				raw, err = json.Marshal(localizeNode(x, loc))
+			}
 		}
 	}
 	w.Header().Set("Content-Type", "application/json")
