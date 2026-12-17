@@ -16,9 +16,6 @@ package server
 //   - 大于 localizeMaxBytes 的响应（transcript/文件内容/LLM 记录）整体跳过。
 
 import (
-	"encoding/json"
-	"net/http"
-
 	"github.com/chu0119/pojun/i18n"
 )
 
