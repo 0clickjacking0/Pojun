@@ -89,6 +89,12 @@ export default function SystemSettingsPage() {
   const [autoFinishMin, setAutoFinishMin] = React.useState("5");
   const [autoFinishCoverage, setAutoFinishCoverage] = React.useState("0");
   const [autoFinishMax, setAutoFinishMax] = React.useState("80");
+  const [autopilotDefault, setAutopilotDefault] = React.useState(true);
+  const [autopilotStall, setAutopilotStall] = React.useState("8");
+  const [autopilotMaxExt, setAutopilotMaxExt] = React.useState("10");
+  const [autopilotWaves, setAutopilotWaves] = React.useState("2");
+  const [intentQueueLimit, setIntentQueueLimit] = React.useState("8");
+  const [intentRequiresGate, setIntentRequiresGate] = React.useState(false);
   const [intentBudgetEnabled, setIntentBudgetEnabled] = React.useState(true);
   const [intentBudgetTokens, setIntentBudgetTokens] = React.useState("3000000");
   const [intentBudgetMinutes, setIntentBudgetMinutes] = React.useState("0");
@@ -154,6 +160,12 @@ export default function SystemSettingsPage() {
     setAutoFinishMin(String(s.auto_finish_min_rounds ?? 5));
     setAutoFinishCoverage(String(s.auto_finish_coverage_pct ?? 0));
     setAutoFinishMax(String(s.auto_finish_max_rounds ?? 80));
+    setAutopilotDefault(s.autopilot_default !== false);
+    setAutopilotStall(String(s.autopilot_stall_minutes ?? 8));
+    setAutopilotMaxExt(String(s.autopilot_max_extensions ?? 10));
+    setAutopilotWaves(String(s.autopilot_extend_waves ?? 2));
+    setIntentQueueLimit(String(s.intent_queue_limit ?? 8));
+    setIntentRequiresGate(!!s.intent_requires_gate);
     setIntentBudgetEnabled(s.intent_budget_enabled !== false);
     setIntentBudgetTokens(String(s.intent_budget_tokens ?? 3000000));
     setIntentBudgetMinutes(String(s.intent_budget_minutes ?? 0));
@@ -202,6 +214,27 @@ export default function SystemSettingsPage() {
       toast.error("最大规划轮数必须在 0–500 之间（0 = 不限）");
       return;
     }
+    // 自主推进 + 派发节流同卡校验（v0.4.68 下放参数的后端区间）
+    const stall = Number(autopilotStall);
+    const maxExt = Number(autopilotMaxExt);
+    const waves = Number(autopilotWaves);
+    const queueLimit = Number(intentQueueLimit);
+    if (!Number.isInteger(stall) || stall < 3 || stall > 120) {
+      toast.error("停滞判定窗口必须在 3–120 分钟之间");
+      return;
+    }
+    if (!Number.isInteger(maxExt) || maxExt < 0 || maxExt > 10) {
+      toast.error("deadline 延长上限必须在 0–10 之间");
+      return;
+    }
+    if (!Number.isInteger(waves) || waves < 0 || waves > 10) {
+      toast.error("续杯波次必须在 0–10 之间");
+      return;
+    }
+    if (!Number.isInteger(queueLimit) || queueLimit < 0 || queueLimit > 200) {
+      toast.error("意图队列上限必须在 0–200 之间（0 = 关闭节流）");
+      return;
+    }
     setSavingAutoFinish(true);
     api
       .setSettings({
@@ -210,10 +243,16 @@ export default function SystemSettingsPage() {
         auto_finish_min_rounds: min,
         auto_finish_coverage_pct: cov,
         auto_finish_max_rounds: max,
+        autopilot_default: autopilotDefault,
+        autopilot_stall_minutes: stall,
+        autopilot_max_extensions: maxExt,
+        autopilot_extend_waves: waves,
+        intent_queue_limit: queueLimit,
+        intent_requires_gate: intentRequiresGate,
       })
       .then((s) => {
         apply(s);
-        toast.success("已保存自动收尾设置（下一轮规划生效）");
+        toast.success("已保存自动收尾 / 自主推进设置（下一轮规划生效）");
       })
       .catch((e) => toast.error(`保存失败：${(e as Error).message}`))
       .finally(() => setSavingAutoFinish(false));
@@ -1036,6 +1075,97 @@ export default function SystemSettingsPage() {
                   onChange={(e) => setAutoFinishMax(e.target.value)}
                 />
               </label>
+            </div>
+            <div>
+              <Button onClick={saveAutoFinish} disabled={!loaded || savingAutoFinish}>
+                {savingAutoFinish ? "保存中…" : "保存"}
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="order-24">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-base">
+              自主推进与派发节流
+            </CardTitle>
+            <CardDescription>
+              自主推进（autopilot）：任务默认开启「完成优先」自主模式——停滞时自动续杯 deadline、
+              连续推进直到目标闭环或触发自动收尾。派发节流：排队意图超过上限时暂停新派发
+              （0 = 关闭节流）；串行闸门开启后要求 open 意图先出结果再派下一条。
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-4">
+            <div className="flex items-center justify-between gap-4 rounded-lg border px-3 py-2">
+              <div className="flex flex-col">
+                <span className="text-sm font-medium">新任务默认开启自主推进</span>
+                <span className="text-muted-foreground text-xs">任务详情页可按任务单独开关</span>
+              </div>
+              <Switch
+                checked={autopilotDefault}
+                disabled={!loaded || savingAutoFinish}
+                onCheckedChange={setAutopilotDefault}
+              />
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="flex flex-col gap-1 text-sm">
+                <span>停滞判定窗口（3–120 分钟）</span>
+                <Input
+                  type="number"
+                  min={3}
+                  max={120}
+                  className="w-full font-mono text-sm sm:w-40"
+                  value={autopilotStall}
+                  disabled={!loaded || savingAutoFinish}
+                  onChange={(e) => setAutopilotStall(e.target.value)}
+                />
+              </label>
+              <label className="flex flex-col gap-1 text-sm">
+                <span>deadline 延长上限（0–10 次）</span>
+                <Input
+                  type="number"
+                  min={0}
+                  max={10}
+                  className="w-full font-mono text-sm sm:w-40"
+                  value={autopilotMaxExt}
+                  disabled={!loaded || savingAutoFinish}
+                  onChange={(e) => setAutopilotMaxExt(e.target.value)}
+                />
+              </label>
+              <label className="flex flex-col gap-1 text-sm">
+                <span>续杯波次（0–10）</span>
+                <Input
+                  type="number"
+                  min={0}
+                  max={10}
+                  className="w-full font-mono text-sm sm:w-40"
+                  value={autopilotWaves}
+                  disabled={!loaded || savingAutoFinish}
+                  onChange={(e) => setAutopilotWaves(e.target.value)}
+                />
+              </label>
+              <label className="flex flex-col gap-1 text-sm">
+                <span>意图队列上限（0–200，0=关闭节流）</span>
+                <Input
+                  type="number"
+                  min={0}
+                  max={200}
+                  className="w-full font-mono text-sm sm:w-40"
+                  value={intentQueueLimit}
+                  disabled={!loaded || savingAutoFinish}
+                  onChange={(e) => setIntentQueueLimit(e.target.value)}
+                />
+              </label>
+            </div>
+            <div className="flex items-center justify-between gap-4 rounded-lg border px-3 py-2">
+              <div className="flex flex-col">
+                <span className="text-sm font-medium">串行前置闸门</span>
+                <span className="text-muted-foreground text-xs">开启后排队意图需等待在跑意图产出再派发</span>
+              </div>
+              <Switch
+                checked={intentRequiresGate}
+                disabled={!loaded || savingAutoFinish}
+                onCheckedChange={setIntentRequiresGate}
+              />
             </div>
             <div>
               <Button onClick={saveAutoFinish} disabled={!loaded || savingAutoFinish}>
