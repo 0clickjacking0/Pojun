@@ -1603,7 +1603,15 @@ const TaskRow = React.memo(function TaskRow({
         {task.goal}
       </TableCell>
       <TableCell>
-        <StatusBadge domain="task" value={task.status} dot />
+        <div className="flex items-center justify-center gap-1">
+          <StatusBadge domain="task" value={task.status} dot />
+          {/* 自主推进徽章：开启自主推进且任务在跑/暂停时展示（运行中/暂停才需要关注推进节奏） */}
+          {task.autopilot === true && (task.status === "running" || task.status === "paused") && (
+            <Badge variant="secondary" className="px-1.5 text-[10px] text-primary" title="自主推进中">
+              自主
+            </Badge>
+          )}
+        </div>
       </TableCell>
       <TableCell className="text-center text-muted-foreground text-xs tabular-nums">
         {typeof task.goals_total === "number" && task.goals_total > 0 ? (
@@ -1788,7 +1796,15 @@ function TaskMobileCard({
             <span className="tabular-nums">{fmtDateTime(task.created_unix)}</span>
           </div>
         </div>
-        <StatusBadge domain="task" value={task.status} dot />
+        <div className="flex shrink-0 items-center gap-1">
+          {/* 自主推进徽章：开启自主推进且任务在跑/暂停时展示（运行中/暂停才需要关注推进节奏） */}
+          {task.autopilot === true && (task.status === "running" || task.status === "paused") && (
+            <Badge variant="secondary" className="px-1.5 text-[10px] text-primary" title="自主推进中">
+              自主
+            </Badge>
+          )}
+          <StatusBadge domain="task" value={task.status} dot />
+        </div>
       </div>
       {task.description ? (
         <Link
