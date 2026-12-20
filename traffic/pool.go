@@ -144,6 +144,12 @@ func (s *selector) Pick(host string) *url.URL {
 	if len(available) == 0 {
 		return nil
 	}
+	// 空 host 表示调用方只想要「池里的任意一个可用上游」（任务级强制走池、
+	// 构建期还不知道具体目标）。走 round_robin，避免 sticky 系策略把 "" 钉成
+	// 一个全局共享的出口。
+	if host == "" {
+		return available[s.rr.Add(1)%uint64(len(available))].raw
+	}
 	switch strategy {
 	case "sticky_host":
 		h := fnv.New32a()
@@ -574,6 +580,27 @@ func (t *Traffic) ProxyPoolStrategy() string {
 		return ""
 	}
 	return pool.Strategy()
+}
+
+// PoolProxy 直接返回池内为 host 选中的上游，**不看池的总开关**
+// （池停用时 picker 里仍是「有条目」状态）。供任务级「强制走代理池」使用：
+// 全局池停用也不影响某个任务显式要求走池。池空/全熔断返回空串。
+// 仍然遵守熔断：熔断的条目不会被选中。
+//
+// host 为空表示「任务级强制走池、但调用方没有具体目标」：此时按池策略选一个，
+// 不让 sticky 系策略把空 host 钉成所有任务共用同一条出口。
+func (t *Traffic) PoolProxy(host string) string {
+	if t == nil {
+		return ""
+	}
+	pool := t.pool.Load()
+	if pool == nil {
+		return ""
+	}
+	if u := pool.Pick(host); u != nil {
+		return u.String()
+	}
+	return ""
 }
 
 // Strategy 返回当前策略名（round_robin/sticky_host/sticky_host_random/random）。

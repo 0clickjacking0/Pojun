@@ -390,6 +390,8 @@ export const api = {
     coverageEnabled?: boolean;
     interceptRules?: AssetInterceptRuleInput[];
     authConfig?: TaskAuthConfigInput;
+    egressMode?: "inherit" | "pool" | "direct" | "proxy";
+    egressProxy?: string;
   }) =>
     post<Task>("/tasks", {
       name: input.name ?? "",
@@ -406,6 +408,9 @@ export const api = {
       intercept_rules: input.interceptRules ?? [], // 任务级资产拦截规则
       // 任务级登录凭据（v0.4.8）：密码/TOTP 只进 DB，API 永不回传。
       auth_config: input.authConfig?.enabled ? input.authConfig : undefined,
+      // 任务级出口策略：omit/inherit=沿用全局；pool=强制代理池；direct=强制直连；proxy=指定单代理
+      egress_mode: input.egressMode && input.egressMode !== "inherit" ? input.egressMode : undefined,
+      egress_proxy: input.egressProxy?.trim() || undefined,
     }),
   // 批量建任务（S2）：每行一个目标（描述 | 目标），逐条创建；单条失败不影响其他条目。
   createTasksBatch: (payload: {

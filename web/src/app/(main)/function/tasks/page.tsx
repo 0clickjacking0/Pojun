@@ -3813,6 +3813,9 @@ function CreateTaskSheet({
   const [heartbeatMin, setHeartbeatMin] = React.useState("10"); // planner 心跳(分钟);默认10,下限10(与后端一致)
   const [seedFirstIntent, setSeedFirstIntent] = React.useState(false); // 创建时下发种子意图,worker 免等首轮 planner 直接开跑;默认关闭,走标准先规划再执行
   const [coverageEnabled, setCoverageEnabled] = React.useState(true); // 资产覆盖度功能;默认开。关闭=不计算/展示覆盖度、不累积范围、隐藏范围类工具(company 关联不受影响)
+  // 任务级出口策略：inherit=沿用全局池/全局代理；pool=强制代理池；direct=强制直连；proxy=指定单代理。
+  const [egressMode, setEgressMode] = React.useState<"inherit" | "pool" | "direct" | "proxy">("inherit");
+  const [egressProxy, setEgressProxy] = React.useState(""); // 仅 egressMode=proxy 时使用
   const [interceptRules, setInterceptRules] = React.useState<AssetInterceptRuleInput[]>([]); // 任务级资产拦截规则(仅本任务生效,不进全局表)
   // 任务级目标登录凭据（v0.4.8）：worker 先登录再测；密码/TOTP 只进 DB，不回显。
   const [authCfg, setAuthCfg] = React.useState<TaskAuthConfigInput>({
@@ -3880,6 +3883,10 @@ function CreateTaskSheet({
       toast.error(tfNow("tasks.i528", "最多关联 {maxSourceTasks} 个来源任务", { maxSourceTasks: MAX_SOURCE_TASKS }));
       return;
     }
+    if (egressMode === "proxy" && egressProxy.trim() === "") {
+      toast.error(tfNow("tasks.egress.proxyRequired", "出口策略选了「指定代理」，请填写代理地址（http/https/socks5）"));
+      return;
+    }
     setCreating(true);
     try {
       const timeoutSec = Math.max(0, Math.floor(Number(timeoutMin) || 0)) * 60;
@@ -3896,6 +3903,8 @@ function CreateTaskSheet({
         seedFirstIntent,
         planHeartbeatSeconds: heartbeatSec,
         coverageEnabled,
+        egressMode,
+        egressProxy: egressMode === "proxy" ? egressProxy.trim() : "",
         interceptRules: interceptRules
           .map((r) => ({ ...r, pattern: r.pattern.trim() }))
           .filter((r) => r.pattern !== ""),
@@ -3916,6 +3925,8 @@ function CreateTaskSheet({
       setHeartbeatMin("10");
       setSeedFirstIntent(false);
       setCoverageEnabled(true);
+      setEgressMode("inherit");
+      setEgressProxy("");
       setAuthCfg({ enabled: false, login_url: "", method: "POST", content_type: "json", username: "", password: "" });
       setInterceptRules([]);
       setUploadCount(0);
@@ -3986,6 +3997,34 @@ function CreateTaskSheet({
               />
               <FieldDescription>
                 {tfNow("tasks.i533", "可选，单个分类；用于任务列表筛选和归档，不影响 Agent 执行。")}
+              </FieldDescription>
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="egress-mode">{tfNow("tasks.egress.title", "出口策略（本任务）")}</FieldLabel>
+              <NativeSelect
+                id="egress-mode"
+                value={egressMode}
+                onChange={(e) => setEgressMode(e.target.value as "inherit" | "pool" | "direct" | "proxy")}
+              >
+                <NativeSelectOption value="inherit">
+                  {tfNow("tasks.egress.inherit", "沿用全局（代理池 → 全局代理 → 直连）")}
+                </NativeSelectOption>
+                <NativeSelectOption value="pool">{tfNow("tasks.egress.pool", "强制走代理池")}</NativeSelectOption>
+                <NativeSelectOption value="direct">{tfNow("tasks.egress.direct", "强制直连（不走代理）")}</NativeSelectOption>
+                <NativeSelectOption value="proxy">{tfNow("tasks.egress.proxy", "指定单个代理")}</NativeSelectOption>
+              </NativeSelect>
+              {egressMode === "proxy" && (
+                <Input
+                  placeholder={tfNow("tasks.egress.proxyPlaceholder", "如 socks5://user:pass@host:port 或 http://host:port")}
+                  value={egressProxy}
+                  onChange={(e) => setEgressProxy(e.target.value)}
+                />
+              )}
+              <FieldDescription>
+                {tfNow(
+                  "tasks.egress.hint",
+                  "「强制走代理池」即使全局代理池停用也生效；「强制直连」让本任务不经过任何代理。仅影响本任务（worker/planner/mainagent 一起）。默认沿用全局。",
+                )}
               </FieldDescription>
             </Field>
             <div className="grid gap-2">

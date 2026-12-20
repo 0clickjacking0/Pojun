@@ -1048,6 +1048,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("DELETE /api/task-templates/{id}", s.pgDeleteTaskTemplate)
 	mux.HandleFunc("GET /api/tasks/{id}", s.getTask)
 	mux.HandleFunc("GET /api/tasks/{id}/egress", s.taskEgress)                     // issue #39：只读出口回执
+	mux.HandleFunc("PUT /api/tasks/{id}/egress", s.putTaskEgress)                  // 任务级出口策略：inherit/pool/direct/proxy
 	mux.HandleFunc("GET /api/tasks/{id}/program-profile", s.getTaskProgramProfile) // v0.4.112
 	mux.HandleFunc("PUT /api/tasks/{id}/program-profile", s.putTaskProgramProfile) // v0.4.112
 	mux.HandleFunc("PATCH /api/tasks/{id}", s.updateTaskMetadata)
@@ -2113,6 +2114,10 @@ type createTaskReq struct {
 	// AuthConfig 任务级目标登录凭据（v0.4.8）：worker 先登录再测；创建后可用
 	// POST /api/tasks/{id}/auth-check 做一次登录自检。密码/TOTP 只进 DB。
 	AuthConfig *db.TaskAuthConfig `json:"auth_config,omitempty"`
+	// EgressMode/EgressProxy 任务级出口策略：""/inherit=全局；pool=强制代理池；
+	// direct=强制直连；proxy=强制走 EgressProxy 单代理（http/https/socks5）。
+	EgressMode  string `json:"egress_mode,omitempty"`
+	EgressProxy string `json:"egress_proxy,omitempty"`
 }
 
 func (s *Server) createTask(w http.ResponseWriter, r *http.Request) {
@@ -2178,6 +2183,11 @@ func (s *Server) createTask(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
+	egressMode, egressProxy, eerr := validateTaskEgress(req.EgressMode, req.EgressProxy)
+	if eerr != nil {
+		writeErr(w, 400, "出口策略无效："+eerr.Error())
+		return
+	}
 	t, err := s.m.CreateTaskWithOptions(req.Description, req.Goal, db.TaskCreateOptions{
 		Name: strings.TrimSpace(req.Name), CategoryID: req.CategoryID,
 		SourceTaskIDs: sourceIDs, CompanyIDs: req.CompanyIDs, LLMProfileIDs: req.LLMProfileIDs,
@@ -2185,6 +2195,8 @@ func (s *Server) createTask(w http.ResponseWriter, r *http.Request) {
 		CoverageEnabled: req.CoverageEnabled,
 		InterceptRules:  interceptRules,
 		AuthConfig:      req.AuthConfig,
+		EgressMode:      egressMode,
+		EgressProxy:     egressProxy,
 	})
 	if err != nil {
 		if errors.Is(err, db.ErrTaskCategoryInvalid) || errors.Is(err, db.ErrTaskCategoryNotFound) {

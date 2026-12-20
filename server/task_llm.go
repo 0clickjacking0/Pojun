@@ -239,6 +239,43 @@ func parseTaskID(id string) (int64, error) {
 	return n, nil
 }
 
+// taskEgressFor 解析某任务的出口代理地址（空串=直连），按任务级 EgressMode
+// 覆盖全局。
+//   - ""/inherit：沿用全局 ProxyAddr()（池 → 全局代理 → 直连）
+//   - pool：强制走代理池（即使池总开关停用），池空/全熔断时回退全局，避免静默直连
+//   - direct：强制直连（不注入任何代理）
+//   - proxy：强制走任务配置的单条代理
+//
+// 返回 (代理地址, CA证书)。CA 只在走 MITM 捕获时代理地址才需要；任务级代理/直连都不需要。
+func (s *Server) taskEgressFor(t *Task) (string, string) {
+	mode := ""
+	if t != nil {
+		mode = strings.ToLower(strings.TrimSpace(t.EgressMode))
+	}
+	switch mode {
+	case "direct", "none", "off":
+		return "", ""
+	case "proxy":
+		if t != nil {
+			if p := strings.TrimSpace(t.EgressProxy); p != "" {
+				return p, ""
+			}
+		}
+		// 配了 proxy 模式却没给地址：回退全局，避免误判成直连。
+		return s.m.ProxyAddr(), s.m.ProxyCACert()
+	case "pool":
+		if s.m.traffic != nil {
+			if p := s.m.traffic.PoolProxy(""); p != "" {
+				return p, ""
+			}
+		}
+		// 池空/全熔断：回退全局（可能是全局代理或 MITM），保持「仍是代理」语义。
+		return s.m.ProxyAddr(), s.m.ProxyCACert()
+	default: // ""/inherit
+		return s.m.ProxyAddr(), s.m.ProxyCACert()
+	}
+}
+
 // streamHooks builds the failover/exhaustion callbacks shared by Stream and
 // Complete: how to read the current profile selection, how to mark it quota
 // exhausted, and how to emit a failover transition.
@@ -827,8 +864,10 @@ func (s *Server) agentsForTask(t *Task) *taskAgentBundle {
 	wk.SetMaxTokens(workerRuntime.maxTokens)       // 同上,输出上限也跟随当前激活 profile
 	wk.SetNoaEnabled(s.m.NoaCompactionEnabled)     // 实验功能:noa 上下文压缩(平台级开关,每 run 读)
 	wk.SetRunTimeout(time.Duration(s.agentRunSeconds("worker")) * time.Second)
+	// 任务级出口：按 EgressMode 覆盖全局（direct/pool/proxy/inherit）。
+	taskProxy, taskCA := s.taskEgressFor(t)
 	// 出口回执（#39）：保存本次实际注入值，调用次数/顺序与历史完全一致。
-	wkProxy, wkCA := s.m.ProxyAddr(), s.m.ProxyCACert()
+	wkProxy, wkCA := taskProxy, taskCA
 	wk.SetProxy(wkProxy, wkCA)
 	wk.SetWebSearch(s.webSearchFor("worker"))
 	wk.SetConstraintInject(s.constraintInjectWorker) // 操作约束注入 worker(可配置,默认开)
@@ -871,7 +910,7 @@ func (s *Server) agentsForTask(t *Task) *taskAgentBundle {
 	// planner 看到 blocked/error 计数与被拦命令后可换打法，v0.3.88 体检 N5）。
 	// t.Guard 在 manager.go 建任务时必然创建。
 	pl.SetAttributions(t.Guard.AttributionStats)
-	plProxy, plCA := s.m.ProxyAddr(), s.m.ProxyCACert()
+	plProxy, plCA := taskProxy, taskCA
 	pl.SetProxy(plProxy, plCA)
 	pl.SetWebSearch(s.webSearchFor("planner"))
 	pl.SetConstraintInject(s.constraintInjectPlanner) // 操作约束注入 planner(可配置,默认开)
@@ -906,7 +945,7 @@ func (s *Server) agentsForTask(t *Task) *taskAgentBundle {
 	main.SetVision(mainRuntime.vision) // 主 Agent 可把截图交给模型看
 	main.SetMaxTokens(mainRuntime.maxTokens)
 	main.SetNoaEnabled(s.m.NoaCompactionEnabled) // 实验功能:noa 上下文压缩(平台级开关,每 run 读)
-	maProxy, maCA := s.m.ProxyAddr(), s.m.ProxyCACert()
+	maProxy, maCA := taskProxy, taskCA
 	main.SetProxy(maProxy, maCA)
 	main.SetWebSearch(s.webSearchFor("mainagent"))
 	main.SetSteerWork(s.engine.SteerWork) // steer_work：人对运行中 work 实时纠偏

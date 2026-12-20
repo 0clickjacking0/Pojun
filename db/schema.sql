@@ -734,6 +734,11 @@ ALTER TABLE tasks ADD COLUMN IF NOT EXISTS autopilot_extensions INTEGER NOT NULL
 CREATE INDEX IF NOT EXISTS idx_tasks_autopilot ON tasks(created_at DESC)
     WHERE autopilot AND deleted_at IS NULL;
 
+-- 任务级出口策略：''/inherit=沿用全局池/全局代理；pool=强制走代理池(即使全局池停用)；
+-- direct=强制直连；proxy=强制走 egress_proxy 指定的单个代理。空 egress_proxy 表示无。
+ALTER TABLE tasks ADD COLUMN IF NOT EXISTS egress_mode TEXT NOT NULL DEFAULT '';
+ALTER TABLE tasks ADD COLUMN IF NOT EXISTS egress_proxy TEXT NOT NULL DEFAULT '';
+
 -- 自主推进的决策留痕：开启/关闭、停滞唤醒、deadline 延长、收尾抑制。
 -- task_id 用 TEXT 与 task_progress/intercept_pending 的约定一致（不做外键，
 -- 任务硬删除时由 DeleteTaskCascade 清理）。
